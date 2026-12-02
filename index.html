@@ -1352,8 +1352,58 @@
   .wheel-head .wheel-label { white-space: nowrap; flex-shrink: 0; }
   .wheel-head { gap: 8px; }
   .primary-btn:disabled { background: #D4D4D8; box-shadow: none; cursor: default; }
-  .packs-btn > span:first-child { white-space: nowrap; flex-shrink: 0; }
-  .packs-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Bigger, customizable-looking packs button */
+  .packs-btn.big {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 9px 10px 9px 9px;
+    border-radius: 16px;
+    border: 2px solid #FDBA74;
+    background: #FFF7ED;
+    box-shadow: 0 3px 0 #FED7AA;
+    text-align: left;
+  }
+  .packs-icon {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    background: #FFFFFF;
+    border: 1.5px solid #FED7AA;
+    border-radius: 12px;
+  }
+  .packs-icon-badge {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #EA580C;
+    color: #FFFFFF;
+    border: 2px solid #FFF7ED;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .packs-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .packs-text b { font-size: 1.05rem; font-weight: 900; white-space: nowrap; }
+  .packs-text small { font-size: 0.78rem; font-weight: 700; color: #9A3412; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .packs-btn.big .packs-summary {
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: #FFFFFF !important;
+    background: #EA580C;
+    border-radius: 999px;
+    padding: 3px 8px;
+  }
+  .packs-btn.big .packs-summary.off { background: #A1A1AA; }
+  .packs-chev { color: #EA580C; flex-shrink: 0; }
 
   /* Equal-size card buttons */
   .revealed-actions .hint-word-btn,
@@ -1403,7 +1453,8 @@
 
   /* Short phones (iPhone SE / mini, landscape-ish heights) */
   @media (max-height: 760px) {
-    .packs-btn { padding: 6px 10px; font-size: 0.95rem; }
+    .packs-btn.big { padding: 7px 9px 7px 8px; }
+    .packs-icon { width: 36px; height: 36px; }
     .deck-stats { padding: 5px 10px; font-size: 0.9rem; }
     .reset-link { font-size: 0.9rem; }
     .level-guide-strip { padding: 4px 6px; }
@@ -1438,7 +1489,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.7 · tap to refresh" aria-label="Version 3.7, tap to refresh">v3.7 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.8 · tap to refresh" aria-label="Version 3.8, tap to refresh">v3.8 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1449,7 +1500,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 3.7 · tap to refresh" aria-label="Version 3.7, tap to refresh"><span>↻</span><small>v3.7</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 3.8 · tap to refresh" aria-label="Version 3.8, tap to refresh"><span>↻</span><small>v3.8</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1535,9 +1586,16 @@
       </div>
     </div>
 
-    <button id="packsBtn" class="packs-btn" type="button">
-      <span class="packs-btn-left">🎁 Packs &amp; My Words</span>
+    <button id="packsBtn" class="packs-btn big" type="button">
+      <span class="packs-icon" aria-hidden="true">🎁
+        <span class="packs-icon-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span>
+      </span>
+      <span class="packs-text">
+        <b>Packs &amp; My Words</b>
+        <small>Tap to customize words</small>
+      </span>
       <span id="packsSummary" class="packs-summary">Add more</span>
+      <svg class="packs-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </button>
 
     <div class="deck-stats">
@@ -1709,7 +1767,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.7"></script>
+<script src="art.js?v=3.8"></script>
 
 <script>
 // ==========================================
@@ -2924,7 +2982,7 @@ function tickBox(level, checked, label, onChange) {
 
 function updatePacksSummary() {
   packsSummary.textContent = { off: "Off", mix: "Mixed in", only: "Only these" }[wordMode];
-  packsSummary.style.color = wordMode === "off" ? "#A1A1AA" : "#EA580C";
+  packsSummary.classList.toggle("off", wordMode === "off");
 }
 
 function renderMode() {
@@ -3148,7 +3206,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=3.7", { cache: "reload" })
+    fetch("art.js?v=3.8", { cache: "reload" })
   ]).then(done, done);
 }));
 
