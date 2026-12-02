@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pictionary">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta property="og:title" content="Family Pictionary">
 <meta property="og:description" content="Pass-and-play secret word cards for the whole family.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF7ED'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FACC15' stroke='%23EA580C' stroke-width='1.6'/%3E%3C/svg%3E">
@@ -90,6 +93,7 @@
     font-weight: 900;
     color: var(--text);
     letter-spacing: -0.015em;
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1057,6 +1061,184 @@
     opacity: 1;
   }
 
+  /* Word packs & my words button */
+  .packs-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #FED7AA;
+    background: #FFF7ED;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .packs-btn:active { transform: scale(0.98); }
+  .packs-summary {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #EA580C;
+    white-space: nowrap;
+  }
+  .version-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #A1A1AA;
+    background: #F4F4F5;
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  /* Bottom sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.45);
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--bg);
+    border-radius: 24px 24px 0 0;
+    padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    animation: sheetUp 0.25s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sheet-head h2 { font-size: 1.25rem; font-weight: 900; }
+  .sheet-label {
+    font-size: 0.92rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 12px 2px 6px;
+  }
+  .pack-list { display: flex; flex-direction: column; gap: 7px; }
+  .pack-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    cursor: pointer;
+  }
+  .pack-row.on { border-color: #EA580C; background: #FFF7ED; }
+  .pack-art { width: 42px; height: 42px; flex-shrink: 0; }
+  .pack-art svg { width: 100%; height: 100%; }
+  .pack-text { flex: 1; min-width: 0; }
+  .pack-text b { display: block; font-size: 1.05rem; font-weight: 900; }
+  .pack-text span { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .switch {
+    width: 46px; height: 28px; border-radius: 999px;
+    background: #D4D4D8; position: relative; flex-shrink: 0;
+    transition: background 0.15s ease;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
+  }
+  .pack-row.on .switch { background: #EA580C; }
+  .pack-row.on .switch::after { transform: translateX(18px); }
+  .custom-add { display: flex; flex-direction: column; gap: 7px; }
+  .custom-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .custom-input:focus { outline: none; border-color: #EA580C; }
+  .custom-row { display: flex; gap: 6px; }
+  .seg { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .seg button {
+    font-family: inherit; font-size: 0.85rem; font-weight: 800;
+    padding: 8px 2px; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted);
+  }
+  .seg button.on[data-tier="easy"] { background: var(--easy-bg); border-color: var(--easy); color: var(--easy-text); }
+  .seg button.on[data-tier="medium"] { background: var(--med-bg); border-color: var(--med); color: var(--med-text); }
+  .seg button.on[data-tier="hard"] { background: var(--hard-bg); border-color: var(--hard); color: var(--hard-text); }
+  .add-btn {
+    font-family: inherit; font-size: 1rem; font-weight: 900;
+    padding: 0 16px; border-radius: 10px; border: none; cursor: pointer;
+    background: var(--hard); color: #FFFFFF;
+  }
+  .custom-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .custom-empty { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 6px 5px 11px; border-radius: 999px;
+    font-size: 0.92rem; font-weight: 800;
+    border: 1.5px solid var(--border); background: #FFFFFF;
+  }
+  .chip.easy { border-color: var(--easy-border); background: var(--easy-bg); color: var(--easy-text); }
+  .chip.medium { border-color: var(--med-border); background: var(--med-bg); color: var(--med-text); }
+  .chip.hard { border-color: var(--hard-border); background: var(--hard-bg); color: var(--hard-text); }
+  .chip button {
+    width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(24,24,27,0.08); color: inherit; font-weight: 900; font-size: 0.85rem; line-height: 1;
+  }
+
+  /* Full-screen TIME'S UP alert */
+  .timesup {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DC2626;
+    color: #FFFFFF;
+    text-align: center;
+    cursor: pointer;
+    animation: timesUpFlash 0.5s steps(1, end) 6;
+  }
+  @keyframes timesUpFlash {
+    0% { background: #DC2626; }
+    50% { background: #FACC15; color: #18181B; }
+  }
+  .timesup-title {
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    animation: timeUpPulse 0.6s ease-in-out infinite;
+  }
+  .timesup-sub { margin-top: 18px; font-size: 1.15rem; font-weight: 800; opacity: 0.9; }
+  @media (prefers-reduced-motion: reduce) {
+    .timesup, .timesup-title, .sheet { animation: none; }
+  }
+
   /* Card reveal / hide motion */
   @keyframes cardFlipIn {
     from { opacity: 0; transform: perspective(900px) rotateY(-14deg) scale(0.96); }
@@ -1092,6 +1274,14 @@
   }
 
   /* Short phones (iPhone SE / mini, landscape-ish heights) */
+  @media (max-height: 760px) {
+    .hero-banner p { display: none; }
+    .packs-btn { padding: 6px 10px; font-size: 0.95rem; }
+    .deck-stats { padding: 5px 10px; font-size: 0.9rem; }
+    .reset-link { font-size: 0.9rem; }
+    .level-guide-strip { padding: 4px 6px; }
+    .setup-card { gap: 4px; padding: 9px 12px; }
+  }
   @media (max-height: 700px) {
     .hero-banner { padding: 6px 10px; }
     .hero-banner h1 { font-size: 1.3rem; }
@@ -1121,6 +1311,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span>Family Pictionary</span>
+      <span class="version-tag" title="Version 3 · December 2026">v3</span>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1242,7 +1433,7 @@
     <div class="level-guide-strip" aria-label="Word types by player level">
       <div class="level-guide-chip">
         <span class="level-guide-title easy">Young Kids</span>
-        <span class="level-guide-desc">Simple words + picture hint</span>
+        <span class="level-guide-desc">Simple words &amp; objects</span>
       </div>
       <div class="level-guide-chip">
         <span class="level-guide-title medium">Older Kids</span>
@@ -1254,9 +1445,14 @@
       </div>
     </div>
 
+    <button id="packsBtn" class="packs-btn" type="button">
+      <span>🎁 Word Packs &amp; My Words</span>
+      <span id="packsSummary" class="packs-summary">Add more</span>
+    </button>
+
     <div class="deck-stats">
       <span id="deckStatsText">&nbsp;</span>
-      <button id="resetDeckBtn" class="reset-link" type="button">Reset Used Words</button>
+      <button id="resetDeckBtn" class="reset-link" type="button">Reset Words</button>
     </div>
 
     <button id="startGameBtn" class="primary-btn easy" type="button">Start with Young Kids</button>
@@ -1362,6 +1558,41 @@
 
 <div id="toast" class="toast"></div>
 
+<!-- Word packs & my words sheet -->
+<div id="packsSheet" class="sheet-backdrop hidden">
+  <div class="sheet" role="dialog" aria-label="Word packs and my words">
+    <div class="sheet-head">
+      <h2>Word Packs &amp; My Words</h2>
+      <button id="packsCloseBtn" class="icon-btn" type="button">Done</button>
+    </div>
+    <div class="sheet-label">Holiday packs</div>
+    <div id="packList" class="pack-list"></div>
+    <div class="sheet-label">My words</div>
+    <div class="custom-add">
+      <input id="customInput" class="custom-input" type="text" maxlength="40" placeholder="Family joke, name, holiday word…" autocomplete="off" enterkeyhint="done">
+      <div class="custom-row">
+        <div id="customSeg" class="seg">
+          <button type="button" data-tier="easy" class="on">Young Kids</button>
+          <button type="button" data-tier="medium">Older Kids</button>
+          <button type="button" data-tier="hard">Adults</button>
+        </div>
+        <button id="customAddBtn" class="add-btn" type="button">Add</button>
+      </div>
+    </div>
+    <div id="customList" class="custom-list"></div>
+  </div>
+</div>
+
+<!-- Full-screen time's up alert -->
+<div id="timesUp" class="timesup hidden" role="alert">
+  <div>
+    <div class="timesup-title">TIME'S UP!</div>
+    <div class="timesup-sub">Tap anywhere to close</div>
+  </div>
+</div>
+
+<script src="art.js?v=3"></script>
+
 <script>
 // ==========================================
 // 1. DEDICATED 1-TO-1 VECTOR GRAPHICS FOR EVERY YOUNG KIDS WORD
@@ -1463,7 +1694,7 @@ const SVG_ART = {
 // 2. CURATED WORD LIBRARY (400+ WORDS, 100% EXACT GRAPHICS FOR YOUNG KIDS)
 // ==========================================
 // Young Kids tier uses the exact keys of SVG_ART so every single word matches its illustration 100%
-const WORD_BANK = {
+const BASE_BANK = {
   easy: Object.keys(SVG_ART),
 
   medium: [
@@ -1542,6 +1773,77 @@ const WORD_BANK = {
   ]
 };
 
+// Optional holiday packs (each has words for every player level, all with pictures)
+const WORD_PACKS = {
+  christmas: {
+    label: "Christmas", art: "Christmas Tree",
+    easy: ["Santa Hat","Candy Cane","Gingerbread Man","Christmas Tree","Stocking","Jingle Bell"],
+    medium: ["Sleigh Ride","Wrapping Presents","Chimney","Hot Cocoa","Ornament","Wreath"],
+    hard: ["Ugly Sweater","Secret Santa","Mistletoe","Naughty List","Holiday Shopping"]
+  },
+  halloween: {
+    label: "Halloween", art: "Jack-o'-Lantern",
+    easy: ["Witch Hat","Candy Corn","Spider Web","Skeleton","Black Cat","Cauldron"],
+    medium: ["Trick or Treat","Haunted House","Mummy","Jack-o'-Lantern","Broomstick","Werewolf"],
+    hard: ["Costume Party","Graveyard Shift","Skeleton in the Closet","Scaredy-Cat","Full Moon"]
+  },
+  thanksgiving: {
+    label: "Thanksgiving", art: "Turkey",
+    easy: ["Turkey","Pie","Corn","Acorn","Autumn Leaf","Pilgrim Hat"],
+    medium: ["Raking Leaves","Parade Balloon","Carving the Turkey","Mashed Potatoes","Cornucopia","Corn Maze"],
+    hard: ["Black Friday","Leftovers","Family Reunion","Gratitude","Second Helping"]
+  },
+  summer: {
+    label: "Summer", art: "Beach Umbrella",
+    easy: ["Sunglasses","Beach Ball","Flip-Flops","Seashell","Lemonade","Sun Hat"],
+    medium: ["Water Balloon Fight","Sprinkler","Beach Umbrella","Lemonade Stand","Road Trip","Pool Float"],
+    hard: ["Heat Wave","Tan Lines","Summer Break","Staycation","Mosquito Bite"]
+  }
+};
+
+const PACKS_KEY = "pictionary_packs_v1";
+const CUSTOM_KEY = "pictionary_custom_words_v1";
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+let enabledPacks = (loadJSON(PACKS_KEY, []) || []).filter(id => WORD_PACKS[id]);
+let customWords = (() => {
+  const c = loadJSON(CUSTOM_KEY, {}) || {};
+  return {
+    easy: Array.isArray(c.easy) ? c.easy : [],
+    medium: Array.isArray(c.medium) ? c.medium : [],
+    hard: Array.isArray(c.hard) ? c.hard : []
+  };
+})();
+
+const WORD_BANK = { easy: [], medium: [], hard: [] };
+function rebuildWordBank() {
+  ["easy", "medium", "hard"].forEach(t => {
+    const set = new Set(BASE_BANK[t]);
+    enabledPacks.forEach(id => WORD_PACKS[id][t].forEach(w => set.add(w)));
+    customWords[t].forEach(w => set.add(w));
+    WORD_BANK[t] = Array.from(set);
+  });
+}
+rebuildWordBank();
+
+// Picture hints: Young Kids art above + Older Kids / Adults / pack art from art.js
+const MORE_ART = (typeof buildMoreArt === "function") ? (() => { try { return buildMoreArt(SVG_ART); } catch (e) { return {}; } })() : {};
+function artFor(word) {
+  if (SVG_ART[word]) return SVG_ART[word];
+  const inner = MORE_ART[word];
+  if (!inner) return "";
+  return `<svg viewBox="0 0 110 110"><g stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+}
+
 const TIER_ICONS_SVG = {
   easy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   medium: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
@@ -1615,6 +1917,7 @@ let usedWords = loadUsedWords();
 // Drop any remembered words that are no longer in the word lists (keeps the counter honest)
 ["easy","medium","hard"].forEach(t => {
   const valid = new Set(WORD_BANK[t]);
+  Object.values(WORD_PACKS).forEach(p => p[t].forEach(w => valid.add(w)));
   usedWords[t] = usedWords[t].filter(w => valid.has(w));
 });
 let activeDecks = { easy: [], medium: [], hard: [] };
@@ -1803,7 +2106,10 @@ function getTotalWordCount() {
 }
 
 function getUsedWordCount() {
-  return usedWords.easy.length + usedWords.medium.length + usedWords.hard.length;
+  return ["easy", "medium", "hard"].reduce((sum, t) => {
+    const inBank = new Set(WORD_BANK[t]);
+    return sum + usedWords[t].filter(w => inBank.has(w)).length;
+  }, 0);
 }
 
 function updateDeckStats() {
@@ -1867,7 +2173,7 @@ function tickTimer() {
     stopTimerInterval();
     syncTimerUI();
     playGentleChime();
-    showToast("Time's up!");
+    showTimesUp();
   }
 }
 
@@ -2192,24 +2498,19 @@ function renderCardVisual(card) {
   hintVisible = false;
   wordGraphic.classList.add("hidden");
 
-  if (card && card.tier === "easy") {
-    const svgMarkup = SVG_ART[card.word] || "";
-    wordGraphic.innerHTML = svgMarkup;
-    if (svgMarkup) {
-      hintWordBtn.classList.remove("hidden", "hint-shown");
-      hintBtnLabel.textContent = "Picture";
-    } else {
-      hintWordBtn.classList.add("hidden");
-    }
+  const svgMarkup = card ? artFor(card.word) : "";
+  wordGraphic.innerHTML = svgMarkup;
+  if (svgMarkup) {
+    hintWordBtn.classList.remove("hidden", "hint-shown");
+    hintBtnLabel.textContent = "Picture";
   } else {
-    wordGraphic.innerHTML = "";
     hintWordBtn.classList.add("hidden");
   }
 }
 
 hintWordBtn.addEventListener("click", (e) => {
   e.stopPropagation();
-  if (!isRevealed || !currentCard || currentCard.tier !== "easy") return;
+  if (!isRevealed || !currentCard || !wordGraphic.innerHTML) return;
 
   hintVisible = !hintVisible;
   if (hintVisible) {
@@ -2256,6 +2557,7 @@ function syncStatusUI() {
 }
 
 function loadNewWord(tier, notify = false) {
+  if (typeof hideTimesUp === "function") hideTimesUp();
   wordNumber += 1;
   currentCard = drawWord(tier);
   hasBeenViewed = false;
@@ -2356,6 +2658,147 @@ nextWordBtn.addEventListener("click", (e) => {
   loadNewWord(selectedTier, true);
 });
 
+// ==========================================
+// 10. FULL-SCREEN TIME'S UP ALERT
+// ==========================================
+const timesUpEl = document.getElementById("timesUp");
+function showTimesUp() {
+  timesUpEl.classList.remove("hidden");
+  // restart the flash animation each time
+  timesUpEl.style.animation = "none";
+  void timesUpEl.offsetWidth;
+  timesUpEl.style.animation = "";
+}
+function hideTimesUp() { timesUpEl.classList.add("hidden"); }
+timesUpEl.addEventListener("click", (e) => { e.stopPropagation(); hideTimesUp(); });
+
+// ==========================================
+// 11. WORD PACKS & MY WORDS
+// ==========================================
+const packsBtn = document.getElementById("packsBtn");
+const packsSummary = document.getElementById("packsSummary");
+const packsSheet = document.getElementById("packsSheet");
+const packsCloseBtn = document.getElementById("packsCloseBtn");
+const packList = document.getElementById("packList");
+const customInput = document.getElementById("customInput");
+const customSeg = document.getElementById("customSeg");
+const customAddBtn = document.getElementById("customAddBtn");
+const customList = document.getElementById("customList");
+let customTier = "easy";
+
+function customCount() {
+  return customWords.easy.length + customWords.medium.length + customWords.hard.length;
+}
+
+function updatePacksSummary() {
+  const parts = [];
+  if (enabledPacks.length) parts.push(enabledPacks.map(id => WORD_PACKS[id].label).join(", "));
+  const n = customCount();
+  if (n) parts.push(`${n} of mine`);
+  packsSummary.textContent = parts.length ? parts.join(" + ") : "Add more";
+}
+
+function renderPackList() {
+  packList.innerHTML = "";
+  Object.entries(WORD_PACKS).forEach(([id, pack]) => {
+    const total = pack.easy.length + pack.medium.length + pack.hard.length;
+    const row = document.createElement("div");
+    row.className = "pack-row" + (enabledPacks.includes(id) ? " on" : "");
+    row.setAttribute("role", "switch");
+    row.setAttribute("aria-checked", enabledPacks.includes(id) ? "true" : "false");
+    row.innerHTML = `<div class="pack-art">${artFor(pack.art)}</div>
+      <div class="pack-text"><b>${pack.label}</b><span>${total} words · every level · pictures</span></div>
+      <div class="switch"></div>`;
+    row.addEventListener("click", () => {
+      enabledPacks = enabledPacks.includes(id) ? enabledPacks.filter(p => p !== id) : enabledPacks.concat(id);
+      saveJSON(PACKS_KEY, enabledPacks);
+      renderPackList();
+      applyWordChanges();
+    });
+    packList.appendChild(row);
+  });
+}
+
+function renderCustomList() {
+  customList.innerHTML = "";
+  const all = [];
+  ["easy", "medium", "hard"].forEach(t => customWords[t].forEach(w => all.push([t, w])));
+  if (!all.length) {
+    const p = document.createElement("div");
+    p.className = "custom-empty";
+    p.textContent = "No words yet — add names, inside jokes or anything your family will love drawing.";
+    customList.appendChild(p);
+    return;
+  }
+  all.forEach(([t, w]) => {
+    const chip = document.createElement("span");
+    chip.className = `chip ${t}`;
+    const label = document.createElement("span");
+    label.textContent = w;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "✕";
+    x.setAttribute("aria-label", `Remove ${w}`);
+    x.addEventListener("click", () => {
+      customWords[t] = customWords[t].filter(v => v !== w);
+      saveJSON(CUSTOM_KEY, customWords);
+      renderCustomList();
+      applyWordChanges();
+    });
+    chip.appendChild(label);
+    chip.appendChild(x);
+    customList.appendChild(chip);
+  });
+}
+
+function addCustomWord() {
+  const raw = customInput.value.replace(/\s+/g, " ").trim();
+  if (!raw) { customInput.focus(); return; }
+  const word = raw.slice(0, 40);
+  const exists = ["easy", "medium", "hard"].some(t => WORD_BANK[t].some(w => w.toLowerCase() === word.toLowerCase()));
+  if (exists) {
+    showToast("That word is already in the deck");
+    return;
+  }
+  customWords[customTier].push(word);
+  saveJSON(CUSTOM_KEY, customWords);
+  customInput.value = "";
+  renderCustomList();
+  applyWordChanges();
+  showToast(`Added "${word}" for ${TIER_META[customTier].label}`);
+}
+
+function applyWordChanges() {
+  rebuildWordBank();
+  activeDecks = { easy: [], medium: [], hard: [] };
+  updateDeckStats();
+  updatePacksSummary();
+}
+
+customSeg.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    customTier = btn.dataset.tier;
+    customSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  });
+});
+customAddBtn.addEventListener("click", addCustomWord);
+customInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); addCustomWord(); }
+});
+
+packsBtn.addEventListener("click", () => {
+  renderPackList();
+  renderCustomList();
+  packsSheet.classList.remove("hidden");
+});
+function closePacksSheet() {
+  customInput.blur();
+  packsSheet.classList.add("hidden");
+}
+packsCloseBtn.addEventListener("click", closePacksSheet);
+packsSheet.addEventListener("click", (e) => { if (e.target === packsSheet) closePacksSheet(); });
+
+updatePacksSummary();
 updateDeckStats();
 syncSetupUI();
 </script>
