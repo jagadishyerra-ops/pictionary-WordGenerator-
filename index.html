@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Family Pictionary — Secret Word Card</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #18181B;
+    --muted: #52525B;
+    --border: #E4E4E7;
+
+    /* Refined Warm Sunlight Palette */
+    --easy: #0891B2;
+    --easy-bg: #F0F9FF;
+    --easy-border: #7DD3FC;
+    --easy-text: #0369A1;
+
+    --med: #D97706;
+    --med-bg: #FFFBEB;
+    --med-border: #FCD34D;
+    --med-text: #B45309;
+
+    --hard: #EA580C;
+    --hard-bg: #FFF7ED;
+    --hard-border: #FDBA74;
+    --hard-text: #C2410C;
+
+    --shadow-card: 0 10px 26px -8px rgba(24, 24, 27, 0.09), 0 3px 10px -3px rgba(24, 24, 27, 0.04);
+    --shadow-soft: 0 3px 10px -2px rgba(24, 24, 27, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: "Nunito", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 430px;
+    height: 100%;
+    max-height: 760px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Header Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 0 2px;
+  }
+
+  .brand {
+    font-size: 1.24rem;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-sun {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: #FFF7ED;
+    border: 1.5px solid #FED7AA;
+    color: #EA580C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+    background: #FFF7ED;
+    border-color: #FED7AA;
+  }
+
+  /* ==========================================
+     LANDING SETUP VIEW (FITS 100% ON ONE SCREEN)
+     ========================================== */
+  .setup-card {
+    flex: 1;
+    min-height: 0;
+    background: var(--surface);
+    border: 1.5px solid #EFECE6;
+    border-radius: 24px;
+    padding: 11px 14px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #FFFDF7 0%, #FFF7ED 100%);
+    border: 1.5px solid #FDE68A;
+    border-radius: 16px;
+    padding: 8px 11px;
+  }
+
+  .hero-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-banner h1 {
+    font-size: 1.56rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .hero-banner p {
+    font-size: 1.08rem;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .hero-scene {
+    width: 84px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-scene svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .setup-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-label {
+    font-size: 1.08rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .section-hint {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #EA580C;
+  }
+
+  /* Clean Player Category Selection (Purely for selecting players) */
+  .tier-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tier-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 11px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    gap: 8px;
+  }
+
+  .tier-row.active[data-tier="easy"] { border-color: var(--easy); background: var(--easy-bg); }
+  .tier-row.active[data-tier="medium"] { border-color: var(--med); background: var(--med-bg); }
+  .tier-row.active[data-tier="hard"] { border-color: var(--hard); background: var(--hard-bg); }
+
+  .tier-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .tier-badge-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+  }
+
+  .tier-text h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .tier-text span {
+    font-size: 0.92rem;
+    color: var(--muted);
+    display: block;
+  }
+
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .tier-row.active[data-tier="easy"] .check-circle { background: var(--easy); border-color: var(--easy); color: #FFFFFF; }
+  .tier-row.active[data-tier="medium"] .check-circle { background: var(--med); border-color: var(--med); color: #FFFFFF; }
+  .tier-row.active[data-tier="hard"] .check-circle { background: var(--hard); border-color: var(--hard); color: #FFFFFF; }
+
+  /* Dedicated Separate Timer Settings Grid */
+  .timer-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .timer-slot-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 6px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: #FAF9F6;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .timer-slot-card:active {
+    transform: scale(0.95);
+  }
+
+  .timer-slot-card.has-timer[data-timer-tier="easy"] {
+    border-color: var(--easy);
+    background: var(--easy-bg);
+  }
+
+  .timer-slot-card.has-timer[data-timer-tier="medium"] {
+    border-color: var(--med);
+    background: var(--med-bg);
+  }
+
+  .timer-slot-card.has-timer[data-timer-tier="hard"] {
+    border-color: var(--hard);
+    background: var(--hard-bg);
+  }
+
+  .timer-slot-card.disabled-tier {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .timer-slot-name {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .timer-slot-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .timer-slot-card:not(.has-timer) .timer-slot-val {
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Classic 3D Drum Picker (Inspired by iOS Wheel Picker with Recessed Frame & Glossy Center Bar) */
+  .wheel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .wheel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+
+  .wheel-label {
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .wheel-cue {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #EA580C;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .wheel-frame {
+    padding: 3px;
+    border-radius: 16px;
+    background: #F4F1EA;
+    border: 1.5px solid #E4E4E7;
+    box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.05), 0 2px 6px rgba(24, 24, 27, 0.04);
+  }
+
+  .wheel-container {
+    position: relative;
+    height: 104px;
+    border-radius: 12px;
+    background: linear-gradient(
+      180deg,
+      #CBD5E1 0%,
+      #F1F5F9 16%,
+      #FFFFFF 36%,
+      #FFFFFF 64%,
+      #F1F5F9 84%,
+      #CBD5E1 100%
+    );
+    box-shadow: inset 0 8px 14px -4px rgba(15, 23, 42, 0.35), inset 0 -8px 14px -4px rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  /* Glossy Horizontal Selection Bar across the middle slot */
+  .wheel-highlight {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 36px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(241, 245, 249, 0.45) 49%,
+      rgba(226, 232, 240, 0.55) 50%,
+      rgba(255, 255, 255, 0.7) 100%
+    );
+    border-top: 2px solid #94A3B8;
+    border-bottom: 2px solid #94A3B8;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .wheel-highlight.easy {
+    border-top-color: var(--easy);
+    border-bottom-color: var(--easy);
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0.65) 0%, rgba(186, 230, 253, 0.35) 50%, rgba(224, 242, 254, 0.55) 100%);
+  }
+
+  .wheel-highlight.medium {
+    border-top-color: var(--med);
+    border-bottom-color: var(--med);
+    background: linear-gradient(180deg, rgba(254, 243, 199, 0.65) 0%, rgba(253, 230, 138, 0.35) 50%, rgba(254, 243, 199, 0.55) 100%);
+  }
+
+  .wheel-highlight.hard {
+    border-top-color: var(--hard);
+    border-bottom-color: var(--hard);
+    background: linear-gradient(180deg, rgba(255, 237, 213, 0.65) 0%, rgba(254, 215, 170, 0.35) 50%, rgba(255, 237, 213, 0.55) 100%);
+  }
+
+  .wheel-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    opacity: 0.7;
+  }
+
+  .wheel-mask-top, .wheel-mask-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 30px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .wheel-mask-top {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(148, 163, 184, 0.55) 0%, rgba(241, 245, 249, 0.25) 60%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .wheel-mask-bottom {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(148, 163, 184, 0.55) 0%, rgba(241, 245, 249, 0.25) 60%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .wheel-scroller {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    padding: 34px 0; /* (104px - 36px) / 2 = 34px so neighboring items peek clearly above and below */
+  }
+
+  .wheel-scroller::-webkit-scrollbar { display: none; }
+
+  .wheel-item {
+    height: 36px;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+    opacity: 0.78;
+    transform: perspective(260px) rotateX(18deg) scale(0.93);
+    transition: transform 0.14s ease, opacity 0.14s ease, color 0.14s ease;
+  }
+
+  .wheel-item.selected {
+    color: #09090B;
+    font-weight: 900;
+    opacity: 1;
+    transform: perspective(260px) rotateX(0deg) scale(1.04);
+  }
+
+    .level-guide-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: #FAF9F6;
+    border: 1px solid #EBE7DF;
+    border-radius: 12px;
+    padding: 6px 8px;
+  }
+
+  .level-guide-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-align: center;
+  }
+
+  .level-guide-title {
+    font-size: 1.02rem;
+    font-weight: 900;
+  }
+
+  .level-guide-title.easy { color: var(--easy-text); }
+  .level-guide-title.medium { color: var(--med-text); }
+  .level-guide-title.hard { color: var(--hard-text); }
+
+  .level-guide-desc {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+
+  .deck-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #F7F5F0;
+    border: 1px solid #EBE7DF;
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    color: #EA580C;
+    font-weight: 800;
+    font-size: 0.98rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .primary-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    background: var(--hard);
+    color: #FFFFFF;
+    font-size: 1.24rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.32);
+    flex-shrink: 0;
+  }
+
+  .primary-btn:active { transform: scale(0.97); }
+  .primary-btn.easy { background: var(--easy); box-shadow: 0 6px 16px -4px rgba(8, 145, 178, 0.32); }
+  .primary-btn.medium { background: var(--med); box-shadow: 0 6px 16px -4px rgba(217, 119, 6, 0.32); }
+  .primary-btn.hard { background: var(--hard); box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.32); }
+
+  /* ==========================================
+     GAME VIEW (FITS 100% ON ONE SCREEN, ZERO SCROLL)
+     ========================================== */
+  .hidden { display: none !important; }
+
+  #gameView {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1.5px solid #EFECE6;
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+  }
+
+  .status-banner.viewed {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+  }
+
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .word-num-badge {
+    font-size: 1.02rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #FFFFFF;
+  }
+
+  .status-state-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #EA580C;
+  }
+
+  .status-banner.viewed .status-state-text { color: #B45309; }
+
+  .status-tier-pill {
+    font-size: 0.96rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .status-tier-pill.easy { background: var(--easy-bg); color: var(--easy-text); border: 1.5px solid var(--easy-border); }
+  .status-tier-pill.medium { background: var(--med-bg); color: var(--med-text); border: 1.5px solid var(--med-border); }
+  .status-tier-pill.hard { background: var(--hard-bg); color: var(--hard-text); border: 1.5px solid var(--hard-border); }
+
+  /* Flexible Card Stage */
+  .card-stage {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+
+  .card-stage::before {
+    content: "";
+    position: absolute;
+    inset: 5px -3px -5px 3px;
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 1.5px solid #E4E4E7;
+    z-index: 0;
+  }
+
+  .secret-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .secret-card:active { transform: scale(0.985); }
+  .cover-state.fresh-word { background: #FFFFFF; border: 2.5px solid #FDBA74; }
+  .cover-state.viewed-word { background: #FFFDF7; border: 2.5px dashed #F59E0B; }
+
+  .cover-standard-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .cover-shield {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: #FFF7ED;
+    border: 2px solid #FED7AA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #EA580C;
+    margin-bottom: 10px;
+  }
+
+  .viewed-word .cover-shield {
+    background: #FFFFFF;
+    border-color: #FDE68A;
+    color: #D97706;
+  }
+
+  .cover-title {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .cover-sub {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--muted);
+    max-width: 280px;
+    line-height: 1.35;
+  }
+
+  .cover-action-pill {
+    margin-top: 14px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fresh-word .cover-action-pill {
+    background: #EA580C;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.4);
+  }
+
+  .viewed-word .cover-action-pill {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1.5px solid #FCD34D;
+  }
+
+  /* Idle Timer Launch Pill */
+  .timer-idle-bar {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #F7F5F0;
+    border: 1.5px solid #E4E4E7;
+    padding: 5px 7px 5px 14px;
+    border-radius: 999px;
+  }
+
+  .timer-idle-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.24rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .timer-start-pill {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    background: var(--text);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+
+  /* GIANT ACTIVE TIMER MODE (~1 INCH TALL DIGITS) */
+  .timer-giant-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 4px 0;
+  }
+
+  .timer-giant-eyebrow {
+    font-size: 1.08rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .timer-giant-digits {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 5.1rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    margin: auto 0;
+  }
+
+  .timer-giant-digits.warning { color: #EA580C; }
+  .timer-giant-digits.expired { color: #DC2626; }
+
+  .timer-giant-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .timer-big-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--hard);
+    color: #FFFFFF;
+  }
+
+  .timer-big-btn.secondary {
+    background: #F4F4F5;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .timer-peek-footnote {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Revealed Card */
+  .revealed-state {
+    justify-content: space-between;
+    padding: 14px 16px;
+  }
+
+  .revealed-state.easy { border-color: var(--easy); background: #FFFFFF; }
+  .revealed-state.medium { border-color: var(--med); background: #FFFFFF; }
+  .revealed-state.hard { border-color: var(--hard); background: #FFFFFF; }
+
+  .revealed-top-pill {
+    font-size: 1.0rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #F4F4F5;
+    color: var(--muted);
+  }
+
+  .revealed-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .word-graphic {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .word-graphic svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .word-text {
+    font-size: 3.3rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--text);
+    word-break: break-word;
+    padding: 0 6px;
+  }
+
+  .word-text.medium-phrase { font-size: 2.6rem; }
+  .word-text.long-phrase { font-size: 2.15rem; }
+
+  .revealed-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .hide-word-pill {
+    flex: 1.15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: var(--text);
+    padding: 12px 10px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .hint-word-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--easy-text);
+    background: var(--easy-bg);
+    border: 1.5px solid var(--easy);
+    padding: 12px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+
+  .hint-word-btn:active {
+    transform: scale(0.95);
+  }
+
+  .hint-word-btn.hint-shown {
+    background: var(--easy);
+    color: #FFFFFF;
+  }
+
+  .swap-word-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+    background: #F7F5F0;
+    border: 1.5px solid #D4D4D8;
+    padding: 12px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+
+  .swap-word-btn:active {
+    transform: scale(0.95);
+    background: #FFF7ED;
+    border-color: #FED7AA;
+  }
+
+  /* Bottom Controls Section */
+  .controls-box {
+    background: var(--surface);
+    border: 1.5px solid #EFECE6;
+    border-radius: 22px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  .controls-box.locked {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.24rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: var(--hard);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.32);
+  }
+
+  .next-btn:active { transform: scale(0.97); }
+  .next-btn.easy { background: var(--easy); box-shadow: 0 6px 16px -4px rgba(8, 145, 178, 0.32); }
+  .next-btn.medium { background: var(--med); box-shadow: 0 6px 16px -4px rgba(217, 119, 6, 0.32); }
+  .next-btn.hard { background: var(--hard); box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.32); }
+
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #18181B;
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 50;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-sun">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </div>
+      <span>Family Pictionary</span>
+    </div>
+    <button id="setupToggleBtn" class="icon-btn hidden" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Setup</span>
+    </button>
+  </div>
+
+  <!-- LANDING SETUP SCREEN -->
+  <div id="setupView" class="setup-card">
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <h1>Family Pictionary</h1>
+        <p>Pass-and-play secret word cards with zero peeks</p>
+      </div>
+      <div class="hero-scene" aria-hidden="true">
+        <svg viewBox="0 0 120 82">
+          <!-- Soft warm floor shadow -->
+          <ellipse cx="60" cy="75" rx="46" ry="5" fill="#FDE68A" opacity="0.55"/>
+          <!-- Whiteboard -->
+          <rect x="28" y="8" width="64" height="40" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.4"/>
+          <rect x="32" y="12" width="56" height="32" rx="3" fill="#F8FAFC"/>
+          <!-- Sketching doodles on board (star, rocket/sun squiggle, marker tray) -->
+          <polygon points="48,18 50.5,23 56,23.8 52,27.5 53,33 48,30.2 43,33 44,27.5 40,23.8 45.5,23" fill="#FACC15" stroke="#EA580C" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M64 31 Q71 19 79 26" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="79" cy="26" r="2.3" fill="#EA580C"/>
+          <rect x="46" y="48" width="28" height="3.5" rx="1.5" fill="#94A3B8"/>
+          <!-- Left family member sketching -->
+          <circle cx="20" cy="43" r="6.5" fill="#FDBA74" stroke="#18181B" stroke-width="2"/>
+          <path d="M12 72 C12 56 28 56 28 72 Z" fill="#0891B2" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M25 58 L37 42" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="37" y1="42" x2="41" y2="38" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Center kid family member -->
+          <circle cx="60" cy="54" r="5.5" fill="#FDE68A" stroke="#18181B" stroke-width="2"/>
+          <path d="M53 74 C53 62 67 62 67 74 Z" fill="#D97706" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Right family member cheering/guessing -->
+          <circle cx="100" cy="44" r="6.5" fill="#F9A8D4" stroke="#18181B" stroke-width="2"/>
+          <path d="M92 72 C92 56 108 56 108 72 Z" fill="#EA580C" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M94 58 L84 48" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SEPARATE TIMER DRUM WHEELS PER PLAYER LEVEL -->
+    <div class="setup-block">
+      <div class="section-head">
+        <span class="section-label">1. Timers (mins) by Player Level</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+        <!-- Young Kids Timer Wheel -->
+        <div class="wheel-section">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--easy-text); text-align:center;">Young Kids</div>
+          <div class="wheel-frame">
+            <div class="wheel-container" style="height:84px;">
+              <div class="wheel-mask-top"></div>
+              <div id="timerWheelHighlightEasy" class="wheel-highlight easy" style="height:32px; padding:0 5px;">
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="11 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+              </div>
+              <div id="timerWheelScrollerEasy" class="wheel-scroller" style="padding:26px 0;"></div>
+              <div class="wheel-mask-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Older Kids Timer Wheel -->
+        <div class="wheel-section">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--med-text); text-align:center;">Older Kids</div>
+          <div class="wheel-frame">
+            <div class="wheel-container" style="height:84px;">
+              <div class="wheel-mask-top"></div>
+              <div id="timerWheelHighlightMedium" class="wheel-highlight medium" style="height:32px; padding:0 5px;">
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+              </div>
+              <div id="timerWheelScrollerMedium" class="wheel-scroller" style="padding:26px 0;"></div>
+              <div class="wheel-mask-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adults Timer Wheel -->
+        <div class="wheel-section">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--hard-text); text-align:center;">Adults</div>
+          <div class="wheel-frame">
+            <div class="wheel-container" style="height:84px;">
+              <div class="wheel-mask-top"></div>
+              <div id="timerWheelHighlightHard" class="wheel-highlight hard" style="height:32px; padding:0 5px;">
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+              </div>
+              <div id="timerWheelScrollerHard" class="wheel-scroller" style="padding:26px 0;"></div>
+              <div class="wheel-mask-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: FIRST PLAYER LEVEL DRUM WHEEL -->
+    <div class="wheel-section">
+      <div class="wheel-head">
+        <span class="wheel-label">2. First Player Level</span>
+        <span class="wheel-cue">⇅ Spin or tap</span>
+      </div>
+      <div class="wheel-frame">
+        <div class="wheel-container">
+          <div class="wheel-mask-top"></div>
+          <div id="setupWheelHighlight" class="wheel-highlight easy">
+            <span class="wheel-arrows"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+            <span class="wheel-arrows"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+          </div>
+          <div id="setupWheelScroller" class="wheel-scroller"></div>
+          <div class="wheel-mask-bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-guide-strip" aria-label="Word types by player level">
+      <div class="level-guide-chip">
+        <span class="level-guide-title easy">Young Kids</span>
+        <span class="level-guide-desc">Simple words + picture hint</span>
+      </div>
+      <div class="level-guide-chip">
+        <span class="level-guide-title medium">Older Kids</span>
+        <span class="level-guide-desc">Actions, sports &amp; scenes</span>
+      </div>
+      <div class="level-guide-chip">
+        <span class="level-guide-title hard">Adults</span>
+        <span class="level-guide-desc">Idioms &amp; tricky concepts</span>
+      </div>
+    </div>
+
+    <div class="deck-stats">
+      <span id="deckStatsText">460 of 460 words unused</span>
+      <button id="resetDeckBtn" class="reset-link" type="button">Reset Used Words</button>
+    </div>
+
+    <button id="startGameBtn" class="primary-btn easy" type="button">Start with Young Kids</button>
+  </div>
+
+  <!-- MAIN GAME SCREEN -->
+  <div id="gameView" class="hidden">
+    <!-- Clear Round & State Tracker -->
+    <div id="statusBanner" class="status-banner fresh">
+      <div class="status-left">
+        <span id="wordNumBadge" class="word-num-badge">Word #1</span>
+        <span id="statusStateText" class="status-state-text">● New Word Ready</span>
+      </div>
+      <span id="statusTierPill" class="status-tier-pill easy">Young Kids</span>
+    </div>
+
+    <!-- Secret Card Stage -->
+    <div id="cardStage" class="card-stage">
+      <!-- Hidden Cover View -->
+      <div id="coverCard" class="secret-card cover-state fresh-word">
+        <div id="coverStandardBody" class="cover-standard-body">
+          <div id="coverShield" class="cover-shield"></div>
+          <div id="coverTitle" class="cover-title">Word #1 Ready!</div>
+          <div id="coverSub" class="cover-sub">Give the phone to the drawer</div>
+          <div id="coverActionPill" class="cover-action-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="coverActionText">Tap to See Word</span>
+          </div>
+
+          <!-- Optional Idle Timer Bar -->
+          <div id="timerIdleBar" class="timer-idle-bar hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+            <span id="timerIdleReadout" class="timer-idle-label">2:00</span>
+            <button id="timerStartBtn" class="timer-start-pill" type="button">Start Timer</button>
+          </div>
+        </div>
+
+        <!-- Giant Active Timer Display (~1 inch tall digits once started) -->
+        <div id="timerGiantStage" class="timer-giant-stage hidden">
+          <div id="timerGiantEyebrow" class="timer-giant-eyebrow">Drawing Time Left</div>
+          <div id="timerGiantDigits" class="timer-giant-digits">2:00</div>
+          <div>
+            <div class="timer-giant-actions">
+              <button id="timerPauseResumeBtn" class="timer-big-btn" type="button">Pause</button>
+              <button id="timerResetBtn" class="timer-big-btn secondary" type="button">Reset</button>
+            </div>
+            <div class="timer-peek-footnote">Tap outside buttons to see word again</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revealed Word View -->
+      <div id="revealedCard" class="secret-card revealed-state easy hidden">
+        <div id="categoryTag" class="revealed-top-pill">Young Kids • Word #1</div>
+
+        <div class="revealed-center">
+          <div id="wordGraphic" class="word-graphic hidden"></div>
+          <div id="wordText" class="word-text">Rocket</div>
+        </div>
+
+        <div class="revealed-actions">
+          <button id="hintWordBtn" class="hint-word-btn hidden" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="hintBtnLabel">Picture</span>
+          </button>
+          <button id="hideWordBtn" class="hide-word-pill" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Done</span>
+          </button>
+          <button id="swapWordBtn" class="swap-word-btn" type="button" title="Skip this word for another in the same turn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            <span>Skip</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls (Scroll Wheel + Next Button) -->
+    <div id="controlsBox" class="controls-box">
+      <div class="wheel-head">
+        <span class="wheel-label">Next Player Difficulty</span>
+        <span class="wheel-cue">⇅ Spin or tap to pick</span>
+      </div>
+      <div class="wheel-frame">
+        <div class="wheel-container" id="wheelContainer">
+          <div class="wheel-mask-top"></div>
+          <div id="wheelHighlight" class="wheel-highlight easy">
+            <span class="wheel-arrows"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+            <span class="wheel-arrows"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+          </div>
+          <div id="wheelScroller" class="wheel-scroller"></div>
+          <div class="wheel-mask-bottom"></div>
+        </div>
+      </div>
+
+      <button id="nextWordBtn" class="next-btn easy" type="button">
+        <span id="nextBtnLabel">Next Word (Young Kids)</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ==========================================
+// 1. DEDICATED 1-TO-1 VECTOR GRAPHICS FOR EVERY YOUNG KIDS WORD
+// ==========================================
+// Every single Young Kids word has its own exact custom SVG graphic (no generic mismatched fallbacks!)
+const SVG_ART = {
+  // Animals (24)
+  Dog: `<svg viewBox="0 0 110 110"><ellipse cx="25" cy="55" rx="10" ry="20" transform="rotate(14 25 55)" fill="#78350F" stroke="#18181B" stroke-width="3.2"/><ellipse cx="85" cy="55" rx="10" ry="20" transform="rotate(-14 85 55)" fill="#78350F" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="56" r="28" fill="#FDE68A" stroke="#18181B" stroke-width="3.2"/><circle cx="45" cy="51" r="4" fill="#18181B"/><circle cx="65" cy="51" r="4" fill="#18181B"/><ellipse cx="55" cy="62" rx="7" ry="5" fill="#18181B"/><path d="M47 71 Q55 78 63 71" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/></svg>`,
+  Cat: `<svg viewBox="0 0 110 110"><polygon points="26,46 30,16 48,34" fill="#EA580C" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="84,46 80,16 62,34" fill="#EA580C" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="55" cy="58" r="30" fill="#FDBA74" stroke="#18181B" stroke-width="3.2"/><circle cx="44" cy="54" r="4" fill="#18181B"/><circle cx="66" cy="54" r="4" fill="#18181B"/><polygon points="50,62 60,62 55,68" fill="#EC4899"/><path d="M47 71 Q55 76 63 71" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/><line x1="16" y1="58" x2="34" y2="60" stroke="#18181B" stroke-width="2.5"/><line x1="76" y1="60" x2="94" y2="58" stroke="#18181B" stroke-width="2.5"/></svg>`,
+  Fish: `<svg viewBox="0 0 110 110"><polygon points="76,55 96,36 96,74" fill="#F97316" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="48" cy="55" rx="31" ry="20" fill="#06B6D4" stroke="#18181B" stroke-width="3.2"/><circle cx="32" cy="50" r="5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/><circle cx="31" cy="50" r="2.2" fill="#18181B"/><path d="M48 45 Q55 55 48 65" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/></svg>`,
+  Bird: `<svg viewBox="0 0 110 110"><ellipse cx="52" cy="60" rx="26" ry="20" fill="#38BDF8" stroke="#18181B" stroke-width="3.2"/><circle cx="68" cy="40" r="15" fill="#38BDF8" stroke="#18181B" stroke-width="3.2"/><polygon points="82,38 96,43 82,48" fill="#FACC15" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/><circle cx="72" cy="37" r="3" fill="#18181B"/><path d="M40 58 Q52 46 60 62" fill="#0284C7" stroke="#18181B" stroke-width="2.8"/><line x1="46" y1="80" x2="46" y2="92" stroke="#EA580C" stroke-width="3.5"/><line x1="58" y1="80" x2="58" y2="92" stroke="#EA580C" stroke-width="3.5"/></svg>`,
+  Lion: `<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="38" fill="#D97706" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="57" r="25" fill="#FDE68A" stroke="#18181B" stroke-width="3"/><circle cx="46" cy="52" r="3.5" fill="#18181B"/><circle cx="64" cy="52" r="3.5" fill="#18181B"/><polygon points="50,60 60,60 55,66" fill="#78350F"/><path d="M48 70 Q55 76 62 70" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+  Bear: `<svg viewBox="0 0 110 110"><circle cx="30" cy="30" r="12" fill="#92400E" stroke="#18181B" stroke-width="3.2"/><circle cx="80" cy="30" r="12" fill="#92400E" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="58" r="31" fill="#92400E" stroke="#18181B" stroke-width="3.2"/><ellipse cx="55" cy="65" rx="14" ry="11" fill="#FDE68A"/><circle cx="44" cy="51" r="3.5" fill="#18181B"/><circle cx="66" cy="51" r="3.5" fill="#18181B"/><ellipse cx="55" cy="61" rx="5" ry="3.5" fill="#18181B"/></svg>`,
+  Pig: `<svg viewBox="0 0 110 110"><polygon points="26,38 22,18 42,28" fill="#F472B6" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="84,38 88,18 68,28" fill="#F472B6" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="55" cy="58" r="30" fill="#F9A8D4" stroke="#18181B" stroke-width="3.2"/><ellipse cx="55" cy="64" rx="13" ry="9" fill="#F472B6" stroke="#18181B" stroke-width="2.8"/><circle cx="50" cy="64" r="2.2" fill="#18181B"/><circle cx="60" cy="64" r="2.2" fill="#18181B"/><circle cx="43" cy="50" r="3.5" fill="#18181B"/><circle cx="67" cy="50" r="3.5" fill="#18181B"/></svg>`,
+  Elephant: `<svg viewBox="0 0 110 110"><ellipse cx="24" cy="54" rx="14" ry="22" fill="#94A3B8" stroke="#18181B" stroke-width="3.2"/><ellipse cx="86" cy="54" rx="14" ry="22" fill="#94A3B8" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="52" r="26" fill="#CBD5E1" stroke="#18181B" stroke-width="3.2"/><path d="M48 60 L48 86 Q48 94 58 92 Q64 90 62 84" fill="none" stroke="#94A3B8" stroke-width="11" stroke-linecap="round"/><path d="M48 60 L48 86 Q48 94 58 92 Q64 90 62 84" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/><circle cx="45" cy="46" r="3.5" fill="#18181B"/><circle cx="65" cy="46" r="3.5" fill="#18181B"/></svg>`,
+  Giraffe: `<svg viewBox="0 0 110 110"><rect x="44" y="42" width="22" height="54" rx="8" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="34" r="18" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><line x1="47" y1="18" x2="45" y2="10" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/><line x1="63" y1="18" x2="65" y2="10" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/><circle cx="45" cy="10" r="3" fill="#B45309"/><circle cx="65" cy="10" r="3" fill="#B45309"/><circle cx="52" cy="60" r="4" fill="#B45309"/><circle cx="58" cy="76" r="4" fill="#B45309"/><circle cx="48" cy="31" r="3" fill="#18181B"/><circle cx="62" cy="31" r="3" fill="#18181B"/></svg>`,
+  Frog: `<svg viewBox="0 0 110 110"><circle cx="38" cy="34" r="11" fill="#22C55E" stroke="#18181B" stroke-width="3.2"/><circle cx="72" cy="34" r="11" fill="#22C55E" stroke="#18181B" stroke-width="3.2"/><ellipse cx="55" cy="62" rx="34" ry="24" fill="#4ADE80" stroke="#18181B" stroke-width="3.2"/><circle cx="38" cy="34" r="4.5" fill="#FFFFFF"/><circle cx="72" cy="34" r="4.5" fill="#FFFFFF"/><circle cx="38" cy="34" r="2.2" fill="#18181B"/><circle cx="72" cy="34" r="2.2" fill="#18181B"/><path d="M36 64 Q55 78 74 64" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+  Turtle: `<svg viewBox="0 0 110 110"><ellipse cx="26" cy="64" rx="12" ry="9" fill="#4ADE80" stroke="#18181B" stroke-width="3"/><circle cx="22" cy="62" r="2.5" fill="#18181B"/><rect x="38" y="70" width="10" height="14" rx="4" fill="#4ADE80" stroke="#18181B" stroke-width="3"/><rect x="68" y="70" width="10" height="14" rx="4" fill="#4ADE80" stroke="#18181B" stroke-width="3"/><path d="M32 68 A26 26 0 0 1 86 68 Z" fill="#0891B2" stroke="#18181B" stroke-width="3.2"/><line x1="30" y1="68" x2="88" y2="68" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/></svg>`,
+  Snake: `<svg viewBox="0 0 110 110"><path d="M26 82 Q26 64 56 64 Q82 64 82 48 Q82 34 52 34 L36 34" fill="none" stroke="#22C55E" stroke-width="14" stroke-linecap="round"/><path d="M26 82 Q26 64 56 64 Q82 64 82 48 Q82 34 52 34 L36 34" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/><circle cx="34" cy="34" r="10" fill="#22C55E" stroke="#18181B" stroke-width="3"/><circle cx="31" cy="31" r="2.5" fill="#18181B"/><path d="M24 35 L14 32 M24 35 L14 39" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  Owl: `<svg viewBox="0 0 110 110"><ellipse cx="55" cy="58" rx="28" ry="33" fill="#92400E" stroke="#18181B" stroke-width="3.2"/><circle cx="43" cy="46" r="11" fill="#FEF3C7" stroke="#18181B" stroke-width="3"/><circle cx="67" cy="46" r="11" fill="#FEF3C7" stroke="#18181B" stroke-width="3"/><circle cx="43" cy="46" r="4.5" fill="#18181B"/><circle cx="67" cy="46" r="4.5" fill="#18181B"/><polygon points="50,55 60,55 55,64" fill="#FACC15" stroke="#18181B" stroke-width="2.5"/></svg>`,
+  Penguin: `<svg viewBox="0 0 110 110"><ellipse cx="55" cy="56" rx="26" ry="34" fill="#18181B"/><ellipse cx="55" cy="62" rx="17" ry="24" fill="#FFFFFF"/><circle cx="47" cy="42" r="3" fill="#FFFFFF"/><circle cx="63" cy="42" r="3" fill="#FFFFFF"/><polygon points="49,48 61,48 55,55" fill="#F97316"/><ellipse cx="42" cy="90" rx="9" ry="4" fill="#F97316"/><ellipse cx="68" cy="90" rx="9" ry="4" fill="#F97316"/></svg>`,
+  Shark: `<svg viewBox="0 0 110 110"><polygon points="50,22 64,46 42,46" fill="#64748B" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><path d="M16 58 Q48 34 84 54 L98 40 L94 68 L84 62 Q48 78 16 58 Z" fill="#94A3B8" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="53" r="3" fill="#18181B"/><path d="M24 62 L36 62" stroke="#18181B" stroke-width="2.8"/></svg>`,
+  Whale: `<svg viewBox="0 0 110 110"><path d="M44 26 Q38 14 30 18 M48 26 Q54 14 62 18" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/><path d="M18 62 Q18 36 52 36 Q78 36 82 58 L96 46 L94 68 L80 64 Q76 80 48 80 Q18 80 18 62 Z" fill="#0284C7" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="56" r="3.5" fill="#18181B"/></svg>`,
+  Octopus: `<svg viewBox="0 0 110 110"><circle cx="55" cy="42" r="24" fill="#EC4899" stroke="#18181B" stroke-width="3.2"/><path d="M35 60 Q24 78 30 90 M46 64 Q42 82 46 92 M64 64 Q68 82 64 92 M75 60 Q86 78 80 90" fill="none" stroke="#EC4899" stroke-width="8" stroke-linecap="round"/><circle cx="47" cy="42" r="3.5" fill="#18181B"/><circle cx="63" cy="42" r="3.5" fill="#18181B"/></svg>`,
+  Crab: `<svg viewBox="0 0 110 110"><circle cx="26" cy="36" r="11" fill="#EF4444" stroke="#18181B" stroke-width="3"/><circle cx="84" cy="36" r="11" fill="#EF4444" stroke="#18181B" stroke-width="3"/><ellipse cx="55" cy="64" rx="28" ry="18" fill="#EF4444" stroke="#18181B" stroke-width="3.2"/><line x1="45" y1="48" x2="45" y2="38" stroke="#18181B" stroke-width="3"/><line x1="65" y1="48" x2="65" y2="38" stroke="#18181B" stroke-width="3"/><circle cx="45" cy="38" r="3" fill="#18181B"/><circle cx="65" cy="38" r="3" fill="#18181B"/></svg>`,
+  Butterfly: `<svg viewBox="0 0 110 110"><ellipse cx="35" cy="42" rx="20" ry="16" fill="#EA580C" stroke="#18181B" stroke-width="3.2"/><ellipse cx="75" cy="42" rx="20" ry="16" fill="#EA580C" stroke="#18181B" stroke-width="3.2"/><ellipse cx="37" cy="66" rx="16" ry="13" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><ellipse cx="73" cy="66" rx="16" ry="13" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><rect x="51" y="28" width="8" height="54" rx="4" fill="#18181B"/></svg>`,
+  Bee: `<svg viewBox="0 0 110 110"><ellipse cx="46" cy="32" rx="12" ry="16" fill="#E0F2FE" stroke="#18181B" stroke-width="2.8"/><ellipse cx="64" cy="32" rx="12" ry="16" fill="#E0F2FE" stroke="#18181B" stroke-width="2.8"/><ellipse cx="55" cy="60" rx="28" ry="20" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><line x1="46" y1="41" x2="46" y2="79" stroke="#18181B" stroke-width="6"/><line x1="62" y1="41" x2="62" y2="79" stroke="#18181B" stroke-width="6"/><circle cx="35" cy="56" r="3" fill="#18181B"/></svg>`,
+  Spider: `<svg viewBox="0 0 110 110"><line x1="55" y1="10" x2="55" y2="36" stroke="#94A3B8" stroke-width="2.5"/><path d="M36 52 L16 40 M34 60 L14 60 M36 68 L18 82 M74 52 L94 40 M76 60 L96 60 M74 68 L92 82" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/><circle cx="55" cy="60" r="20" fill="#27272A"/><circle cx="48" cy="56" r="3.5" fill="#FFFFFF"/><circle cx="62" cy="56" r="3.5" fill="#FFFFFF"/></svg>`,
+  Rabbit: `<svg viewBox="0 0 110 110"><ellipse cx="42" cy="28" rx="8" ry="22" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><ellipse cx="68" cy="28" rx="8" ry="22" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="64" r="26" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><circle cx="46" cy="59" r="3.5" fill="#18181B"/><circle cx="64" cy="59" r="3.5" fill="#18181B"/><circle cx="55" cy="67" r="4" fill="#F472B6"/></svg>`,
+  Dinosaur: `<svg viewBox="0 0 110 110"><path d="M24 78 Q28 50 56 50 L69 25 Q80 23 82 34 L71 56 L71 84 L60 84 L60 70 L44 70 L44 84 L33 84 L33 72 Z" fill="#22C55E" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="74" cy="31" r="2.8" fill="#18181B"/></svg>`,
+  Unicorn: `<svg viewBox="0 0 110 110"><polygon points="62,32 76,10 72,36" fill="#FACC15" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/><path d="M36 86 L36 52 Q36 30 62 30 Q78 30 78 46 Q78 58 62 58 L62 86 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><path d="M36 42 Q24 50 28 66" fill="none" stroke="#EC4899" stroke-width="7" stroke-linecap="round"/><circle cx="65" cy="41" r="3" fill="#18181B"/></svg>`,
+
+  // Food & Treats (14)
+  Apple: `<svg viewBox="0 0 110 110"><path d="M55 34 C37 28 22 41 24 63 C26 82 41 92 55 88 C69 92 84 82 86 63 C88 41 73 28 55 34 Z" fill="#EF4444" stroke="#18181B" stroke-width="3.2"/><path d="M55 32 Q57 17 66 14" fill="none" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="68" cy="23" rx="10" ry="5.5" transform="rotate(-22 68 23)" fill="#22C55E" stroke="#18181B" stroke-width="2.6"/></svg>`,
+  Banana: `<svg viewBox="0 0 110 110"><path d="M26 76 Q64 88 86 26 Q88 20 80 22 Q62 66 24 68 Q18 70 26 76 Z" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Pizza: `<svg viewBox="0 0 110 110"><polygon points="55,14 20,86 90,86" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><path d="M18 82 Q55 93 92 82" fill="none" stroke="#D97706" stroke-width="9" stroke-linecap="round"/><circle cx="55" cy="44" r="6" fill="#EF4444"/><circle cx="42" cy="66" r="6" fill="#EF4444"/><circle cx="67" cy="68" r="6" fill="#EF4444"/></svg>`,
+  "Ice Cream": `<svg viewBox="0 0 110 110"><polygon points="36,52 74,52 55,96" fill="#D97706" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="55" cy="39" r="20" fill="#F472B6" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="17" r="6" fill="#EF4444" stroke="#18181B" stroke-width="2.6"/></svg>`,
+  Cake: `<svg viewBox="0 0 110 110"><rect x="22" y="48" width="66" height="40" rx="6" fill="#F472B6" stroke="#18181B" stroke-width="3.2"/><path d="M22 62 Q33 70 44 62 T66 62 T88 62" fill="none" stroke="#FFFFFF" stroke-width="5"/><rect x="51" y="28" width="8" height="20" fill="#38BDF8" stroke="#18181B" stroke-width="2.5"/><circle cx="55" cy="20" r="5" fill="#FACC15"/></svg>`,
+  Cookie: `<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="34" fill="#D97706" stroke="#18181B" stroke-width="3.2"/><circle cx="42" cy="42" r="4.5" fill="#451A03"/><circle cx="66" cy="40" r="4" fill="#451A03"/><circle cx="54" cy="58" r="5" fill="#451A03"/><circle cx="38" cy="66" r="4" fill="#451A03"/><circle cx="68" cy="68" r="4.5" fill="#451A03"/></svg>`,
+  Donut: `<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="34" fill="#F59E0B" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="55" r="28" fill="#F472B6"/><circle cx="55" cy="55" r="12" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Burger: `<svg viewBox="0 0 110 110"><path d="M22 48 A33 24 0 0 1 88 48 Z" fill="#F59E0B" stroke="#18181B" stroke-width="3.2"/><rect x="18" y="52" width="74" height="8" rx="4" fill="#22C55E"/><rect x="20" y="62" width="70" height="11" rx="5" fill="#78350F" stroke="#18181B" stroke-width="2.8"/><rect x="22" y="75" width="66" height="12" rx="6" fill="#F59E0B" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Watermelon: `<svg viewBox="0 0 110 110"><path d="M16 42 A39 39 0 0 0 94 42 Z" fill="#EF4444" stroke="#18181B" stroke-width="3.2"/><path d="M16 42 A39 39 0 0 0 94 42" fill="none" stroke="#16A34A" stroke-width="7"/><circle cx="42" cy="56" r="2.8" fill="#18181B"/><circle cx="55" cy="64" r="2.8" fill="#18181B"/><circle cx="68" cy="56" r="2.8" fill="#18181B"/></svg>`,
+  Strawberry: `<svg viewBox="0 0 110 110"><path d="M30 38 Q55 30 80 38 Q82 74 55 92 Q28 74 30 38 Z" fill="#EF4444" stroke="#18181B" stroke-width="3.2"/><polygon points="34,36 55,22 76,36 55,42" fill="#22C55E" stroke="#18181B" stroke-width="2.6"/><circle cx="46" cy="54" r="2" fill="#FACC15"/><circle cx="64" cy="54" r="2" fill="#FACC15"/><circle cx="55" cy="68" r="2" fill="#FACC15"/></svg>`,
+  Grapes: `<svg viewBox="0 0 110 110"><path d="M55 16 L55 30" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round"/><circle cx="42" cy="42" r="11" fill="#9333EA" stroke="#18181B" stroke-width="2.8"/><circle cx="68" cy="42" r="11" fill="#9333EA" stroke="#18181B" stroke-width="2.8"/><circle cx="36" cy="60" r="11" fill="#A855F7" stroke="#18181B" stroke-width="2.8"/><circle cx="55" cy="60" r="11" fill="#A855F7" stroke="#18181B" stroke-width="2.8"/><circle cx="74" cy="60" r="11" fill="#A855F7" stroke="#18181B" stroke-width="2.8"/><circle cx="46" cy="78" r="11" fill="#9333EA" stroke="#18181B" stroke-width="2.8"/><circle cx="64" cy="78" r="11" fill="#9333EA" stroke="#18181B" stroke-width="2.8"/><circle cx="55" cy="92" r="10" fill="#7E22CE" stroke="#18181B" stroke-width="2.8"/></svg>`,
+  Carrot: `<svg viewBox="0 0 110 110"><path d="M68 32 Q80 14 88 22 M68 32 Q88 26 84 38" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round"/><polygon points="62,26 80,44 26,88" fill="#F97316" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Popcorn: `<svg viewBox="0 0 110 110"><circle cx="40" cy="36" r="11" fill="#FEF08A" stroke="#18181B" stroke-width="2.8"/><circle cx="56" cy="30" r="12" fill="#FFFFFF" stroke="#18181B" stroke-width="2.8"/><circle cx="70" cy="38" r="11" fill="#FEF08A" stroke="#18181B" stroke-width="2.8"/><polygon points="28,44 82,44 74,92 36,92" fill="#EF4444" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><line x1="46" y1="44" x2="48" y2="92" stroke="#FFFFFF" stroke-width="6"/><line x1="64" y1="44" x2="62" y2="92" stroke="#FFFFFF" stroke-width="6"/></svg>`,
+  Cupcake: `<svg viewBox="0 0 110 110"><path d="M26 54 Q26 28 55 28 Q84 28 84 54 Z" fill="#F472B6" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="20" r="6" fill="#EF4444" stroke="#18181B" stroke-width="2.5"/><polygon points="28,54 82,54 74,90 36,90" fill="#38BDF8" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+
+  // Vehicles & Space (14)
+  Car: `<svg viewBox="0 0 110 110"><path d="M25 56 L36 34 L74 34 L85 56 L95 58 L95 76 L15 76 L15 58 Z" fill="#0891B2" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><rect x="39" y="39" width="32" height="15" rx="3.5" fill="#E0F2FE" stroke="#18181B" stroke-width="2.8"/><circle cx="32" cy="76" r="10" fill="#27272A" stroke="#18181B" stroke-width="3.2"/><circle cx="78" cy="76" r="10" fill="#27272A" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Bus: `<svg viewBox="0 0 110 110"><rect x="14" y="28" width="82" height="48" rx="10" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><rect x="22" y="36" width="16" height="16" rx="3" fill="#E0F2FE" stroke="#18181B" stroke-width="2.5"/><rect x="44" y="36" width="16" height="16" rx="3" fill="#E0F2FE" stroke="#18181B" stroke-width="2.5"/><rect x="66" y="36" width="22" height="16" rx="3" fill="#E0F2FE" stroke="#18181B" stroke-width="2.5"/><circle cx="32" cy="78" r="10" fill="#27272A" stroke="#18181B" stroke-width="3.2"/><circle cx="78" cy="78" r="10" fill="#27272A" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Train: `<svg viewBox="0 0 110 110"><rect x="26" y="18" width="58" height="62" rx="10" fill="#EF4444" stroke="#18181B" stroke-width="3.2"/><rect x="34" y="28" width="42" height="22" rx="4" fill="#E0F2FE" stroke="#18181B" stroke-width="2.8"/><circle cx="40" cy="64" r="5" fill="#FACC15"/><circle cx="70" cy="64" r="5" fill="#FACC15"/><line x1="28" y1="92" x2="82" y2="92" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  Airplane: `<svg viewBox="0 0 110 110"><polygon points="55,14 64,46 98,60 98,68 64,62 64,84 76,92 76,98 55,92 34,98 34,92 46,84 46,62 12,68 12,60 46,46" fill="#38BDF8" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Rocket: `<svg viewBox="0 0 110 110"><path d="M38 72 L20 82 L36 56 Z" fill="#0284C7" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/><path d="M72 72 L90 82 L74 56 Z" fill="#0284C7" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/><path d="M55 12 C72 30 76 54 71 75 L39 75 C34 54 38 30 55 12 Z" fill="#F97316" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="55" cy="51" r="11" fill="#E0F2FE" stroke="#18181B" stroke-width="3.2"/><path d="M44 75 L55 95 L66 75 Z" fill="#FACC15" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  Boat: `<svg viewBox="0 0 110 110"><polygon points="55,14 55,64 24,64" fill="#EA580C" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="59,23 59,64 84,64" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="15,69 95,69 82,88 28,88" fill="#0891B2" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Bicycle: `<svg viewBox="0 0 110 110"><circle cx="28" cy="72" r="17" fill="none" stroke="#18181B" stroke-width="4.2"/><circle cx="82" cy="72" r="17" fill="none" stroke="#18181B" stroke-width="4.2"/><polyline points="28,72 50,46 72,46 82,72" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linejoin="round"/><line x1="50" y1="46" x2="56" y2="72" stroke="#EA580C" stroke-width="4.5"/></svg>`,
+  Helicopter: `<svg viewBox="0 0 110 110"><line x1="20" y1="26" x2="90" y2="26" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/><line x1="55" y1="26" x2="55" y2="38" stroke="#18181B" stroke-width="4"/><ellipse cx="55" cy="56" rx="26" ry="18" fill="#F97316" stroke="#18181B" stroke-width="3.2"/><line x1="80" y1="56" x2="98" y2="56" stroke="#18181B" stroke-width="4"/><line x1="34" y1="84" x2="76" y2="84" stroke="#18181B" stroke-width="4" stroke-linecap="round"/></svg>`,
+  Sun: `<svg viewBox="0 0 110 110"><g stroke="#EA580C" stroke-width="4.8" stroke-linecap="round"><line x1="55" y1="10" x2="55" y2="21"/><line x1="55" y1="89" x2="55" y2="100"/><line x1="10" y1="55" x2="21" y2="55"/><line x1="89" y1="55" x2="100" y2="55"/><line x1="23" y1="23" x2="31" y2="31"/><line x1="79" y1="79" x2="87" y2="87"/><line x1="87" y1="23" x2="79" y2="31"/><line x1="31" y1="79" x2="23" y2="87"/></g><circle cx="55" cy="55" r="23" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Moon: `<svg viewBox="0 0 110 110"><path d="M68 18 A36 36 0 1 0 90 72 A28 28 0 1 1 68 18 Z" fill="#FDE047" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Star: `<svg viewBox="0 0 110 110"><polygon points="55,12 67,38 96,42 74,62 80,91 55,77 30,91 36,62 14,42 43,38" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Cloud: `<svg viewBox="0 0 110 110"><path d="M30 76 H82 A18 18 0 0 0 80 40 A24 24 0 0 0 34 44 A16 16 0 0 0 30 76 Z" fill="#E0F2FE" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Rainbow: `<svg viewBox="0 0 110 110"><path d="M16 74 A39 39 0 0 1 94 74" fill="none" stroke="#EF4444" stroke-width="7.5" stroke-linecap="round"/><path d="M23 74 A32 32 0 0 1 87 74" fill="none" stroke="#F97316" stroke-width="7.5" stroke-linecap="round"/><path d="M30 74 A25 25 0 0 1 80 74" fill="none" stroke="#FACC15" stroke-width="7.5" stroke-linecap="round"/><path d="M37 74 A18 18 0 0 1 73 74" fill="none" stroke="#22C55E" stroke-width="7.5" stroke-linecap="round"/><path d="M44 74 A11 11 0 0 1 66 74" fill="none" stroke="#0891B2" stroke-width="7.5" stroke-linecap="round"/></svg>`,
+  Snowman: `<svg viewBox="0 0 110 110"><circle cx="55" cy="74" r="22" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="38" r="16" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><polygon points="55,38 74,42 55,44" fill="#F97316"/><circle cx="49" cy="34" r="2.5" fill="#18181B"/><circle cx="61" cy="34" r="2.5" fill="#18181B"/><line x1="20" y1="60" x2="35" y2="66" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><line x1="90" y1="60" x2="75" y2="66" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+
+  // Everyday Objects & Nature (28)
+  House: `<svg viewBox="0 0 110 110"><rect x="24" y="48" width="62" height="44" rx="5" fill="#FEF3C7" stroke="#18181B" stroke-width="3.2"/><polygon points="55,15 15,50 95,50" fill="#EA580C" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><rect x="47" y="64" width="16" height="28" rx="3" fill="#0891B2" stroke="#18181B" stroke-width="3"/></svg>`,
+  Tree: `<svg viewBox="0 0 110 110"><rect x="47" y="60" width="16" height="34" rx="3" fill="#92400E" stroke="#18181B" stroke-width="3.2"/><circle cx="36" cy="52" r="18" fill="#16A34A" stroke="#18181B" stroke-width="3.2"/><circle cx="74" cy="52" r="18" fill="#16A34A" stroke="#18181B" stroke-width="3.2"/><circle cx="55" cy="36" r="24" fill="#22C55E" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Flower: `<svg viewBox="0 0 110 110"><path d="M55 56 L55 96" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round"/><circle cx="55" cy="24" r="12" fill="#F472B6" stroke="#18181B" stroke-width="3"/><circle cx="76" cy="39" r="12" fill="#F472B6" stroke="#18181B" stroke-width="3"/><circle cx="68" cy="63" r="12" fill="#F472B6" stroke="#18181B" stroke-width="3"/><circle cx="42" cy="63" r="12" fill="#F472B6" stroke="#18181B" stroke-width="3"/><circle cx="34" cy="39" r="12" fill="#F472B6" stroke="#18181B" stroke-width="3"/><circle cx="55" cy="45" r="12" fill="#FACC15" stroke="#18181B" stroke-width="3"/></svg>`,
+  Ball: `<svg viewBox="0 0 110 110"><circle cx="55" cy="54" r="34" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2"/><polygon points="55,39 68,49 63,64 47,64 42,49" fill="#18181B"/><line x1="55" y1="20" x2="55" y2="39" stroke="#18181B" stroke-width="3.2"/><line x1="87" y1="45" x2="68" y2="49" stroke="#18181B" stroke-width="3.2"/><line x1="23" y1="45" x2="42" y2="49" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Balloon: `<svg viewBox="0 0 110 110"><ellipse cx="55" cy="42" rx="24" ry="29" fill="#EC4899" stroke="#18181B" stroke-width="3.2"/><polygon points="50,71 60,71 55,78" fill="#EC4899" stroke="#18181B" stroke-width="2.6"/><path d="M55 78 Q48 88 57 98" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+  Book: `<svg viewBox="0 0 110 110"><path d="M18 28 Q36 22 55 32 Q74 22 92 28 L92 84 Q74 78 55 88 Q36 78 18 84 Z" fill="#38BDF8" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><line x1="55" y1="32" x2="55" y2="88" stroke="#18181B" stroke-width="3"/></svg>`,
+  Pencil: `<svg viewBox="0 0 110 110"><polygon points="74,20 90,36 40,86 24,70" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="24,70 40,86 18,92" fill="#FDE68A" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/><polygon points="74,20 82,12 98,28 90,36" fill="#F472B6" stroke="#18181B" stroke-width="3"/></svg>`,
+  Scissors: `<svg viewBox="0 0 110 110"><circle cx="32" cy="78" r="12" fill="none" stroke="#EF4444" stroke-width="4.5"/><circle cx="78" cy="78" r="12" fill="none" stroke="#EF4444" stroke-width="4.5"/><line x1="38" y1="68" x2="76" y2="20" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/><line x1="72" y1="68" x2="34" y2="20" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  Clock: `<svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="36" fill="#FFFFFF" stroke="#0891B2" stroke-width="5"/><circle cx="55" cy="55" r="36" fill="none" stroke="#18181B" stroke-width="3"/><polyline points="55,32 55,55 72,64" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  Key: `<svg viewBox="0 0 110 110"><circle cx="36" cy="40" r="16" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><circle cx="36" cy="40" r="6" fill="#FFFFFF"/><path d="M48 52 L84 88 M72 76 L82 66 M80 84 L90 74" stroke="#18181B" stroke-width="5" stroke-linecap="round"/></svg>`,
+  Umbrella: `<svg viewBox="0 0 110 110"><path d="M16 54 A39 36 0 0 1 94 54 Z" fill="#0891B2" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><path d="M55 54 L55 84 Q55 94 45 92" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  Glasses: `<svg viewBox="0 0 110 110"><circle cx="32" cy="56" r="18" fill="#E0F2FE" stroke="#18181B" stroke-width="4"/><circle cx="78" cy="56" r="18" fill="#E0F2FE" stroke="#18181B" stroke-width="4"/><line x1="50" y1="54" x2="60" y2="54" stroke="#18181B" stroke-width="4"/></svg>`,
+  Hat: `<svg viewBox="0 0 110 110"><rect x="32" y="26" width="46" height="44" rx="6" fill="#334155" stroke="#18181B" stroke-width="3.2"/><rect x="32" y="58" width="46" height="10" fill="#EF4444"/><ellipse cx="55" cy="72" rx="40" ry="9" fill="#334155" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  Crown: `<svg viewBox="0 0 110 110"><polygon points="16,78 16,36 38,56 55,26 72,56 94,36 94,78" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="55" cy="21" r="5" fill="#0891B2"/></svg>`,
+  Guitar: `<svg viewBox="0 0 110 110"><line x1="62" y1="48" x2="88" y2="22" stroke="#78350F" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="68" r="22" fill="#F97316" stroke="#18181B" stroke-width="3.2"/><circle cx="45" cy="65" r="7" fill="#451A03"/></svg>`,
+  Camera: `<svg viewBox="0 0 110 110"><rect x="16" y="34" width="78" height="50" rx="10" fill="#334155" stroke="#18181B" stroke-width="3.2"/><rect x="38" y="24" width="34" height="10" rx="3" fill="#64748B" stroke="#18181B" stroke-width="2.8"/><circle cx="55" cy="59" r="15" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3.5"/></svg>`,
+  Lamp: `<svg viewBox="0 0 110 110"><polygon points="34,22 76,22 88,56 22,56" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><line x1="55" y1="56" x2="55" y2="86" stroke="#18181B" stroke-width="5"/><ellipse cx="55" cy="88" rx="20" ry="6" fill="#0891B2" stroke="#18181B" stroke-width="3"/></svg>`,
+  Hammer: `<svg viewBox="0 0 110 110"><line x1="55" y1="36" x2="55" y2="92" stroke="#B45309" stroke-width="9" stroke-linecap="round"/><rect x="28" y="20" width="54" height="20" rx="5" fill="#64748B" stroke="#18181B" stroke-width="3.2"/></svg>`,
+  "Gift Box": `<svg viewBox="0 0 110 110"><rect x="24" y="42" width="62" height="48" rx="8" fill="#F97316" stroke="#18181B" stroke-width="3.2"/><rect x="19" y="30" width="72" height="15" rx="5" fill="#FACC15" stroke="#18181B" stroke-width="3.2"/><line x1="55" y1="30" x2="55" y2="90" stroke="#0891B2" stroke-width="7"/></svg>`,
+  Robot: `<svg viewBox="0 0 110 110"><line x1="55" y1="14" x2="55" y2="28" stroke="#18181B" stroke-width="3.5"/><circle cx="55" cy="12" r="5.5" fill="#EA580C" stroke="#18181B" stroke-width="2.6"/><rect x="25" y="28" width="60" height="50" rx="12" fill="#CBD5E1" stroke="#18181B" stroke-width="3.2"/><circle cx="42" cy="48" r="7" fill="#22D3EE" stroke="#18181B" stroke-width="2.8"/><circle cx="68" cy="48" r="7" fill="#22D3EE" stroke="#18181B" stroke-width="2.8"/><rect x="39" y="62" width="32" height="8" rx="4" fill="#FACC15" stroke="#18181B" stroke-width="2.6"/></svg>`,
+  Ghost: `<svg viewBox="0 0 110 110"><path d="M28 88 L28 48 A27 27 0 0 1 82 48 L82 88 L71 78 L60 88 L50 78 L39 88 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="46" cy="48" r="4" fill="#18181B"/><circle cx="64" cy="48" r="4" fill="#18181B"/><circle cx="55" cy="60" r="5" fill="#18181B"/></svg>`,
+  Pumpkin: `<svg viewBox="0 0 110 110"><path d="M55 28 L59 16" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/><ellipse cx="55" cy="60" rx="34" ry="28" fill="#F97316" stroke="#18181B" stroke-width="3.2"/><ellipse cx="55" cy="60" rx="16" ry="28" fill="none" stroke="#18181B" stroke-width="2.6"/></svg>`,
+  Heart: `<svg viewBox="0 0 110 110"><path d="M55 90 C22 68 15 45 29 30 C40 19 51 26 55 37 C59 26 70 19 81 30 C95 45 88 68 55 90 Z" fill="#F43F5E" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`,
+  Diamond: `<svg viewBox="0 0 110 110"><polygon points="34,24 76,24 94,46 55,90 16,46" fill="#38BDF8" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><line x1="16" y1="46" x2="94" y2="46" stroke="#18181B" stroke-width="2.8"/></svg>`,
+  Tent: `<svg viewBox="0 0 110 110"><polygon points="55,20 14,84 96,84" fill="#FACC15" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="55,48 40,84 70,84" fill="#78350F"/></svg>`,
+  Mountain: `<svg viewBox="0 0 110 110"><polygon points="12,88 48,24 84,88" fill="#0891B2" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="48,88 74,38 98,88" fill="#0284C7" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><polygon points="48,24 38,42 48,39 58,42" fill="#FFFFFF"/></svg>`,
+  Volcano: `<svg viewBox="0 0 110 110"><polygon points="14,90 40,36 70,36 96,90" fill="#78350F" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><path d="M40 36 L47 52 L55 43 L63 54 L70 36 Z" fill="#EA580C"/><circle cx="50" cy="21" r="6" fill="#FACC15"/><circle cx="63" cy="15" r="4.5" fill="#EF4444"/></svg>`,
+  Cactus: `<svg viewBox="0 0 110 110"><rect x="46" y="20" width="18" height="68" rx="9" fill="#22C55E" stroke="#18181B" stroke-width="3.2"/><path d="M46 54 H30 V38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 46 H80 V30" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  Mushroom: `<svg viewBox="0 0 110 110"><rect x="43" y="54" width="24" height="34" rx="6" fill="#FEF3C7" stroke="#18181B" stroke-width="3.2"/><path d="M20 56 A35 32 0 0 1 90 56 Z" fill="#EF4444" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="42" cy="42" r="5" fill="#FFFFFF"/><circle cx="66" cy="40" r="6" fill="#FFFFFF"/><circle cx="55" cy="30" r="4.5" fill="#FFFFFF"/></svg>`,
+  Tooth: `<svg viewBox="0 0 110 110"><path d="M30 36 C30 20 46 20 55 28 C64 20 80 20 80 36 C80 56 74 88 65 88 C58 88 58 66 55 66 C52 66 52 88 45 88 C36 88 30 56 30 36 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/></svg>`
+};
+
+// ==========================================
+// 2. CURATED WORD LIBRARY (400+ WORDS, 100% EXACT GRAPHICS FOR YOUNG KIDS)
+// ==========================================
+// Young Kids tier uses the exact keys of SVG_ART so every single word matches its illustration 100%
+const WORD_BANK = {
+  easy: Object.keys(SVG_ART),
+
+  medium: [
+    "Skateboarding","Surfing","Skiing","Snowboarding","Basketball","Baseball","Football","Tennis",
+    "Bowling","Golf","Swimming","Fishing","Camping","Hiking","Rock Climbing","Karate",
+    "Gymnastics","Ballet","Juggling","Roller Coaster","Ferris Wheel","Trampoline","Jump Rope","Hide and Seek",
+    "Astronaut","Firefighter","Police Officer","Doctor","Chef","Pirate","Ninja","Wizard",
+    "Superhero","Mermaid","Vampire","Zombie","Cowboy","Clown","Magician","Detective",
+    "Builder","Farmer","Scientist","Artist","Singer","Dancer","King","Queen",
+    "Castle","Pirate Ship","Treehouse","Igloo","Lighthouse","Windmill","Airport","Hospital",
+    "School Bus","Library","Museum","Zoo","Aquarium","Stadium","Movie Theater","Bakery",
+    "Kangaroo","Koala","Panda","Flamingo","Peacock","Chameleon","Jellyfish","Seahorse",
+    "Scorpion","Porcupine","Beaver","Sloth","Raccoon","Skunk","Ostrich","Pelican",
+    "Tornado","Lightning","Waterfall","Cave","Desert","Jungle","Glacier","Coral Reef",
+    "Microscope","Telescope","Compass","Hourglass","Magnifying Glass","Walkie Talkie","Headphones","VR Headset",
+    "Drone","Electric Guitar","Piano","Trumpet","Violin","Trophy","Medal","Treasure Chest",
+    "Magic Wand","Crystal Ball","Time Machine","Jetpack","Parachute","Hot Air Balloon","Subway","Bulldozer",
+    "Backpack","Binoculars","Boomerang","Canoe","Caterpillar","Cheeseburger","Cinnamon","Coconut",
+    "Crocodile","Cuckoo Clock","Dolphin","Dragon","Eiffel Tower","Escalator","Falcon","Flute",
+    "Fountain","Gargoyle","Gladiator","Hammock","Hedgehog","Hummingbird","Hurricane","Ketchup",
+    "Lantern","Leopard","Lobster","Lollipop","Magnet","Mandolin","Marshmallow","Meerkat",
+    "Meteor","Narwhal","Ostrich","Padlock","Panther","Parrot","Peaches","Pendulum",
+    "Pineapple","Platypus","Pogo Stick","Popsicle","Pretzel","Pufferfish","Pyramid","Quokka",
+    "Raincoat","Reindeer","Saxophone","Scarf","Seagull","Seashell","Sledgehammer","Slingshot",
+    "Snail","Snowboard","Sombrero","Sphinx","Squirrel","Stethoscope","Stingray","Submarine",
+    "Sunflower","Swordfish","Tambourine","Thermometer","Toaster","Toucan","Trapezoid","Tricycle",
+    "Tuba","Unicycle","Vulture","Walrus","Wasp","Whistle","Windchime","Wolverine",
+    "Wombat","Xylophone","Yacht","Yoyo","Zebra","Zeppelin","Zucchini","Accordion",
+    "Anchor","Antelope","Apricot","Armadillo","Artichoke","Avocado","Baboon","Badger",
+    "Bagpipe","Bamboo","Banjos","Barnacle","Barometer","Bathtub","Battery","Bayonet",
+    "Walking the Dog","Baking a Cake","Brushing Teeth","Blowing Bubbles","Building a Sandcastle","Flying a Kite",
+    "Playing Video Games","Reading a Map","Taking a Selfie","Watering Plants","Mowing the Lawn","Painting a Wall",
+    "Catching a Butterfly","Roasting Marshmallows","Riding a Roller Coaster","Slipping on a Banana","Chasing a Bus","Lifting Weights",
+    "Ice Skating","Sledding","Snowball Fight","Pillow Fight","Eating Spaghetti","Spilling Milk",
+    "Traffic Jam","Car Wash","Campfire","Picnic","Scuba Diving","Bungee Jumping"
+  ],
+
+  hard: [
+    "Deja Vu","Brainstorm","Daydreaming","Sleepwalking","Stage Fright",
+    "Peer Pressure","Homesick","Nostalgia","Procrastination","Gravity",
+    "Evolution","Photosynthesis","Hibernation","Camouflage","Mirage",
+    "Echo","Shadow","Reflection","Electricity","Magnetism",
+    "Algorithm","Cloud Storage","Virtual Reality","Artificial Intelligence","Time Travel",
+    "Parallel Universe","Black Hole","Solar Eclipse","Northern Lights","Continental Drift",
+    "Global Warming","Recycling","Deforestation","Renewable Energy","Rush Hour",
+    "Nightmare","Scarecrow","Moonwalk","Starfish","Firefly",
+    "Dragonfly","Butterfingers","Bookworm","Brainfreeze","Earworm",
+    "Footprint","Handshake","Heartbeat","Homeschool","Icebreaker",
+    "Keyhole","Landslide","Mastermind","Quicksand","Rattlesnake",
+    "Sandstorm","Shipwreck","Skyscraper","Sleepover","Snowflake",
+    "Soundtrack","Spaceship","Spotlight","Sunburn","Thunderstorm",
+    "Toothache","Treadmill","Wheelchair","Windshield","Wishbone",
+    "Wristwatch","Zipper","Catapult","Chandelier","Chronometer",
+    "Constellation","Crescendo","Crossroads","Curriculum","Dilemma",
+    "Diplomacy","Eclipse","Enigma","Entropy","Equinox",
+    "Euphoria","Expedition","Fahrenheit","Fermentation","Filibuster",
+    "Flotsam","Forensics","Fractal","Fulcrum","Gallows",
+    "Gerrymander","Geyser","Guillotine","Hologram","Hypnosis",
+    "Hypocrisy","Illusion","Impasse","Inertia","Inflation",
+    "Insomnia","Irony","Kaleidoscope","Karma","Labyrinth",
+    "Larceny","Latitude","Leverage","Limbo","Longitude",
+    "Lullaby","Maelstrom","Manifesto","Marathon","Maverick",
+    "Metaphor","Metamorphosis","Meteorite","Monopoly","Monsoon",
+    "Morale","Mosaic","Nihilism","Nomad","Oath",
+    "Oasis","Obsidian","Odyssey","Omen","Omnivore",
+    "Origami","Outlaw","Oxymoron","Paradox","Paranoia",
+    "Parasite","Patent","Patience","Pendulum","Perjury",
+    "Permafrost","Perspective","Phobia","Plagiarism","Plankton",
+    "Plateau","Plebiscite","Plummet","Poacher","Polygraph",
+    "Prejudice","Premonition","Prerogative","Prism","Prophecy",
+    "Protocol","Prototype","Quarantine","Quasar","Quorum",
+    "Ransom","Rebellion","Recession","Reincarnation","Remorse",
+    "Renaissance","Reparations","Resilience","Retaliation","Retrograde",
+    "Rhetoric","Riddle","Ricochet","Sabotage","Sarcasm",
+    "Satire","Scapegoat","Skepticism","Solstice","Sovereignty",
+    "Stalemate","Stigma","Subconscious","Subtext","Suffrage",
+    "Surrealism","Symbiosis","Symmetry","Synopsis","Taboo",
+    "Talisman","Telepathy","Temperament","Tempo","Tundra",
+    "Turbulence","Tyranny","Ultimatum","Utopia","Vaccine",
+    "Vanguard","Vengeance","Venture","Verdict","Veto",
+    "Vigilante","Vortex","Voyage","Watershed","Whirlpool",
+    "Wilderness","Xenophobia","Zeitgeist","Zenith","Zephyr",
+    "Break the Ice","Piece of Cake","Raining Cats and Dogs","Bite the Bullet","Under the Weather",
+    "Spill the Beans","Let the Cat Out of the Bag","Hit the Nail on the Head","Once in a Blue Moon","Cost an Arm and a Leg",
+    "Barking Up the Wrong Tree","Burn the Midnight Oil","Couch Potato","Elephant in the Room","Fish Out of Water",
+    "Hold Your Horses","Kill Two Birds with One Stone","On Cloud Nine","Pulling Someone's Leg","Time Flies",
+    "Walking on Eggshells","Wild Goose Chase","Wolf in Sheep's Clothing","A Blessing in Disguise","Add Fuel to the Fire",
+    "Beat Around the Bush","Better Late Than Never","Bite Off More Than You Can Chew","By the Skin of Your Teeth","Cry Over Spilled Milk",
+    "Curiosity Killed the Cat","Don't Count Your Chickens","Every Cloud Has a Silver Lining","Get Cold Feet","Give Someone the Cold Shoulder",
+    "Go Down in Flames","Hit the Sack","In Hot Water","Jump on the Bandwagon","Keep Your Chin Up",
+    "Miss the Boat","No Pain No Gain","On Thin Ice","Out of the Blue","Play It by Ear",
+    "See Eye to Eye","Sit on the Fence","Steal Someone's Thunder","Take with a Grain of Salt","The Best of Both Worlds"
+  ]
+};
+
+const TIER_ICONS_SVG = {
+  easy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  medium: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  hard: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`
+};
+
+const SUN_COVER_SVG = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+const EYE_OFF_COVER_SVG = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
+
+const TIER_META = {
+  easy: { id: "easy", label: "Young Kids" },
+  medium: { id: "medium", label: "Older Kids" },
+  hard: { id: "hard", label: "Adults" }
+};
+
+// ==========================================
+// 3. DATE-TIME SEEDED PRNG & DECK MANAGER
+// ==========================================
+function createDateTimeRng() {
+  const now = new Date();
+  let seed = (
+    now.getFullYear() * 100000000 +
+    (now.getMonth() + 1) * 1000000 +
+    now.getDate() * 10000 +
+    now.getHours() * 100 +
+    now.getMinutes()
+  ) ^ now.getMilliseconds() ^ Math.floor(Math.random() * 0x7fffffff);
+
+  return function() {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle(array, rng) {
+  const arr = array.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const STORAGE_KEY = "pictionary_used_words_v3";
+
+function loadUsedWords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { easy: [], medium: [], hard: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      easy: Array.isArray(parsed.easy) ? parsed.easy : [],
+      medium: Array.isArray(parsed.medium) ? parsed.medium : [],
+      hard: Array.isArray(parsed.hard) ? parsed.hard : []
+    };
+  } catch (e) {
+    return { easy: [], medium: [], hard: [] };
+  }
+}
+
+function saveUsedWords(usedObj) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(usedObj));
+  } catch (e) {}
+}
+
+let usedWords = loadUsedWords();
+let activeDecks = { easy: [], medium: [], hard: [] };
+
+function buildShuffledDeck(tier) {
+  const rng = createDateTimeRng();
+  const fullList = WORD_BANK[tier];
+  const usedSet = new Set(usedWords[tier]);
+  let unused = fullList.filter(wordStr => !usedSet.has(wordStr));
+
+  if (unused.length === 0) {
+    usedWords[tier] = [];
+    saveUsedWords(usedWords);
+    unused = fullList.slice();
+  }
+
+  activeDecks[tier] = seededShuffle(unused, rng);
+}
+
+function drawWord(tier) {
+  if (!activeDecks[tier] || activeDecks[tier].length === 0) {
+    buildShuffledDeck(tier);
+  }
+  const wordStr = activeDecks[tier].pop();
+
+  if (!usedWords[tier].includes(wordStr)) {
+    usedWords[tier].push(wordStr);
+    saveUsedWords(usedWords);
+  }
+  updateDeckStats();
+  return { word: wordStr, tier };
+}
+
+// ==========================================
+// 4. OPTIONAL TIMER CONFIG & CHIME
+// ==========================================
+const TIMER_STEPS = [0, 60, 90, 120, 150, 180, 210, 240];
+let tierTimers = { easy: 120, medium: 120, hard: 120 };
+let selectedTimerSec = 120;
+
+let timerSecondsLeft = 0;
+let timerInterval = null;
+let timerRunning = false;
+let timerActivated = false;
+
+function formatTime(sec) {
+  if (!sec || sec <= 0) return "Off";
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+let sharedAudioCtx = null;
+
+function unlockAudioContext() {
+  try {
+    if (!sharedAudioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) sharedAudioCtx = new AudioCtx();
+    }
+    if (sharedAudioCtx && sharedAudioCtx.state === "suspended") {
+      sharedAudioCtx.resume();
+    }
+    if (sharedAudioCtx) {
+      const silentOsc = sharedAudioCtx.createOscillator();
+      const silentGain = sharedAudioCtx.createGain();
+      silentGain.gain.value = 0.0001;
+      silentOsc.connect(silentGain);
+      silentGain.connect(sharedAudioCtx.destination);
+      silentOsc.start(0);
+      silentOsc.stop(sharedAudioCtx.currentTime + 0.01);
+    }
+  } catch (e) {}
+}
+
+function playGentleChime() {
+  try {
+    unlockAudioContext();
+    if (!sharedAudioCtx) return;
+    const now = sharedAudioCtx.currentTime;
+    const notes = [587.33, 739.99, 880.00, 1174.66];
+    notes.forEach((freq, idx) => {
+      const osc = sharedAudioCtx.createOscillator();
+      const gain = sharedAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+      gain.gain.linearRampToValueAtTime(0.32, now + idx * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
+      osc.connect(gain);
+      gain.connect(sharedAudioCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.56);
+    });
+    if (navigator.vibrate) {
+      navigator.vibrate([180, 90, 180, 90, 300]);
+    }
+  } catch (e) {}
+}
+
+// ==========================================
+// 5. APP STATE & UI REFERENCES
+// ==========================================
+let enabledTiers = ["easy", "medium", "hard"];
+let starterTier = "easy";
+let selectedTier = "easy";
+let currentCard = null;
+let wordNumber = 0;
+let isRevealed = false;
+let hasBeenViewed = false;
+let lastActionTime = 0;
+
+const setupView = document.getElementById("setupView");
+const gameView = document.getElementById("gameView");
+const setupToggleBtn = document.getElementById("setupToggleBtn");
+const startGameBtn = document.getElementById("startGameBtn");
+const resetDeckBtn = document.getElementById("resetDeckBtn");
+const deckStatsText = document.getElementById("deckStatsText");
+
+const timerWheelScrollers = {
+  easy: document.getElementById("timerWheelScrollerEasy"),
+  medium: document.getElementById("timerWheelScrollerMedium"),
+  hard: document.getElementById("timerWheelScrollerHard")
+};
+const setupWheelScroller = document.getElementById("setupWheelScroller");
+const setupWheelHighlight = document.getElementById("setupWheelHighlight");
+
+const statusBanner = document.getElementById("statusBanner");
+const wordNumBadge = document.getElementById("wordNumBadge");
+const statusStateText = document.getElementById("statusStateText");
+const statusTierPill = document.getElementById("statusTierPill");
+
+const cardStage = document.getElementById("cardStage");
+const coverCard = document.getElementById("coverCard");
+const coverStandardBody = document.getElementById("coverStandardBody");
+const coverShield = document.getElementById("coverShield");
+const coverTitle = document.getElementById("coverTitle");
+const coverSub = document.getElementById("coverSub");
+const coverActionText = document.getElementById("coverActionText");
+
+const timerIdleBar = document.getElementById("timerIdleBar");
+const timerIdleReadout = document.getElementById("timerIdleReadout");
+const timerStartBtn = document.getElementById("timerStartBtn");
+
+const timerGiantStage = document.getElementById("timerGiantStage");
+const timerGiantEyebrow = document.getElementById("timerGiantEyebrow");
+const timerGiantDigits = document.getElementById("timerGiantDigits");
+const timerPauseResumeBtn = document.getElementById("timerPauseResumeBtn");
+const timerResetBtn = document.getElementById("timerResetBtn");
+
+const revealedCard = document.getElementById("revealedCard");
+const wordGraphic = document.getElementById("wordGraphic");
+const wordText = document.getElementById("wordText");
+const categoryTag = document.getElementById("categoryTag");
+const hideWordBtn = document.getElementById("hideWordBtn");
+const hintWordBtn = document.getElementById("hintWordBtn");
+const hintBtnLabel = document.getElementById("hintBtnLabel");
+const swapWordBtn = document.getElementById("swapWordBtn");
+let hintVisible = false;
+
+const controlsBox = document.getElementById("controlsBox");
+const wheelScroller = document.getElementById("wheelScroller");
+const wheelHighlight = document.getElementById("wheelHighlight");
+const nextWordBtn = document.getElementById("nextWordBtn");
+const nextBtnLabel = document.getElementById("nextBtnLabel");
+const toastEl = document.getElementById("toast");
+
+const ITEM_HEIGHT = 36;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+
+function getTotalWordCount() {
+  return WORD_BANK.easy.length + WORD_BANK.medium.length + WORD_BANK.hard.length;
+}
+
+function getUsedWordCount() {
+  return usedWords.easy.length + usedWords.medium.length + usedWords.hard.length;
+}
+
+function updateDeckStats() {
+  const total = getTotalWordCount();
+  const used = getUsedWordCount();
+  const remaining = total - used;
+  deckStatsText.textContent = `${remaining} of ${total} words unused`;
+}
+
+// ==========================================
+// 6. TIMER CONTROL FUNCTIONS
+// ==========================================
+function stopTimerInterval() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+}
+
+function syncTimerUI() {
+  const configured = currentCard ? tierTimers[currentCard.tier] : 0;
+
+  // Never allow starting the timer before the drawer has revealed the word
+  if (!configured || configured <= 0 || !hasBeenViewed) {
+    timerIdleBar.classList.add("hidden");
+    timerGiantStage.classList.add("hidden");
+    coverStandardBody.classList.remove("hidden");
+    return;
+  }
+
+  if (!timerActivated) {
+    coverStandardBody.classList.remove("hidden");
+    timerGiantStage.classList.add("hidden");
+    timerIdleBar.classList.remove("hidden");
+    timerIdleReadout.textContent = formatTime(timerSecondsLeft);
+  } else {
+    coverStandardBody.classList.add("hidden");
+    timerGiantStage.classList.remove("hidden");
+
+    if (timerSecondsLeft <= 0) {
+      timerGiantEyebrow.textContent = "Time's Up!";
+      timerGiantDigits.textContent = "0:00";
+      timerGiantDigits.className = "timer-giant-digits expired";
+      timerPauseResumeBtn.textContent = "Restart";
+    } else {
+      timerGiantEyebrow.textContent = timerRunning ? "Drawing Time Left" : "Timer Paused";
+      timerGiantDigits.textContent = formatTime(timerSecondsLeft);
+      timerGiantDigits.className = "timer-giant-digits" + (timerSecondsLeft <= 15 ? " warning" : "");
+      timerPauseResumeBtn.textContent = timerRunning ? "Pause" : "Resume";
+    }
+  }
+}
+
+function startCountdownLoop() {
+  unlockAudioContext();
+  stopTimerInterval();
+  timerActivated = true;
+  timerRunning = true;
+  syncTimerUI();
+
+  timerInterval = setInterval(() => {
+    timerSecondsLeft -= 1;
+    if (timerSecondsLeft <= 0) {
+      timerSecondsLeft = 0;
+      stopTimerInterval();
+      playGentleChime();
+      showToast("Time's up!");
+    }
+    syncTimerUI();
+  }, 1000);
+}
+
+function initTimerForCurrentCard() {
+  stopTimerInterval();
+  timerActivated = false;
+  const configured = currentCard ? tierTimers[currentCard.tier] : 0;
+  timerSecondsLeft = configured;
+  syncTimerUI();
+}
+
+timerStartBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (!hasBeenViewed) return;
+  const configured = currentCard ? tierTimers[currentCard.tier] : 0;
+  if (!configured) return;
+  if (timerSecondsLeft <= 0) timerSecondsLeft = configured;
+  startCountdownLoop();
+});
+
+timerPauseResumeBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const configured = currentCard ? tierTimers[currentCard.tier] : 0;
+  if (!configured) return;
+
+  if (timerSecondsLeft <= 0) {
+    timerSecondsLeft = configured;
+    startCountdownLoop();
+    return;
+  }
+
+  if (timerRunning) {
+    stopTimerInterval();
+    syncTimerUI();
+  } else {
+    startCountdownLoop();
+  }
+});
+
+timerResetBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  initTimerForCurrentCard();
+});
+
+// ==========================================
+// 7. LANDING PAGE SETUP & STARTER SCROLL WHEEL
+// ==========================================
+let setupWheelScrollTimeout = null;
+
+function syncSetupWheelVisuals(activeIndex) {
+  const items = setupWheelScroller.querySelectorAll(".wheel-item");
+  items.forEach((el, idx) => {
+    el.classList.toggle("selected", idx === activeIndex);
+  });
+
+  const tier = enabledTiers[activeIndex] || enabledTiers[0];
+  const meta = TIER_META[tier];
+  setupWheelHighlight.className = `wheel-highlight ${tier}`;
+  startGameBtn.className = `primary-btn ${tier}`;
+  startGameBtn.textContent = `Start with ${meta.label}`;
+}
+
+function setStarterTier(tier) {
+  if (!tier || !enabledTiers.includes(tier)) return;
+  starterTier = tier;
+  const idx = enabledTiers.indexOf(tier);
+  syncSetupWheelVisuals(idx);
+}
+
+function buildSetupScrollWheel() {
+  if (!enabledTiers.includes(starterTier)) {
+    starterTier = enabledTiers[0];
+  }
+
+  setupWheelScroller.innerHTML = "";
+  enabledTiers.forEach((tier, idx) => {
+    const meta = TIER_META[tier];
+    const div = document.createElement("div");
+    div.className = "wheel-item" + (tier === starterTier ? " selected" : "");
+    div.dataset.tier = tier;
+    div.dataset.index = idx;
+    div.innerHTML = `${TIER_ICONS_SVG[tier]}<span>${meta.label}</span>`;
+
+    div.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setupWheelScroller.scrollTo({
+        top: idx * ITEM_HEIGHT,
+        behavior: "smooth"
+      });
+      setStarterTier(tier);
+    });
+
+    setupWheelScroller.appendChild(div);
+  });
+
+  const initialIdx = Math.max(0, enabledTiers.indexOf(starterTier));
+  requestAnimationFrame(() => {
+    setupWheelScroller.scrollTop = initialIdx * ITEM_HEIGHT;
+    syncSetupWheelVisuals(initialIdx);
+  });
+}
+
+setupWheelScroller.addEventListener("scroll", () => {
+  const rawIndex = Math.round(setupWheelScroller.scrollTop / ITEM_HEIGHT);
+  const clampedIndex = Math.max(0, Math.min(enabledTiers.length - 1, rawIndex));
+  syncSetupWheelVisuals(clampedIndex);
+
+  clearTimeout(setupWheelScrollTimeout);
+  setupWheelScrollTimeout = setTimeout(() => {
+    const settledTier = enabledTiers[clampedIndex];
+    setStarterTier(settledTier);
+  }, 100);
+});
+
+const timerWheelScrollTimeouts = { easy: null, medium: null, hard: null };
+const MINI_ITEM_HEIGHT = 32;
+
+function formatMiniTimerLabel(sec) {
+  if (!sec || sec <= 0) return "Off";
+  const mins = sec / 60;
+  return Number.isInteger(mins) ? String(mins) : mins.toFixed(1);
+}
+
+function syncTierTimerWheelVisuals(tier, activeIndex) {
+  const scroller = timerWheelScrollers[tier];
+  if (!scroller) return;
+  const items = scroller.querySelectorAll(".wheel-item");
+  items.forEach((el, idx) => {
+    el.classList.toggle("selected", idx === activeIndex);
+  });
+}
+
+function setTierTimerSeconds(tier, sec) {
+  tierTimers[tier] = sec;
+  const idx = Math.max(0, TIMER_STEPS.indexOf(sec));
+  syncTierTimerWheelVisuals(tier, idx);
+}
+
+function buildTierTimerScrollWheels() {
+  ["easy", "medium", "hard"].forEach(tier => {
+    const scroller = timerWheelScrollers[tier];
+    if (!scroller) return;
+    scroller.innerHTML = "";
+    const currentSec = tierTimers[tier] ?? 120;
+
+    TIMER_STEPS.forEach((sec, idx) => {
+      const div = document.createElement("div");
+      div.style.height = MINI_ITEM_HEIGHT + "px";
+      div.style.fontSize = "1.1rem";
+      div.className = "wheel-item" + (sec === currentSec ? " selected" : "");
+      div.dataset.seconds = sec;
+      div.dataset.index = idx;
+      div.innerHTML = `<span>${formatMiniTimerLabel(sec)}</span>`;
+
+      div.addEventListener("click", (e) => {
+        e.stopPropagation();
+        scroller.scrollTo({
+          top: idx * MINI_ITEM_HEIGHT,
+          behavior: "smooth"
+        });
+        setTierTimerSeconds(tier, sec);
+      });
+
+      scroller.appendChild(div);
+    });
+
+    const initialIdx = Math.max(0, TIMER_STEPS.indexOf(currentSec));
+    requestAnimationFrame(() => {
+      scroller.scrollTop = initialIdx * MINI_ITEM_HEIGHT;
+      syncTierTimerWheelVisuals(tier, initialIdx);
+    });
+
+    scroller.onscroll = () => {
+      const rawIndex = Math.round(scroller.scrollTop / MINI_ITEM_HEIGHT);
+      const clampedIndex = Math.max(0, Math.min(TIMER_STEPS.length - 1, rawIndex));
+      syncTierTimerWheelVisuals(tier, clampedIndex);
+
+      clearTimeout(timerWheelScrollTimeouts[tier]);
+      timerWheelScrollTimeouts[tier] = setTimeout(() => {
+        setTierTimerSeconds(tier, TIMER_STEPS[clampedIndex]);
+      }, 100);
+    };
+  });
+}
+
+function syncSetupUI() {
+  enabledTiers = ["easy", "medium", "hard"];
+  buildTierTimerScrollWheels();
+  buildSetupScrollWheel();
+}
+
+resetDeckBtn.addEventListener("click", () => {
+  usedWords = { easy: [], medium: [], hard: [] };
+  saveUsedWords(usedWords);
+  activeDecks = { easy: [], medium: [], hard: [] };
+  updateDeckStats();
+  showToast("All words reshuffled!");
+});
+
+startGameBtn.addEventListener("click", () => {
+  if (enabledTiers.length === 0) return;
+
+  enabledTiers.forEach(t => buildShuffledDeck(t));
+  selectedTier = starterTier;
+
+  wordNumber = 0;
+  buildGameScrollWheel();
+  loadNewWord(starterTier, false);
+
+  setupView.classList.add("hidden");
+  gameView.classList.remove("hidden");
+  setupToggleBtn.classList.remove("hidden");
+});
+
+setupToggleBtn.addEventListener("click", () => {
+  stopTimerInterval();
+  if (isRevealed) {
+    hideCard();
+  }
+  gameView.classList.add("hidden");
+  setupToggleBtn.classList.add("hidden");
+  setupView.classList.remove("hidden");
+  syncSetupUI();
+});
+
+// ==========================================
+// 8. IN-GAME INTERACTIVE SCROLL WHEEL PICKER
+// ==========================================
+let wheelScrollTimeout = null;
+
+function buildGameScrollWheel() {
+  wheelScroller.innerHTML = "";
+  enabledTiers.forEach((tier, idx) => {
+    const meta = TIER_META[tier];
+    const div = document.createElement("div");
+    div.className = "wheel-item" + (tier === selectedTier ? " selected" : "");
+    div.dataset.tier = tier;
+    div.dataset.index = idx;
+    div.innerHTML = `${TIER_ICONS_SVG[tier]}<span>${meta.label}</span>`;
+
+    div.addEventListener("click", (e) => {
+      e.stopPropagation();
+      wheelScroller.scrollTo({
+        top: idx * ITEM_HEIGHT,
+        behavior: "smooth"
+      });
+      setSelectedTier(tier);
+    });
+
+    wheelScroller.appendChild(div);
+  });
+
+  const initialIdx = Math.max(0, enabledTiers.indexOf(selectedTier));
+  requestAnimationFrame(() => {
+    wheelScroller.scrollTop = initialIdx * ITEM_HEIGHT;
+    syncGameWheelVisuals(initialIdx);
+  });
+}
+
+function syncGameWheelVisuals(activeIndex) {
+  const items = wheelScroller.querySelectorAll(".wheel-item");
+  items.forEach((el, idx) => {
+    el.classList.toggle("selected", idx === activeIndex);
+  });
+
+  const tier = enabledTiers[activeIndex] || enabledTiers[0];
+  const meta = TIER_META[tier];
+  wheelHighlight.className = `wheel-highlight ${tier}`;
+  nextWordBtn.className = `next-btn ${tier}`;
+  nextBtnLabel.textContent = `Next Word (${meta.label})`;
+}
+
+function setSelectedTier(tier) {
+  if (!tier || !enabledTiers.includes(tier)) return;
+  selectedTier = tier;
+  const idx = enabledTiers.indexOf(tier);
+  syncGameWheelVisuals(idx);
+}
+
+wheelScroller.addEventListener("scroll", () => {
+  const rawIndex = Math.round(wheelScroller.scrollTop / ITEM_HEIGHT);
+  const clampedIndex = Math.max(0, Math.min(enabledTiers.length - 1, rawIndex));
+  syncGameWheelVisuals(clampedIndex);
+
+  clearTimeout(wheelScrollTimeout);
+  wheelScrollTimeout = setTimeout(() => {
+    const settledTier = enabledTiers[clampedIndex];
+    setSelectedTier(settledTier);
+  }, 100);
+});
+
+// ==========================================
+// 9. EXACT 1-TO-1 WORD & GRAPHIC RENDERING
+// ==========================================
+function applyWordSizing(wordStr) {
+  wordText.textContent = wordStr;
+  wordText.classList.remove("medium-phrase", "long-phrase");
+  if (wordStr.length > 20) {
+    wordText.classList.add("long-phrase");
+  } else if (wordStr.length > 12) {
+    wordText.classList.add("medium-phrase");
+  }
+}
+
+function renderCardVisual(card) {
+  hintVisible = false;
+  wordGraphic.classList.add("hidden");
+
+  if (card && card.tier === "easy") {
+    const svgMarkup = SVG_ART[card.word] || "";
+    wordGraphic.innerHTML = svgMarkup;
+    if (svgMarkup) {
+      hintWordBtn.classList.remove("hidden", "hint-shown");
+      hintBtnLabel.textContent = "Picture";
+    } else {
+      hintWordBtn.classList.add("hidden");
+    }
+  } else {
+    wordGraphic.innerHTML = "";
+    hintWordBtn.classList.add("hidden");
+  }
+}
+
+hintWordBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (!isRevealed || !currentCard || currentCard.tier !== "easy") return;
+
+  hintVisible = !hintVisible;
+  if (hintVisible) {
+    wordGraphic.classList.remove("hidden");
+    hintWordBtn.classList.add("hint-shown");
+    hintBtnLabel.textContent = "Hide Picture";
+  } else {
+    wordGraphic.classList.add("hidden");
+    hintWordBtn.classList.remove("hint-shown");
+    hintBtnLabel.textContent = "Picture";
+  }
+});
+
+function syncStatusUI() {
+  const cardMeta = TIER_META[currentCard.tier];
+  const nextMeta = TIER_META[selectedTier];
+
+  wordNumBadge.textContent = `Word #${wordNumber}`;
+  statusTierPill.textContent = cardMeta.label;
+  statusTierPill.className = `status-tier-pill ${currentCard.tier}`;
+
+  if (!hasBeenViewed) {
+    statusBanner.className = "status-banner fresh";
+    statusStateText.textContent = "● New Word Ready";
+
+    coverCard.className = "secret-card cover-state fresh-word";
+    coverShield.innerHTML = SUN_COVER_SVG;
+    coverTitle.textContent = `Word #${wordNumber} Ready!`;
+    coverSub.textContent = "Give the phone to the drawer";
+    coverActionText.textContent = "Tap to See Word";
+  } else {
+    statusBanner.className = "status-banner viewed";
+    statusStateText.textContent = "✓ Hidden Again";
+
+    coverCard.className = "secret-card cover-state viewed-word";
+    coverShield.innerHTML = EYE_OFF_COVER_SVG;
+    coverTitle.textContent = `Word #${wordNumber} Hidden`;
+    coverSub.textContent = "Draw now, or tap below for next player";
+    coverActionText.textContent = "Tap to Peek Again";
+  }
+
+  nextBtnLabel.textContent = `Next Word (${nextMeta.label})`;
+}
+
+function loadNewWord(tier, notify = false) {
+  wordNumber += 1;
+  currentCard = drawWord(tier);
+  hasBeenViewed = false;
+  isRevealed = false;
+
+  const meta = TIER_META[tier];
+
+  renderCardVisual(currentCard);
+  applyWordSizing(currentCard.word);
+  categoryTag.textContent = `${meta.label} • Word #${wordNumber}`;
+  revealedCard.className = `secret-card revealed-state ${tier} hidden`;
+  coverCard.classList.remove("hidden");
+  controlsBox.classList.remove("locked");
+
+  initTimerForCurrentCard();
+  syncStatusUI();
+
+  if (notify) {
+    showToast(`Word #${wordNumber} (${meta.label}) ready!`);
+  }
+}
+
+function revealCard() {
+  if (isRevealed) return;
+  isRevealed = true;
+  hasBeenViewed = true;
+
+  coverCard.classList.add("hidden");
+  revealedCard.classList.remove("hidden");
+  controlsBox.classList.add("locked");
+
+  statusBanner.className = "status-banner viewed";
+  statusStateText.textContent = "Viewing Secret Word";
+}
+
+function hideCard() {
+  if (!isRevealed) return;
+  isRevealed = false;
+
+  revealedCard.classList.add("hidden");
+  coverCard.classList.remove("hidden");
+  controlsBox.classList.remove("locked");
+
+  syncStatusUI();
+  syncTimerUI();
+}
+
+cardStage.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - lastActionTime < 260) return;
+  lastActionTime = now;
+
+  if (!isRevealed) {
+    revealCard();
+  } else {
+    hideCard();
+  }
+});
+
+hideWordBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - lastActionTime < 220) return;
+  lastActionTime = now;
+  if (isRevealed) hideCard();
+});
+
+swapWordBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - lastActionTime < 220) return;
+  lastActionTime = now;
+
+  if (!isRevealed || !currentCard) return;
+
+  const tier = currentCard.tier;
+  const meta = TIER_META[tier];
+  currentCard = drawWord(tier);
+
+  renderCardVisual(currentCard);
+  applyWordSizing(currentCard.word);
+  categoryTag.textContent = `${meta.label} • Word #${wordNumber}`;
+
+  initTimerForCurrentCard();
+  showToast(`Skipped • Same turn (#${wordNumber})`);
+});
+
+nextWordBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const now = Date.now();
+  if (now - lastActionTime < 220) return;
+  lastActionTime = now;
+
+  if (isRevealed) return;
+  loadNewWord(selectedTier, true);
+});
+
+updateDeckStats();
+syncSetupUI();
+</script>
+</body>
+</html>
