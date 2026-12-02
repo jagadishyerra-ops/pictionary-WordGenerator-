@@ -1309,6 +1309,28 @@
     border-radius: 999px;
     padding: 1px 9px;
   }
+  body:not(.in-game) .top-bar { display: none; }
+  .gamebox-ver {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    z-index: 3;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #18181B;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #18181B;
+    border-radius: 9px;
+    padding: 3px 4px 2px;
+    cursor: pointer;
+  }
+  .gamebox-ver small { font-size: 0.52rem; font-weight: 900; margin-top: 1px; }
+  .gamebox-ver:active { transform: scale(0.94); }
   .gamebox-timer { position: absolute; right: 7px; bottom: 6px; width: 30px; height: 30px; transform: rotate(8deg); z-index: 2; }
   .gamebox-pencil { position: absolute; left: 7px; top: 6px; width: 28px; height: 28px; transform: rotate(-10deg); z-index: 2; }
   @media (max-width: 380px) {
@@ -1416,7 +1438,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag" type="button" title="Version 3.6 · tap to refresh" aria-label="Version 3.6, tap to refresh">v3.6 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.7 · tap to refresh" aria-label="Version 3.7, tap to refresh">v3.7 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1427,6 +1449,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
+      <button class="gamebox-ver reload-btn" type="button" title="Version 3.7 · tap to refresh" aria-label="Version 3.7, tap to refresh"><span>↻</span><small>v3.7</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1686,7 +1709,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.6"></script>
+<script src="art.js?v=3.7"></script>
 
 <script>
 // ==========================================
@@ -3120,14 +3143,14 @@ if (location.search) {
   try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
 }
 
-document.getElementById("reloadBtn").addEventListener("click", () => {
+document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("click", () => {
   // Fetch a fresh copy into the browser cache, then reload the same address
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=3.6", { cache: "reload" })
+    fetch("art.js?v=3.7", { cache: "reload" })
   ]).then(done, done);
-});
+}));
 
 updatePacksSummary();
 updateDeckStats();
