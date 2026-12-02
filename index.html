@@ -221,6 +221,14 @@
     color: var(--text);
   }
 
+  .section-note { font-size: 0.82rem; font-weight: 700; color: #A1A1AA; }
+  .mini-label { font-size: 0.8rem; font-weight: 800; text-align: center; }
+  .mini-label.easy { color: var(--easy-text); }
+  .mini-label.medium { color: var(--med-text); }
+  .mini-label.hard { color: var(--hard-text); }
+  .wheel-section.level-off { opacity: 0.3; pointer-events: none; }
+  .level-desc { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .packs-btn-left { display: inline-flex; align-items: center; gap: 8px; }
   .section-hint {
     font-size: 1.08rem;
     font-weight: 800;
@@ -1110,103 +1118,105 @@
   .sheet {
     width: 100%;
     max-width: 460px;
-    max-height: 88dvh;
-    overflow-y: auto;
+    height: min(640px, 94dvh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background: var(--bg);
     border-radius: 24px 24px 0 0;
-    padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
     box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
     animation: sheetUp 0.25s cubic-bezier(.2,.8,.2,1);
   }
   @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .sheet-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-shrink: 0; }
+  .sheet-head h2 { font-size: 1.15rem; font-weight: 900; }
+  .mode-seg {
+    display: grid; grid-template-columns: 0.7fr 1.3fr 1fr; gap: 3px;
+    background: #EFECE6; border-radius: 12px; padding: 3px; flex-shrink: 0;
   }
-  .sheet-head h2 { font-size: 1.25rem; font-weight: 900; }
-  .sheet-label {
-    font-size: 0.92rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin: 12px 2px 6px;
+  .mode-seg button {
+    font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--muted);
+    border: none; background: transparent; border-radius: 9px; padding: 8px 4px; cursor: pointer;
   }
-  .pack-list { display: flex; flex-direction: column; gap: 7px; }
-  .pack-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    cursor: pointer;
+  .mode-seg button.on { background: #FFFFFF; color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+  .mode-seg button.on[data-mode="only"] { color: #EA580C; }
+  .mode-help { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 5px 2px 8px; min-height: 2.1em; line-height: 1.25; flex-shrink: 0; }
+  .sheet-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--border); margin-bottom: 6px; flex-shrink: 0; }
+  .sheet-tab {
+    font-family: inherit; font-size: 0.98rem; font-weight: 900; color: var(--muted);
+    background: none; border: none; padding: 8px 4px; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
   }
-  .pack-row.on { border-color: #EA580C; background: #FFF7ED; }
-  .pack-art { width: 42px; height: 42px; flex-shrink: 0; }
-  .pack-art svg { width: 100%; height: 100%; }
-  .pack-text { flex: 1; min-width: 0; }
-  .pack-text b { display: block; font-size: 1.05rem; font-weight: 900; }
-  .pack-text span { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-  .switch {
-    width: 46px; height: 28px; border-radius: 999px;
-    background: #D4D4D8; position: relative; flex-shrink: 0;
-    transition: background 0.15s ease;
+  .sheet-tab.on { color: var(--text); border-bottom-color: #EA580C; }
+  .sheet-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+  .sheet-pane.dim .grid-body, .sheet-pane.dim .grid-head { opacity: 0.45; }
+  .grid-head, .grid-row {
+    display: grid; grid-template-columns: 1fr 54px 54px 54px; align-items: center; gap: 2px;
   }
-  .switch::after {
-    content: ""; position: absolute; top: 3px; left: 3px;
-    width: 22px; height: 22px; border-radius: 50%;
-    background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-    transition: transform 0.15s ease;
+  .grid-head { font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); padding: 0 4px; flex-shrink: 0; }
+  .grid-head span:not(:first-child) { text-align: center; }
+  .grid-head .easy { color: var(--easy-text); }
+  .grid-head .medium { color: var(--med-text); }
+  .grid-head .hard { color: var(--hard-text); }
+  .grid-body { display: flex; flex-direction: column; gap: 3px; }
+  .grid-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 3px 4px; min-height: 42px; }
+  .grid-name { display: flex; align-items: center; gap: 7px; font-size: 0.98rem; font-weight: 800; min-width: 0; }
+  .grid-name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grid-name.muted { font-size: 0.85rem; color: var(--muted); padding-left: 6px; }
+  .grid-art { width: 32px; height: 32px; flex-shrink: 0; }
+  .grid-art svg { width: 100%; height: 100%; }
+  .grid-cell { display: flex; justify-content: center; }
+  .tick {
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    border: 2px solid #D4D4D8; background: #FFFFFF; color: transparent;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
   }
-  .pack-row.on .switch { background: #EA580C; }
-  .pack-row.on .switch::after { transform: translateX(18px); }
-  .custom-add { display: flex; flex-direction: column; gap: 7px; }
+  .tick.on { color: #FFFFFF; }
+  .tick.easy.on { background: var(--easy); border-color: var(--easy); }
+  .tick.medium.on { background: var(--med); border-color: var(--med); }
+  .tick.hard.on { background: var(--hard); border-color: var(--hard); }
+  .new-row { background: #FFF7ED; border-style: dashed; border-color: #FED7AA; flex-shrink: 0; }
+  .new-levels { grid-column: 2 / 5; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
+  .del-btn {
+    width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer;
+    background: #F4F4F5; color: var(--muted); font-weight: 900; font-size: 0.8rem;
+  }
+  .add-line { display: flex; gap: 6px; flex-shrink: 0; }
   .custom-input {
-    width: 100%;
-    font-family: inherit;
-    font-size: 1.05rem;
-    font-weight: 700;
-    padding: 11px 12px;
-    border-radius: 12px;
-    border: 2px solid var(--border);
-    background: #FFFFFF;
-    color: var(--text);
-    user-select: text;
-    -webkit-user-select: text;
+    flex: 1; min-width: 0;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border);
+    background: #FFFFFF; color: var(--text);
+    user-select: text; -webkit-user-select: text;
   }
-  .custom-input:focus { outline: none; border-color: #EA580C; }
-  .custom-row { display: flex; gap: 6px; }
-  .seg { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .seg button {
-    font-family: inherit; font-size: 0.85rem; font-weight: 800;
-    padding: 8px 2px; border-radius: 10px; cursor: pointer;
-    border: 1.5px solid var(--border); background: #FFFFFF; color: var(--muted);
-  }
-  .seg button.on[data-tier="easy"] { background: var(--easy-bg); border-color: var(--easy); color: var(--easy-text); }
-  .seg button.on[data-tier="medium"] { background: var(--med-bg); border-color: var(--med); color: var(--med-text); }
-  .seg button.on[data-tier="hard"] { background: var(--hard-bg); border-color: var(--hard); color: var(--hard-text); }
+  .custom-input:focus, .import-text:focus { outline: none; border-color: #EA580C; }
   .add-btn {
     font-family: inherit; font-size: 1rem; font-weight: 900;
-    padding: 0 16px; border-radius: 10px; border: none; cursor: pointer;
+    padding: 0 16px; min-height: 42px; border-radius: 12px; border: none; cursor: pointer;
     background: var(--hard); color: #FFFFFF;
   }
-  .custom-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .custom-empty { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 6px 5px 11px; border-radius: 999px;
-    font-size: 0.92rem; font-weight: 800;
-    border: 1.5px solid var(--border); background: #FFFFFF;
+  .ghost-btn {
+    font-family: inherit; font-size: 0.98rem; font-weight: 800;
+    padding: 0 14px; min-height: 42px; border-radius: 12px; cursor: pointer;
+    background: #FFFFFF; color: var(--text); border: 1.5px solid #D4D4D8;
   }
-  .chip.easy { border-color: var(--easy-border); background: var(--easy-bg); color: var(--easy-text); }
-  .chip.medium { border-color: var(--med-border); background: var(--med-bg); color: var(--med-text); }
-  .chip.hard { border-color: var(--hard-border); background: var(--hard-bg); color: var(--hard-text); }
-  .chip button {
-    width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer;
-    background: rgba(24,24,27,0.08); color: inherit; font-weight: 900; font-size: 0.85rem; line-height: 1;
+  .words-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  .custom-empty { font-size: 0.88rem; font-weight: 600; color: var(--muted); padding: 10px 4px; }
+  .import-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .import-text {
+    flex: 1; min-height: 90px; resize: none;
+    font-family: inherit; font-size: 0.95rem; font-weight: 600;
+    padding: 10px; border-radius: 12px; border: 2px solid var(--border); background: #FFFFFF; color: var(--text);
+    user-select: text; -webkit-user-select: text;
+  }
+  .import-actions { display: flex; justify-content: flex-end; gap: 6px; }
+  .backup-row { display: flex; gap: 6px; padding-top: 6px; flex-shrink: 0; }
+  .wa-btn {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: inherit; font-size: 0.98rem; font-weight: 900;
+    min-height: 42px; border-radius: 12px; border: none; cursor: pointer;
+    background: #25D366; color: #FFFFFF;
   }
 
   /* Full-screen TIME'S UP alert */
@@ -1237,6 +1247,47 @@
   .timesup-sub { margin-top: 18px; font-size: 1.15rem; font-weight: 800; opacity: 0.9; }
   @media (prefers-reduced-motion: reduce) {
     .timesup, .timesup-title, .sheet { animation: none; }
+  }
+
+  /* ---------- v3.2: calmer, flatter landing page ---------- */
+  .setup-card { gap: 10px; }
+  .hero-banner { background: none; border: none; padding: 0 2px; }
+  .hero-banner p { font-size: 1.08rem; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .hero-scene { width: 96px; height: 64px; }
+  .section-head { justify-content: flex-start; align-items: baseline; gap: 6px; }
+  .section-label, .wheel-label { font-size: 1rem; font-weight: 900; text-transform: none; letter-spacing: 0; }
+  .wheel-head { align-items: baseline; }
+  .wheel-frame { padding: 0; background: none; border: none; box-shadow: none; }
+  .wheel-container { background: #FFFFFF; border: 1.5px solid #E7E5E4; box-shadow: none; border-radius: 14px; }
+  .wheel-mask-top { background: linear-gradient(to bottom, #FFFFFF 15%, rgba(255,255,255,0) 100%); }
+  .wheel-mask-bottom { background: linear-gradient(to top, #FFFFFF 15%, rgba(255,255,255,0) 100%); }
+  .wheel-highlight { background: rgba(244, 244, 245, 0.55); border-top: 1.5px solid #D4D4D8; border-bottom: 1.5px solid #D4D4D8; box-shadow: none; }
+  .wheel-highlight.easy { background: rgba(8, 145, 178, 0.08); border-color: var(--easy); }
+  .wheel-highlight.medium { background: rgba(217, 119, 6, 0.09); border-color: var(--med); }
+  .wheel-highlight.hard { background: rgba(234, 88, 12, 0.08); border-color: var(--hard); }
+  .wheel-arrows { opacity: 0.3; }
+  .wheel-item { transform: none; opacity: 0.4; font-weight: 700; }
+  .wheel-item.selected { transform: none; opacity: 1; }
+  .wheel-cue { font-size: 0.85rem; font-weight: 700; color: #A1A1AA; }
+  .deck-stats { background: none; border: none; padding: 0 4px; font-size: 0.9rem; }
+  .reset-link { font-size: 0.9rem; text-decoration: none; }
+  .packs-btn { background: #FFFFFF; border: 1.5px solid #E7E5E4; padding: 10px 12px; }
+  .primary-btn:disabled { background: #D4D4D8; box-shadow: none; cursor: default; }
+  .setup-card { justify-content: flex-start; gap: 14px; }
+  .setup-card .deck-stats { margin-top: auto; }
+  .packs-btn > span:first-child { white-space: nowrap; flex-shrink: 0; }
+  .packs-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; }
+
+  /* Equal-size card buttons */
+  .revealed-actions .hint-word-btn,
+  .revealed-actions .hide-word-pill,
+  .revealed-actions .swap-word-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 50px;
+    padding: 0 8px;
+    font-size: 1.02rem;
+    white-space: nowrap;
   }
 
   /* Card reveal / hide motion */
@@ -1275,12 +1326,11 @@
 
   /* Short phones (iPhone SE / mini, landscape-ish heights) */
   @media (max-height: 760px) {
-    .hero-banner p { display: none; }
     .packs-btn { padding: 6px 10px; font-size: 0.95rem; }
     .deck-stats { padding: 5px 10px; font-size: 0.9rem; }
     .reset-link { font-size: 0.9rem; }
     .level-guide-strip { padding: 4px 6px; }
-    .setup-card { gap: 4px; padding: 9px 12px; }
+    .setup-card { gap: 10px; padding: 10px 12px; }
   }
   @media (max-height: 700px) {
     .hero-banner { padding: 6px 10px; }
@@ -1311,7 +1361,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span>Family Pictionary</span>
-      <span class="version-tag" title="Version 3.1 · December 2026">v3.1</span>
+      <span class="version-tag" title="Version 3.2 · December 2026">v3.2</span>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1323,8 +1373,7 @@
   <div id="setupView" class="setup-card">
     <div class="hero-banner">
       <div class="hero-copy">
-        <h1>Family Pictionary</h1>
-        <p>Pass-and-play secret word cards with zero peeks</p>
+        <p>Pass-and-play secret word cards.<br>No peeking!</p>
       </div>
       <div class="hero-scene" aria-hidden="true">
         <svg viewBox="0 0 120 82">
@@ -1357,13 +1406,13 @@
     <!-- SECTION 1: SEPARATE TIMER DRUM WHEELS PER PLAYER LEVEL -->
     <div class="setup-block">
       <div class="section-head">
-        <span class="section-label">1. Timers (mins) by Player Level</span>
+        <span class="section-label">Drawing timer</span><span class="section-note">minutes</span>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
         <!-- Young Kids Timer Wheel -->
-        <div class="wheel-section">
-          <div style="font-size:0.72rem; font-weight:800; color:var(--easy-text); text-align:center;">Young Kids</div>
+        <div class="wheel-section" data-timer-col="easy">
+          <div class="mini-label easy">Young Kids</div>
           <div class="wheel-frame">
             <div class="wheel-container" style="height:84px;">
               <div class="wheel-mask-top"></div>
@@ -1378,8 +1427,8 @@
         </div>
 
         <!-- Older Kids Timer Wheel -->
-        <div class="wheel-section">
-          <div style="font-size:0.72rem; font-weight:800; color:var(--med-text); text-align:center;">Older Kids</div>
+        <div class="wheel-section" data-timer-col="medium">
+          <div class="mini-label medium">Older Kids</div>
           <div class="wheel-frame">
             <div class="wheel-container" style="height:84px;">
               <div class="wheel-mask-top"></div>
@@ -1394,8 +1443,8 @@
         </div>
 
         <!-- Adults Timer Wheel -->
-        <div class="wheel-section">
-          <div style="font-size:0.72rem; font-weight:800; color:var(--hard-text); text-align:center;">Adults</div>
+        <div class="wheel-section" data-timer-col="hard">
+          <div class="mini-label hard">Adults</div>
           <div class="wheel-frame">
             <div class="wheel-container" style="height:84px;">
               <div class="wheel-mask-top"></div>
@@ -1414,8 +1463,8 @@
     <!-- SECTION 2: FIRST PLAYER LEVEL DRUM WHEEL -->
     <div class="wheel-section">
       <div class="wheel-head">
-        <span class="wheel-label">2. First Player Level</span>
-        <span class="wheel-cue">⇅ Spin or tap</span>
+        <span class="wheel-label">Who draws first?</span>
+        <span id="levelDesc" class="level-desc">Simple words &amp; objects</span>
       </div>
       <div class="wheel-frame">
         <div class="wheel-container">
@@ -1430,23 +1479,8 @@
       </div>
     </div>
 
-    <div class="level-guide-strip" aria-label="Word types by player level">
-      <div class="level-guide-chip">
-        <span class="level-guide-title easy">Young Kids</span>
-        <span class="level-guide-desc">Simple words &amp; objects</span>
-      </div>
-      <div class="level-guide-chip">
-        <span class="level-guide-title medium">Older Kids</span>
-        <span class="level-guide-desc">Actions, sports &amp; scenes</span>
-      </div>
-      <div class="level-guide-chip">
-        <span class="level-guide-title hard">Adults</span>
-        <span class="level-guide-desc">Idioms &amp; tricky concepts</span>
-      </div>
-    </div>
-
     <button id="packsBtn" class="packs-btn" type="button">
-      <span>🎁 Word Packs &amp; My Words</span>
+      <span class="packs-btn-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8C10 4 6.5 4 6.5 6.2 6.5 8 12 8 12 8Zm0 0c2-4 5.5-4 5.5-1.8C17.5 8 12 8 12 8Z"/></svg>Packs &amp; My Words</span>
       <span id="packsSummary" class="packs-summary">Add more</span>
     </button>
 
@@ -1565,21 +1599,49 @@
       <h2>Word Packs &amp; My Words</h2>
       <button id="packsCloseBtn" class="icon-btn" type="button">Done</button>
     </div>
-    <div class="sheet-label">Holiday &amp; festival packs</div>
-    <div id="packList" class="pack-list"></div>
-    <div class="sheet-label">My words</div>
-    <div class="custom-add">
-      <input id="customInput" class="custom-input" type="text" maxlength="40" placeholder="Family joke, name, holiday word…" autocomplete="off" enterkeyhint="done">
-      <div class="custom-row">
-        <div id="customSeg" class="seg">
-          <button type="button" data-tier="easy" class="on">Young Kids</button>
-          <button type="button" data-tier="medium">Older Kids</button>
-          <button type="button" data-tier="hard">Adults</button>
-        </div>
+
+    <div id="modeSeg" class="mode-seg" role="radiogroup" aria-label="How to use these words">
+      <button type="button" data-mode="off">Off</button>
+      <button type="button" data-mode="mix">Mix with standard</button>
+      <button type="button" data-mode="only">Only these</button>
+    </div>
+    <div id="modeHelp" class="mode-help">&nbsp;</div>
+
+    <div class="sheet-tabs" role="tablist">
+      <button type="button" class="sheet-tab on" data-tab="packs">Festival Packs</button>
+      <button type="button" class="sheet-tab" data-tab="words">My Words<span id="wordsTabCount"></span></button>
+    </div>
+
+    <!-- Packs: rows = packs, columns = levels -->
+    <div id="packsPane" class="sheet-pane">
+      <div class="grid-head"><span>Pack</span><span class="easy">Young</span><span class="medium">Older</span><span class="hard">Adults</span></div>
+      <div id="packGrid" class="grid-body"></div>
+    </div>
+
+    <!-- My Words: add row + words grid + backup -->
+    <div id="wordsPane" class="sheet-pane hidden">
+      <div class="add-line">
+        <input id="customInput" class="custom-input" type="text" maxlength="40" placeholder="Add a word or phrase…" autocomplete="off" enterkeyhint="done">
         <button id="customAddBtn" class="add-btn" type="button">Add</button>
       </div>
+      <div class="grid-head"><span>Word</span><span class="easy">Young</span><span class="medium">Older</span><span class="hard">Adults</span></div>
+      <div class="grid-row new-row"><div class="grid-name muted">New word goes in →</div><div id="newWordLevels" class="new-levels"></div></div>
+      <div id="myWordsListWrap" class="words-scroll"><div id="myWordsGrid" class="grid-body"></div></div>
+      <div id="importWrap" class="import-wrap hidden">
+        <textarea id="importText" class="import-text" placeholder="Paste your WhatsApp backup message here"></textarea>
+        <div class="import-actions">
+          <button id="importCancelBtn" class="ghost-btn" type="button">Cancel</button>
+          <button id="importDoBtn" class="add-btn" type="button">Restore words</button>
+        </div>
+      </div>
+      <div class="backup-row">
+        <button id="shareWaBtn" class="wa-btn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Back up to WhatsApp
+        </button>
+        <button id="importBtn" class="ghost-btn" type="button">Import</button>
+      </div>
     </div>
-    <div id="customList" class="custom-list"></div>
   </div>
 </div>
 
@@ -1591,7 +1653,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.1"></script>
+<script src="art.js?v=3.2"></script>
 
 <script>
 // ==========================================
@@ -1832,22 +1894,63 @@ function saveJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
 
-let enabledPacks = (loadJSON(PACKS_KEY, []) || []).filter(id => WORD_PACKS[id]);
-let customWords = (() => {
-  const c = loadJSON(CUSTOM_KEY, {}) || {};
-  return {
-    easy: Array.isArray(c.easy) ? c.easy : [],
-    medium: Array.isArray(c.medium) ? c.medium : [],
-    hard: Array.isArray(c.hard) ? c.hard : []
-  };
+// Pack selections per level: { diwali: { easy: true, medium: false, hard: true }, ... }
+const PACKSEL_KEY = "pictionary_packs_v2";
+const MYWORDS_KEY = "pictionary_custom_words_v2";
+const WORDMODE_KEY = "pictionary_word_mode_v1";
+const LEVELS = ["easy", "medium", "hard"];
+
+let packSel = (() => {
+  const saved = loadJSON(PACKSEL_KEY, null);
+  const out = {};
+  Object.keys(WORD_PACKS).forEach(id => { out[id] = { easy: false, medium: false, hard: false }; });
+  if (saved && typeof saved === "object") {
+    Object.keys(out).forEach(id => { if (saved[id]) LEVELS.forEach(t => { out[id][t] = !!saved[id][t]; }); });
+  } else {
+    // migrate v1 (list of packs switched on for every level)
+    (loadJSON(PACKS_KEY, []) || []).forEach(id => { if (out[id]) out[id] = { easy: true, medium: true, hard: true }; });
+  }
+  return out;
 })();
+
+// My Words: [{ w: "Grandma's dance", easy: true, medium: false, hard: true }, ...]
+let myWords = (() => {
+  const saved = loadJSON(MYWORDS_KEY, null);
+  if (Array.isArray(saved)) return saved.filter(x => x && typeof x.w === "string" && x.w.trim());
+  const list = [];
+  const old = loadJSON(CUSTOM_KEY, {}) || {};
+  LEVELS.forEach(t => (Array.isArray(old[t]) ? old[t] : []).forEach(w => {
+    let item = list.find(x => x.w.toLowerCase() === String(w).toLowerCase());
+    if (!item) { item = { w: String(w), easy: false, medium: false, hard: false }; list.push(item); }
+    item[t] = true;
+  }));
+  return list;
+})();
+
+// off = standard words only, mix = selected + standard, only = just the selected words
+let wordMode = (() => { const m = loadJSON(WORDMODE_KEY, "mix"); return ["off", "mix", "only"].includes(m) ? m : "mix"; })();
+
+function saveWordSettings() {
+  saveJSON(PACKSEL_KEY, packSel);
+  saveJSON(MYWORDS_KEY, myWords);
+  saveJSON(WORDMODE_KEY, wordMode);
+}
+
+function selectedWordsFor(t) {
+  const set = new Set();
+  Object.entries(packSel).forEach(([id, sel]) => { if (sel[t]) WORD_PACKS[id][t].forEach(w => set.add(w)); });
+  myWords.forEach(x => { if (x[t]) set.add(x.w); });
+  return set;
+}
 
 const WORD_BANK = { easy: [], medium: [], hard: [] };
 function rebuildWordBank() {
-  ["easy", "medium", "hard"].forEach(t => {
+  LEVELS.forEach(t => {
+    if (wordMode === "off") { WORD_BANK[t] = BASE_BANK[t].slice(); return; }
+    const sel = selectedWordsFor(t);
+    if (wordMode === "only") { WORD_BANK[t] = Array.from(sel); return; }
     const set = new Set(BASE_BANK[t]);
-    enabledPacks.forEach(id => WORD_PACKS[id][t].forEach(w => set.add(w)));
-    customWords[t].forEach(w => set.add(w));
+    sel.forEach(w => set.add(w));
     WORD_BANK[t] = Array.from(set);
   });
 }
@@ -2268,7 +2371,15 @@ function syncSetupWheelVisuals(activeIndex) {
   setupWheelHighlight.className = `wheel-highlight ${tier}`;
   startGameBtn.className = `primary-btn ${tier}`;
   startGameBtn.textContent = `Start with ${meta.label}`;
+  levelDescEl.textContent = LEVEL_DESC[tier];
 }
+
+const levelDescEl = document.getElementById("levelDesc");
+const LEVEL_DESC = {
+  easy: "Simple words & objects",
+  medium: "Actions, sports & scenes",
+  hard: "Idioms & tricky ideas"
+};
 
 function setStarterTier(tier) {
   if (!tier || !enabledTiers.includes(tier)) return;
@@ -2394,7 +2505,20 @@ function buildTierTimerScrollWheels() {
 }
 
 function syncSetupUI() {
-  enabledTiers = ["easy", "medium", "hard"];
+  enabledTiers = LEVELS.filter(t => WORD_BANK[t].length > 0);
+  ["easy", "medium", "hard"].forEach(t => {
+    const card = document.querySelector(`[data-timer-col="${t}"]`);
+    if (card) card.classList.toggle("level-off", !enabledTiers.includes(t));
+  });
+  startGameBtn.disabled = enabledTiers.length === 0;
+  if (enabledTiers.length === 0) {
+    setupWheelScroller.innerHTML = "";
+    startGameBtn.className = "primary-btn";
+    startGameBtn.textContent = "Pick some words first";
+    levelDescEl.textContent = "“Only these” is on but nothing is ticked yet";
+    buildTierTimerScrollWheels();
+    return;
+  }
   buildTierTimerScrollWheels();
   buildSetupScrollWheel();
 }
@@ -2535,7 +2659,7 @@ hintWordBtn.addEventListener("click", (e) => {
     wordGraphic.classList.remove("hidden");
     replayAnim(wordGraphic, "pop");
     hintWordBtn.classList.add("hint-shown");
-    hintBtnLabel.textContent = "Hide Picture";
+    hintBtnLabel.textContent = "Hide";
   } else {
     wordGraphic.classList.add("hidden");
     hintWordBtn.classList.remove("hint-shown");
@@ -2697,107 +2821,242 @@ const packsBtn = document.getElementById("packsBtn");
 const packsSummary = document.getElementById("packsSummary");
 const packsSheet = document.getElementById("packsSheet");
 const packsCloseBtn = document.getElementById("packsCloseBtn");
-const packList = document.getElementById("packList");
+const modeSeg = document.getElementById("modeSeg");
+const modeHelp = document.getElementById("modeHelp");
+const tabBtns = document.querySelectorAll(".sheet-tab");
+const packsPane = document.getElementById("packsPane");
+const wordsPane = document.getElementById("wordsPane");
+const packGrid = document.getElementById("packGrid");
 const customInput = document.getElementById("customInput");
-const customSeg = document.getElementById("customSeg");
+const newWordLevels = document.getElementById("newWordLevels");
 const customAddBtn = document.getElementById("customAddBtn");
-const customList = document.getElementById("customList");
-let customTier = "easy";
+const myWordsGrid = document.getElementById("myWordsGrid");
+const myWordsListWrap = document.getElementById("myWordsListWrap");
+const importWrap = document.getElementById("importWrap");
+const importText = document.getElementById("importText");
+const shareWaBtn = document.getElementById("shareWaBtn");
+const importBtn = document.getElementById("importBtn");
+const importDoBtn = document.getElementById("importDoBtn");
+const importCancelBtn = document.getElementById("importCancelBtn");
 
-function customCount() {
-  return customWords.easy.length + customWords.medium.length + customWords.hard.length;
+const MODE_HELP = {
+  off: "Standard words only. Your ticks below are saved for later.",
+  mix: "Ticked packs and your words are mixed in with the standard words.",
+  only: "Only ticked packs and your words. Levels with nothing ticked are hidden."
+};
+const SHORT = { easy: "Young", medium: "Older", hard: "Adults" };
+
+function tickBox(level, checked, label, onChange) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `tick ${level}` + (checked ? " on" : "");
+  b.setAttribute("role", "checkbox");
+  b.setAttribute("aria-checked", checked ? "true" : "false");
+  b.setAttribute("aria-label", label);
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const now = !b.classList.contains("on");
+    b.classList.toggle("on", now);
+    b.setAttribute("aria-checked", now ? "true" : "false");
+    onChange(now);
+  });
+  return b;
 }
 
 function updatePacksSummary() {
-  const parts = [];
-  if (enabledPacks.length) parts.push(enabledPacks.map(id => WORD_PACKS[id].label).join(", "));
-  const n = customCount();
-  if (n) parts.push(`${n} of mine`);
-  packsSummary.textContent = parts.length ? parts.join(" + ") : "Add more";
+  packsSummary.textContent = { off: "Off", mix: "Mixed in", only: "Only these" }[wordMode];
+  packsSummary.style.color = wordMode === "off" ? "#A1A1AA" : "#EA580C";
 }
 
-function renderPackList() {
-  packList.innerHTML = "";
+function renderMode() {
+  modeSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === wordMode));
+  modeHelp.textContent = MODE_HELP[wordMode];
+  packsPane.classList.toggle("dim", wordMode === "off");
+  wordsPane.classList.toggle("dim", wordMode === "off");
+}
+
+function renderPackGrid() {
+  packGrid.innerHTML = "";
   Object.entries(WORD_PACKS).forEach(([id, pack]) => {
-    const total = pack.easy.length + pack.medium.length + pack.hard.length;
     const row = document.createElement("div");
-    row.className = "pack-row" + (enabledPacks.includes(id) ? " on" : "");
-    row.setAttribute("role", "switch");
-    row.setAttribute("aria-checked", enabledPacks.includes(id) ? "true" : "false");
-    row.innerHTML = `<div class="pack-art">${artFor(pack.art)}</div>
-      <div class="pack-text"><b>${pack.label}</b><span>${total} words · every level · pictures</span></div>
-      <div class="switch"></div>`;
-    row.addEventListener("click", () => {
-      enabledPacks = enabledPacks.includes(id) ? enabledPacks.filter(p => p !== id) : enabledPacks.concat(id);
-      saveJSON(PACKS_KEY, enabledPacks);
-      renderPackList();
-      applyWordChanges();
+    row.className = "grid-row";
+    const name = document.createElement("div");
+    name.className = "grid-name";
+    name.innerHTML = `<span class="grid-art">${artFor(pack.art)}</span><span>${pack.label}</span>`;
+    row.appendChild(name);
+    LEVELS.forEach(t => {
+      const cell = document.createElement("div");
+      cell.className = "grid-cell";
+      cell.appendChild(tickBox(t, packSel[id][t], `${pack.label} for ${TIER_META[t].label}`, (on) => {
+        packSel[id][t] = on;
+        applyWordChanges();
+      }));
+      row.appendChild(cell);
     });
-    packList.appendChild(row);
+    packGrid.appendChild(row);
   });
 }
 
-function renderCustomList() {
-  customList.innerHTML = "";
-  const all = [];
-  ["easy", "medium", "hard"].forEach(t => customWords[t].forEach(w => all.push([t, w])));
-  if (!all.length) {
+function renderMyWords() {
+  myWordsGrid.innerHTML = "";
+  if (!myWords.length) {
     const p = document.createElement("div");
     p.className = "custom-empty";
-    p.textContent = "No words yet — add names, inside jokes or anything your family will love drawing.";
-    customList.appendChild(p);
-    return;
+    p.textContent = "No words yet. Add names, inside jokes or anything your family will love drawing.";
+    myWordsGrid.appendChild(p);
   }
-  all.forEach(([t, w]) => {
-    const chip = document.createElement("span");
-    chip.className = `chip ${t}`;
-    const label = document.createElement("span");
-    label.textContent = w;
+  myWords.forEach((item, i) => {
+    const row = document.createElement("div");
+    row.className = "grid-row";
+    const name = document.createElement("div");
+    name.className = "grid-name word";
     const x = document.createElement("button");
     x.type = "button";
+    x.className = "del-btn";
     x.textContent = "✕";
-    x.setAttribute("aria-label", `Remove ${w}`);
+    x.setAttribute("aria-label", `Remove ${item.w}`);
     x.addEventListener("click", () => {
-      customWords[t] = customWords[t].filter(v => v !== w);
-      saveJSON(CUSTOM_KEY, customWords);
-      renderCustomList();
+      myWords.splice(i, 1);
+      renderMyWords();
       applyWordChanges();
     });
-    chip.appendChild(label);
-    chip.appendChild(x);
-    customList.appendChild(chip);
+    const label = document.createElement("span");
+    label.textContent = item.w;
+    name.appendChild(x);
+    name.appendChild(label);
+    row.appendChild(name);
+    LEVELS.forEach(t => {
+      const cell = document.createElement("div");
+      cell.className = "grid-cell";
+      cell.appendChild(tickBox(t, !!item[t], `${item.w} for ${TIER_META[t].label}`, (on) => {
+        item[t] = on;
+        applyWordChanges();
+      }));
+      row.appendChild(cell);
+    });
+    myWordsGrid.appendChild(row);
   });
+  document.getElementById("wordsTabCount").textContent = myWords.length ? ` (${myWords.length})` : "";
+}
+
+function cleanWord(raw) {
+  return String(raw).replace(/[,\n\r\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+}
+
+function upsertWord(word, levels) {
+  const w = cleanWord(word);
+  if (!w) return false;
+  let item = myWords.find(x => x.w.toLowerCase() === w.toLowerCase());
+  const isNew = !item;
+  if (isNew) { item = { w, easy: false, medium: false, hard: false }; myWords.push(item); }
+  levels.forEach(t => { item[t] = true; });
+  return isNew;
+}
+
+function newWordLevelsChosen() {
+  return LEVELS.filter(t => newWordLevels.querySelector(`.tick.${t}`).classList.contains("on"));
 }
 
 function addCustomWord() {
-  const raw = customInput.value.replace(/\s+/g, " ").trim();
-  if (!raw) { customInput.focus(); return; }
-  const word = raw.slice(0, 40);
-  const exists = ["easy", "medium", "hard"].some(t => WORD_BANK[t].some(w => w.toLowerCase() === word.toLowerCase()));
-  if (exists) {
-    showToast("That word is already in the deck");
+  const w = cleanWord(customInput.value);
+  if (!w) { customInput.focus(); return; }
+  const levels = newWordLevelsChosen();
+  if (!levels.length) { showToast("Tick at least one level"); return; }
+  if (myWords.some(x => x.w.toLowerCase() === w.toLowerCase())) {
+    showToast("That's already in My Words");
     return;
   }
-  customWords[customTier].push(word);
-  saveJSON(CUSTOM_KEY, customWords);
+  upsertWord(w, levels);
   customInput.value = "";
-  renderCustomList();
+  renderMyWords();
   applyWordChanges();
-  showToast(`Added "${word}" for ${TIER_META[customTier].label}`);
+  myWordsListWrap.scrollTop = myWordsListWrap.scrollHeight;
+  showToast(`Added "${w}"`);
 }
 
+// ---- WhatsApp backup & paste-to-import ----
+function backupText() {
+  const lines = ["🎨 Family Pictionary – My Words"];
+  LEVELS.forEach(t => {
+    const ws = myWords.filter(x => x[t]).map(x => x.w);
+    if (ws.length) lines.push(`${TIER_META[t].label}: ${ws.join(", ")}`);
+  });
+  const none = myWords.filter(x => !LEVELS.some(t => x[t])).map(x => x.w);
+  if (none.length) lines.push(`Unticked: ${none.join(", ")}`);
+  lines.push("", "To restore: Word Packs & My Words → My Words → Import → paste this message.");
+  return lines.join("\n");
+}
+
+function shareToWhatsApp() {
+  if (!myWords.length) { showToast("Add some words first"); return; }
+  const url = "https://wa.me/?text=" + encodeURIComponent(backupText());
+  window.open(url, "_blank");
+}
+
+function importFromText(text) {
+  const labelMap = { "young kids": ["easy"], "young": ["easy"], "older kids": ["medium"], "older": ["medium"], "adults": ["hard"], "adult": ["hard"], "unticked": [] };
+  let added = 0, labelled = false;
+  const loose = [];
+  String(text).split(/\r?\n/).forEach(line => {
+    const m = line.match(/^\s*\*?\s*(young kids|older kids|young|older|adults|adult|unticked)\s*\*?\s*:\s*(.*)$/i);
+    if (m) {
+      labelled = true;
+      const levels = labelMap[m[1].toLowerCase()];
+      m[2].split(",").forEach(w => { if (upsertWord(w, levels)) added++; });
+    } else if (line.trim() && !/family pictionary|to restore/i.test(line)) {
+      line.split(",").forEach(w => loose.push(w));
+    }
+  });
+  if (!labelled && loose.length) {
+    const levels = newWordLevelsChosen().length ? newWordLevelsChosen() : ["easy", "medium", "hard"];
+    loose.forEach(w => { if (upsertWord(w, levels)) added++; });
+  }
+  return added;
+}
+
+function showImport(on) {
+  importWrap.classList.toggle("hidden", !on);
+  myWordsListWrap.classList.toggle("hidden", on);
+  if (on) { importText.value = ""; setTimeout(() => importText.focus(), 50); }
+}
+
+shareWaBtn.addEventListener("click", shareToWhatsApp);
+importBtn.addEventListener("click", () => showImport(importWrap.classList.contains("hidden")));
+importCancelBtn.addEventListener("click", () => showImport(false));
+importDoBtn.addEventListener("click", () => {
+  const before = myWords.length;
+  const added = importFromText(importText.value);
+  showImport(false);
+  renderMyWords();
+  applyWordChanges();
+  showToast(added ? `Restored ${added} word${added > 1 ? "s" : ""}` : (myWords.length === before ? "No new words found" : "Levels updated"));
+});
+
 function applyWordChanges() {
+  saveWordSettings();
   rebuildWordBank();
   activeDecks = { easy: [], medium: [], hard: [] };
   updateDeckStats();
   updatePacksSummary();
 }
 
-customSeg.querySelectorAll("button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    customTier = btn.dataset.tier;
-    customSeg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
-  });
+function selectTab(name) {
+  tabBtns.forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  packsPane.classList.toggle("hidden", name !== "packs");
+  wordsPane.classList.toggle("hidden", name !== "words");
+  if (name !== "words") showImport(false);
+}
+tabBtns.forEach(b => b.addEventListener("click", () => selectTab(b.dataset.tab)));
+
+modeSeg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  wordMode = b.dataset.mode;
+  renderMode();
+  applyWordChanges();
+}));
+
+LEVELS.forEach(t => {
+  newWordLevels.appendChild(tickBox(t, t === "easy", `New word for ${TIER_META[t].label}`, () => {}));
 });
 customAddBtn.addEventListener("click", addCustomWord);
 customInput.addEventListener("keydown", (e) => {
@@ -2805,13 +3064,18 @@ customInput.addEventListener("keydown", (e) => {
 });
 
 packsBtn.addEventListener("click", () => {
-  renderPackList();
-  renderCustomList();
+  renderMode();
+  renderPackGrid();
+  renderMyWords();
+  selectTab("packs");
+  showImport(false);
   packsSheet.classList.remove("hidden");
 });
 function closePacksSheet() {
   customInput.blur();
+  importText.blur();
   packsSheet.classList.add("hidden");
+  syncSetupUI();
 }
 packsCloseBtn.addEventListener("click", closePacksSheet);
 packsSheet.addEventListener("click", (e) => { if (e.target === packsSheet) closePacksSheet(); });
