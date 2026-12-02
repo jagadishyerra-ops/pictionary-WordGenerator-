@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Family Pictionary — Secret Word Card</title>
+<meta name="description" content="Pass-and-play secret word cards for family Pictionary — kid-friendly picture hints, timers, no repeats.">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pictionary">
+<meta property="og:title" content="Family Pictionary">
+<meta property="og:description" content="Pass-and-play secret word cards for the whole family.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF7ED'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FACC15' stroke='%23EA580C' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #FAF9F6;
@@ -54,7 +62,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px 14px;
+    padding: max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
   }
 
   .app-shell {
@@ -135,7 +143,11 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 5px;
+    overflow-y: auto;
+    scrollbar-width: none;
   }
+
+  .setup-card::-webkit-scrollbar { display: none; }
 
   .hero-banner {
     display: flex;
@@ -1044,6 +1056,59 @@
     transform: translateX(-50%) translateY(0);
     opacity: 1;
   }
+
+  /* Card reveal / hide motion */
+  @keyframes cardFlipIn {
+    from { opacity: 0; transform: perspective(900px) rotateY(-14deg) scale(0.96); }
+    to   { opacity: 1; transform: perspective(900px) rotateY(0) scale(1); }
+  }
+  @keyframes cardSettle {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes picturePop {
+    0%   { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    70%  { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes timeUpPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .secret-card.anim-in { animation: cardFlipIn 0.32s cubic-bezier(.2,.8,.2,1); }
+  .secret-card.anim-settle { animation: cardSettle 0.22s ease-out; }
+  .word-graphic.pop { animation: picturePop 0.42s cubic-bezier(.2,.8,.2,1); }
+  .timer-giant-digits.expired { animation: timeUpPulse 0.9s ease-in-out 3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .secret-card.anim-in, .secret-card.anim-settle, .word-graphic.pop, .timer-giant-digits.expired { animation: none; }
+  }
+
+  .word-num-badge, .status-tier-pill { white-space: nowrap; }
+  @media (max-width: 400px) {
+    .status-state-text { font-size: 0.95rem; }
+    .status-tier-pill { font-size: 0.86rem; padding: 3px 8px; }
+    .word-num-badge { font-size: 0.92rem; padding: 3px 8px; }
+  }
+
+  /* Short phones (iPhone SE / mini, landscape-ish heights) */
+  @media (max-height: 700px) {
+    .hero-banner { padding: 6px 10px; }
+    .hero-banner h1 { font-size: 1.3rem; }
+    .hero-banner p { font-size: 0.95rem; }
+    .hero-scene { width: 66px; height: 46px; }
+    .wheel-container { height: 92px; }
+    .wheel-scroller { padding: 28px 0; }
+    .level-guide-desc { font-size: 0.78rem; }
+    .primary-btn, .next-btn { padding: 11px; font-size: 1.12rem; }
+    .word-graphic { width: 80px; height: 80px; }
+    .word-text { font-size: 2.8rem; }
+    .word-text.medium-phrase { font-size: 2.2rem; }
+    .word-text.long-phrase { font-size: 1.85rem; }
+    .timer-giant-digits { font-size: 4.2rem; }
+    .cover-title { font-size: 1.6rem; }
+    .cover-action-pill { margin-top: 10px; padding: 10px 20px; }
+  }
 </style>
 </head>
 <body>
@@ -1113,7 +1178,7 @@
               <div class="wheel-mask-top"></div>
               <div id="timerWheelHighlightEasy" class="wheel-highlight easy" style="height:32px; padding:0 5px;">
                 <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
-                <span class="wheel-arrows"><svg width="11" height="11" viewBox="11 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+                <span class="wheel-arrows"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
               </div>
               <div id="timerWheelScrollerEasy" class="wheel-scroller" style="padding:26px 0;"></div>
               <div class="wheel-mask-bottom"></div>
@@ -1190,7 +1255,7 @@
     </div>
 
     <div class="deck-stats">
-      <span id="deckStatsText">460 of 460 words unused</span>
+      <span id="deckStatsText">&nbsp;</span>
       <button id="resetDeckBtn" class="reset-link" type="button">Reset Used Words</button>
     </div>
 
@@ -1402,95 +1467,78 @@ const WORD_BANK = {
   easy: Object.keys(SVG_ART),
 
   medium: [
-    "Skateboarding","Surfing","Skiing","Snowboarding","Basketball","Baseball","Football","Tennis",
+    // Sports & activities
+    "Skateboarding","Surfing","Skiing","Snowboarding","Basketball","Baseball","Soccer","Tennis",
     "Bowling","Golf","Swimming","Fishing","Camping","Hiking","Rock Climbing","Karate",
-    "Gymnastics","Ballet","Juggling","Roller Coaster","Ferris Wheel","Trampoline","Jump Rope","Hide and Seek",
+    "Gymnastics","Ballet","Juggling","Ice Skating","Sledding","Jump Rope","Hide and Seek","Hopscotch",
+    "Tug of War","Archery","Boxing","Horse Riding","Kayaking","Yoga",
+    // Places
+    "Roller Coaster","Ferris Wheel","Trampoline","Castle","Pirate Ship","Treehouse","Igloo","Lighthouse",
+    "Windmill","Hospital","Library","Zoo","Aquarium","Stadium","Movie Theater","Bakery",
+    "Playground","Farm","Fire Station","Swimming Pool","Bridge","Waterfall","Cave","Desert",
+    "Island","Jungle","Pyramid","Eiffel Tower","Statue of Liberty",
+    // People & characters
     "Astronaut","Firefighter","Police Officer","Doctor","Chef","Pirate","Ninja","Wizard",
     "Superhero","Mermaid","Vampire","Zombie","Cowboy","Clown","Magician","Detective",
-    "Builder","Farmer","Scientist","Artist","Singer","Dancer","King","Queen",
-    "Castle","Pirate Ship","Treehouse","Igloo","Lighthouse","Windmill","Airport","Hospital",
-    "School Bus","Library","Museum","Zoo","Aquarium","Stadium","Movie Theater","Bakery",
+    "Farmer","Scientist","Painter","Mail Carrier","Knight","Princess","Dentist","Lifeguard",
+    // Animals
     "Kangaroo","Koala","Panda","Flamingo","Peacock","Chameleon","Jellyfish","Seahorse",
-    "Scorpion","Porcupine","Beaver","Sloth","Raccoon","Skunk","Ostrich","Pelican",
-    "Tornado","Lightning","Waterfall","Cave","Desert","Jungle","Glacier","Coral Reef",
-    "Microscope","Telescope","Compass","Hourglass","Magnifying Glass","Walkie Talkie","Headphones","VR Headset",
-    "Drone","Electric Guitar","Piano","Trumpet","Violin","Trophy","Medal","Treasure Chest",
-    "Magic Wand","Crystal Ball","Time Machine","Jetpack","Parachute","Hot Air Balloon","Subway","Bulldozer",
-    "Backpack","Binoculars","Boomerang","Canoe","Caterpillar","Cheeseburger","Cinnamon","Coconut",
-    "Crocodile","Cuckoo Clock","Dolphin","Dragon","Eiffel Tower","Escalator","Falcon","Flute",
-    "Fountain","Gargoyle","Gladiator","Hammock","Hedgehog","Hummingbird","Hurricane","Ketchup",
-    "Lantern","Leopard","Lobster","Lollipop","Magnet","Mandolin","Marshmallow","Meerkat",
-    "Meteor","Narwhal","Ostrich","Padlock","Panther","Parrot","Peaches","Pendulum",
-    "Pineapple","Platypus","Pogo Stick","Popsicle","Pretzel","Pufferfish","Pyramid","Quokka",
-    "Raincoat","Reindeer","Saxophone","Scarf","Seagull","Seashell","Sledgehammer","Slingshot",
-    "Snail","Snowboard","Sombrero","Sphinx","Squirrel","Stethoscope","Stingray","Submarine",
-    "Sunflower","Swordfish","Tambourine","Thermometer","Toaster","Toucan","Trapezoid","Tricycle",
-    "Tuba","Unicycle","Vulture","Walrus","Wasp","Whistle","Windchime","Wolverine",
-    "Wombat","Xylophone","Yacht","Yoyo","Zebra","Zeppelin","Zucchini","Accordion",
-    "Anchor","Antelope","Apricot","Armadillo","Artichoke","Avocado","Baboon","Badger",
-    "Bagpipe","Bamboo","Banjos","Barnacle","Barometer","Bathtub","Battery","Bayonet",
+    "Porcupine","Beaver","Sloth","Raccoon","Skunk","Ostrich","Pelican","Crocodile",
+    "Dolphin","Hedgehog","Parrot","Squirrel","Zebra","Walrus","Snail","Bat",
+    "Camel","Gorilla","Polar Bear","Ladybug","Caterpillar","Starfish","Dragon","Reindeer",
+    // Things
+    "Microscope","Telescope","Compass","Hourglass","Magnifying Glass","Headphones","Drone","Piano",
+    "Trumpet","Violin","Drums","Trophy","Medal","Treasure Chest","Magic Wand","Crystal Ball",
+    "Jetpack","Parachute","Hot Air Balloon","Submarine","Bulldozer","Fire Truck","Tractor","Backpack",
+    "Binoculars","Boomerang","Canoe","Lantern","Magnet","Padlock","Lollipop","Pineapple",
+    "Pretzel","Popsicle","Sunflower","Toaster","Thermometer","Whistle","Yo-Yo","Anchor",
+    "Bathtub","Battery","Toothbrush","Ladder","Sandwich","Taco","Hot Dog","Kite",
+    "Teddy Bear","Skateboard","Snowflake","Tornado","Lightning","Campfire","Fireworks","Soap Bubbles",
+    // Actions & scenes
     "Walking the Dog","Baking a Cake","Brushing Teeth","Blowing Bubbles","Building a Sandcastle","Flying a Kite",
     "Playing Video Games","Reading a Map","Taking a Selfie","Watering Plants","Mowing the Lawn","Painting a Wall",
-    "Catching a Butterfly","Roasting Marshmallows","Riding a Roller Coaster","Slipping on a Banana","Chasing a Bus","Lifting Weights",
-    "Ice Skating","Sledding","Snowball Fight","Pillow Fight","Eating Spaghetti","Spilling Milk",
-    "Traffic Jam","Car Wash","Campfire","Picnic","Scuba Diving","Bungee Jumping"
+    "Catching a Butterfly","Roasting Marshmallows","Slipping on a Banana","Chasing a Bus","Lifting Weights","Snowball Fight",
+    "Pillow Fight","Eating Spaghetti","Spilling Milk","Car Wash","Picnic","Scuba Diving",
+    "Sneezing","Yawning","Tying Shoes","Jumping in Puddles","Riding an Elevator","Washing Dishes",
+    "Making a Wish","Climbing a Tree","Feeding the Ducks","Sleeping","Birthday Party","Traffic Light"
   ],
 
   hard: [
-    "Deja Vu","Brainstorm","Daydreaming","Sleepwalking","Stage Fright",
-    "Peer Pressure","Homesick","Nostalgia","Procrastination","Gravity",
-    "Evolution","Photosynthesis","Hibernation","Camouflage","Mirage",
-    "Echo","Shadow","Reflection","Electricity","Magnetism",
-    "Algorithm","Cloud Storage","Virtual Reality","Artificial Intelligence","Time Travel",
-    "Parallel Universe","Black Hole","Solar Eclipse","Northern Lights","Continental Drift",
-    "Global Warming","Recycling","Deforestation","Renewable Energy","Rush Hour",
-    "Nightmare","Scarecrow","Moonwalk","Starfish","Firefly",
-    "Dragonfly","Butterfingers","Bookworm","Brainfreeze","Earworm",
-    "Footprint","Handshake","Heartbeat","Homeschool","Icebreaker",
-    "Keyhole","Landslide","Mastermind","Quicksand","Rattlesnake",
-    "Sandstorm","Shipwreck","Skyscraper","Sleepover","Snowflake",
-    "Soundtrack","Spaceship","Spotlight","Sunburn","Thunderstorm",
-    "Toothache","Treadmill","Wheelchair","Windshield","Wishbone",
-    "Wristwatch","Zipper","Catapult","Chandelier","Chronometer",
-    "Constellation","Crescendo","Crossroads","Curriculum","Dilemma",
-    "Diplomacy","Eclipse","Enigma","Entropy","Equinox",
-    "Euphoria","Expedition","Fahrenheit","Fermentation","Filibuster",
-    "Flotsam","Forensics","Fractal","Fulcrum","Gallows",
-    "Gerrymander","Geyser","Guillotine","Hologram","Hypnosis",
-    "Hypocrisy","Illusion","Impasse","Inertia","Inflation",
-    "Insomnia","Irony","Kaleidoscope","Karma","Labyrinth",
-    "Larceny","Latitude","Leverage","Limbo","Longitude",
-    "Lullaby","Maelstrom","Manifesto","Marathon","Maverick",
-    "Metaphor","Metamorphosis","Meteorite","Monopoly","Monsoon",
-    "Morale","Mosaic","Nihilism","Nomad","Oath",
-    "Oasis","Obsidian","Odyssey","Omen","Omnivore",
-    "Origami","Outlaw","Oxymoron","Paradox","Paranoia",
-    "Parasite","Patent","Patience","Pendulum","Perjury",
-    "Permafrost","Perspective","Phobia","Plagiarism","Plankton",
-    "Plateau","Plebiscite","Plummet","Poacher","Polygraph",
-    "Prejudice","Premonition","Prerogative","Prism","Prophecy",
-    "Protocol","Prototype","Quarantine","Quasar","Quorum",
-    "Ransom","Rebellion","Recession","Reincarnation","Remorse",
-    "Renaissance","Reparations","Resilience","Retaliation","Retrograde",
-    "Rhetoric","Riddle","Ricochet","Sabotage","Sarcasm",
-    "Satire","Scapegoat","Skepticism","Solstice","Sovereignty",
-    "Stalemate","Stigma","Subconscious","Subtext","Suffrage",
-    "Surrealism","Symbiosis","Symmetry","Synopsis","Taboo",
-    "Talisman","Telepathy","Temperament","Tempo","Tundra",
-    "Turbulence","Tyranny","Ultimatum","Utopia","Vaccine",
-    "Vanguard","Vengeance","Venture","Verdict","Veto",
-    "Vigilante","Vortex","Voyage","Watershed","Whirlpool",
-    "Wilderness","Xenophobia","Zeitgeist","Zenith","Zephyr",
+    // Science & nature (drawable)
+    "Black Hole","Solar Eclipse","Northern Lights","Gravity","Evolution","Photosynthesis","Hibernation","Camouflage",
+    "Mirage","Echo","Shadow","Reflection","Electricity","Magnetism","Earthquake","Avalanche",
+    "Quicksand","Sandstorm","Shipwreck","Landslide","Tsunami","Whirlpool","Constellation","Geyser",
+    "Glacier","Coral Reef","Oasis","Tundra","Metamorphosis","Vortex","Global Warming","Recycling",
+    "Deforestation","Solar Power",
+    // Modern life
+    "Time Travel","Virtual Reality","Artificial Intelligence","Cloud Storage","Wi-Fi","Rush Hour","Traffic Jam","Jet Lag",
+    "Power Outage","Dead Battery","Spam Email","Autocorrect","Password","Online Shopping","Buffering","Selfie Stick",
+    "Social Media","Video Call","Mute Button","Lost Luggage","Flat Tire","Job Interview","Blind Date","Group Project",
+    "First Day of School","Spring Cleaning","Retirement","Honeymoon","Midlife Crisis","Food Coma","Sugar Rush","Brain Freeze",
+    // Feelings & states
+    "Deja Vu","Brainstorm","Daydreaming","Sleepwalking","Stage Fright","Peer Pressure","Homesick","Procrastination",
+    "Nightmare","Writer's Block","Road Rage","Insomnia","Hiccups","Sunburn","Toothache","Quarantine",
+    "Hypnosis","Telepathy","Karma","Utopia",
+    // Compound words & wordplay
+    "Butterfingers","Bookworm","Earworm","Couch Potato","Night Owl","Early Bird","Bear Hug","Cat Nap",
+    "Piggy Bank","Brainwash","Heartbreak","Moonwalk","Skyscraper","Spotlight","Icebreaker","Wishbone",
+    "Scarecrow","Sweet Tooth","Copycat","Fire Drill","Hot Potato","Pop Quiz","Dark Horse","Bucket List",
+    "Tunnel Vision","Small Talk","White Lie","Top Dog",
+    // Tricky objects
+    "Kaleidoscope","Labyrinth","Hologram","Origami","Mosaic","Prism","Catapult","Chandelier",
+    "Domino Effect","Jigsaw Puzzle","Rubik's Cube","Lava Lamp","Snow Globe","Bonsai Tree","Totem Pole","Time Capsule",
+    "Message in a Bottle","Marathon","Optical Illusion","Ricochet","Symmetry","Riddle",
+    // Idioms
     "Break the Ice","Piece of Cake","Raining Cats and Dogs","Bite the Bullet","Under the Weather",
     "Spill the Beans","Let the Cat Out of the Bag","Hit the Nail on the Head","Once in a Blue Moon","Cost an Arm and a Leg",
-    "Barking Up the Wrong Tree","Burn the Midnight Oil","Couch Potato","Elephant in the Room","Fish Out of Water",
-    "Hold Your Horses","Kill Two Birds with One Stone","On Cloud Nine","Pulling Someone's Leg","Time Flies",
-    "Walking on Eggshells","Wild Goose Chase","Wolf in Sheep's Clothing","A Blessing in Disguise","Add Fuel to the Fire",
-    "Beat Around the Bush","Better Late Than Never","Bite Off More Than You Can Chew","By the Skin of Your Teeth","Cry Over Spilled Milk",
-    "Curiosity Killed the Cat","Don't Count Your Chickens","Every Cloud Has a Silver Lining","Get Cold Feet","Give Someone the Cold Shoulder",
-    "Go Down in Flames","Hit the Sack","In Hot Water","Jump on the Bandwagon","Keep Your Chin Up",
-    "Miss the Boat","No Pain No Gain","On Thin Ice","Out of the Blue","Play It by Ear",
-    "See Eye to Eye","Sit on the Fence","Steal Someone's Thunder","Take with a Grain of Salt","The Best of Both Worlds"
+    "Barking Up the Wrong Tree","Burn the Midnight Oil","Elephant in the Room","Fish Out of Water","Hold Your Horses",
+    "Kill Two Birds with One Stone","On Cloud Nine","Pulling Someone's Leg","Time Flies","Walking on Eggshells",
+    "Wild Goose Chase","Wolf in Sheep's Clothing","Add Fuel to the Fire","Beat Around the Bush","Cry Over Spilled Milk",
+    "Don't Count Your Chickens","Every Cloud Has a Silver Lining","Get Cold Feet","Give the Cold Shoulder","Hit the Sack",
+    "In Hot Water","Jump on the Bandwagon","Miss the Boat","On Thin Ice","Out of the Blue",
+    "See Eye to Eye","Sit on the Fence","Take with a Grain of Salt","The Ball Is in Your Court","Head in the Clouds",
+    "Apple of My Eye","Butterflies in Your Stomach","Rain Check","Bury the Hatchet","Cat Got Your Tongue",
+    "Paint the Town Red","Throw in the Towel","Cut Corners","Face the Music","Needle in a Haystack"
   ]
 };
 
@@ -1564,6 +1612,11 @@ function saveUsedWords(usedObj) {
 }
 
 let usedWords = loadUsedWords();
+// Drop any remembered words that are no longer in the word lists (keeps the counter honest)
+["easy","medium","hard"].forEach(t => {
+  const valid = new Set(WORD_BANK[t]);
+  usedWords[t] = usedWords[t].filter(w => valid.has(w));
+});
 let activeDecks = { easy: [], medium: [], hard: [] };
 
 function buildShuffledDeck(tier) {
@@ -1603,6 +1656,7 @@ let tierTimers = { easy: 120, medium: 120, hard: 120 };
 let selectedTimerSec = 120;
 
 let timerSecondsLeft = 0;
+let timerEndsAt = 0;
 let timerInterval = null;
 let timerRunning = false;
 let timerActivated = false;
@@ -1731,6 +1785,12 @@ const toastEl = document.getElementById("toast");
 
 const ITEM_HEIGHT = 36;
 
+function replayAnim(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
@@ -1796,24 +1856,35 @@ function syncTimerUI() {
   }
 }
 
+function tickTimer() {
+  if (!timerRunning) return;
+  const remaining = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+  if (remaining !== timerSecondsLeft) {
+    timerSecondsLeft = remaining;
+    syncTimerUI();
+  }
+  if (remaining <= 0) {
+    stopTimerInterval();
+    syncTimerUI();
+    playGentleChime();
+    showToast("Time's up!");
+  }
+}
+
 function startCountdownLoop() {
   unlockAudioContext();
   stopTimerInterval();
   timerActivated = true;
   timerRunning = true;
+  timerEndsAt = Date.now() + timerSecondsLeft * 1000;
   syncTimerUI();
-
-  timerInterval = setInterval(() => {
-    timerSecondsLeft -= 1;
-    if (timerSecondsLeft <= 0) {
-      timerSecondsLeft = 0;
-      stopTimerInterval();
-      playGentleChime();
-      showToast("Time's up!");
-    }
-    syncTimerUI();
-  }, 1000);
+  timerInterval = setInterval(tickTimer, 250);
 }
+
+// Catch up immediately when the phone wakes or the tab comes back
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) tickTimer();
+});
 
 function initTimerForCurrentCard() {
   stopTimerInterval();
@@ -1844,6 +1915,7 @@ timerPauseResumeBtn.addEventListener("click", (e) => {
   }
 
   if (timerRunning) {
+    timerSecondsLeft = Math.max(1, Math.ceil((timerEndsAt - Date.now()) / 1000));
     stopTimerInterval();
     syncTimerUI();
   } else {
@@ -2142,6 +2214,7 @@ hintWordBtn.addEventListener("click", (e) => {
   hintVisible = !hintVisible;
   if (hintVisible) {
     wordGraphic.classList.remove("hidden");
+    replayAnim(wordGraphic, "pop");
     hintWordBtn.classList.add("hint-shown");
     hintBtnLabel.textContent = "Hide Picture";
   } else {
@@ -2212,6 +2285,7 @@ function revealCard() {
 
   coverCard.classList.add("hidden");
   revealedCard.classList.remove("hidden");
+  replayAnim(revealedCard, "anim-in");
   controlsBox.classList.add("locked");
 
   statusBanner.className = "status-banner viewed";
@@ -2228,6 +2302,7 @@ function hideCard() {
 
   syncStatusUI();
   syncTimerUI();
+  replayAnim(coverCard, "anim-settle");
 }
 
 cardStage.addEventListener("click", (e) => {
