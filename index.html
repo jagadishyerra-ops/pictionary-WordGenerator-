@@ -3135,11 +3135,18 @@ function closePacksSheet() {
 packsCloseBtn.addEventListener("click", closePacksSheet);
 packsSheet.addEventListener("click", (e) => { if (e.target === packsSheet) closePacksSheet(); });
 
+// Keep the address clean: drop any ?v= / ?r= left over from older refresh links
+if (location.search) {
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+}
+
 document.getElementById("reloadBtn").addEventListener("click", () => {
-  // bypass the cached copy so the newest version loads
-  const url = new URL(location.href);
-  url.searchParams.set("r", Date.now());
-  location.replace(url.toString());
+  // Fetch a fresh copy into the browser cache, then reload the same address
+  const done = () => location.reload();
+  Promise.all([
+    fetch(location.pathname, { cache: "reload" }),
+    fetch("art.js?v=3.5", { cache: "reload" })
+  ]).then(done, done);
 });
 
 updatePacksSummary();
