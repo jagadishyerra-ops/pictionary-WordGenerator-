@@ -1405,6 +1405,15 @@
   .packs-btn.big .packs-summary.off { background: #A1A1AA; }
   .packs-chev { color: #EA580C; flex-shrink: 0; }
 
+  /* Skinnier timer wheels, spread across the row */
+  .timer-wheels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 84px));
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+  .timer-wheels .wheel-highlight { padding: 0 3px !important; }
+
   /* Equal-size card buttons */
   .revealed-actions .hint-word-btn,
   .revealed-actions .hide-word-pill,
@@ -1489,7 +1498,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.8 · tap to refresh" aria-label="Version 3.8, tap to refresh">v3.8 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.9 · tap to refresh" aria-label="Version 3.9, tap to refresh">v3.9 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1500,7 +1509,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 3.8 · tap to refresh" aria-label="Version 3.8, tap to refresh"><span>↻</span><small>v3.8</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 3.9 · tap to refresh" aria-label="Version 3.9, tap to refresh"><span>↻</span><small>v3.9</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1516,7 +1525,7 @@
         <span class="section-label">Drawing Timer</span><span class="section-note">(mins)</span>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+      <div class="timer-wheels">
         <!-- Young Kids Timer Wheel -->
         <div class="wheel-section" data-timer-col="easy">
           <div class="mini-label easy">Young Kids</div>
@@ -1767,7 +1776,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.8"></script>
+<script src="art.js?v=3.9"></script>
 
 <script>
 // ==========================================
@@ -3206,7 +3215,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=3.8", { cache: "reload" })
+    fetch("art.js?v=3.9", { cache: "reload" })
   ]).then(done, done);
 }));
 
