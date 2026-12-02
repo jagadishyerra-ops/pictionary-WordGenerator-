@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Family Pictionary — Secret Word Card</title>
+<title>Pictionary Word Generator</title>
 <meta name="description" content="Pass-and-play secret word cards for family Pictionary — kid-friendly picture hints, timers, no repeats.">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta property="og:title" content="Family Pictionary">
+<meta property="og:title" content="Pictionary Word Generator">
 <meta property="og:description" content="Pass-and-play secret word cards for the whole family.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF7ED'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FACC15' stroke='%23EA580C' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
@@ -87,6 +87,15 @@
     padding: 0 2px;
   }
 
+  .brand-name { display: flex; flex-direction: column; line-height: 1; }
+  .brand-sub {
+    color: #EA580C;
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
   .brand {
     font-size: 1.24rem;
     font-weight: 900;
@@ -1397,8 +1406,8 @@
       <div class="brand-sun">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
-      <span>Family Pictionary</span>
-      <button id="reloadBtn" class="version-tag" type="button" title="Version 3.4 · tap to refresh" aria-label="Version 3.4, tap to refresh">v3.4 ↻</button>
+      <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
+      <button id="reloadBtn" class="version-tag" type="button" title="Version 3.5 · tap to refresh" aria-label="Version 3.5, tap to refresh">v3.5 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1697,7 +1706,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.4"></script>
+<script src="art.js?v=3.5"></script>
 
 <script>
 // ==========================================
@@ -2588,6 +2597,7 @@ startGameBtn.addEventListener("click", () => {
   setupView.classList.add("hidden");
   gameView.classList.remove("hidden");
   setupToggleBtn.classList.remove("hidden");
+  document.body.classList.add("in-game");
 });
 
 setupToggleBtn.addEventListener("click", () => {
@@ -2598,6 +2608,7 @@ setupToggleBtn.addEventListener("click", () => {
   gameView.classList.add("hidden");
   setupToggleBtn.classList.add("hidden");
   setupView.classList.remove("hidden");
+  document.body.classList.remove("in-game");
   syncSetupUI();
 });
 
