@@ -1260,54 +1260,63 @@
   }
 
   /* ---------- v3.3: original look, lightly softened ---------- */
-  .hero-banner {
+  /* Game-box lid banner */
+  .hero-banner.gamebox {
     position: relative;
     overflow: hidden;
-    padding: 10px 12px 10px 14px;
-    background:
-      radial-gradient(circle at 92% 20%, rgba(250, 204, 21, 0.28) 0, rgba(250, 204, 21, 0) 42%),
-      radial-gradient(circle at 0% 100%, rgba(244, 114, 182, 0.14) 0, rgba(244, 114, 182, 0) 40%),
-      linear-gradient(135deg, #FFFDF7 0%, #FFF4E5 100%);
-    border: 1.5px solid #FCD9A8;
-    box-shadow: 0 3px 10px -4px rgba(234, 88, 12, 0.18);
+    justify-content: center;
+    height: 104px;
+    padding: 0;
+    border: 3px solid #18181B;
+    border-radius: 16px;
+    background: repeating-linear-gradient(-45deg, #FACC15 0 16px, #FDE047 16px 32px);
   }
-  .hero-kicker {
-    font-size: 0.74rem;
+  .gamebox-lid {
+    position: relative;
+    z-index: 1;
+    background: #DC2626;
+    border: 3px solid #18181B;
+    border-radius: 12px;
+    padding: 6px 16px 7px;
+    text-align: center;
+    transform: rotate(-2deg);
+    box-shadow: 3px 4px 0 #18181B;
+  }
+  .gamebox-kicker {
+    font-size: 0.68rem;
     font-weight: 900;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #EA580C;
+    color: #FEF3C7;
   }
-  .hero-title {
-    font-size: 1.62rem;
+  .gamebox-title {
+    font-size: 1.7rem;
     font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin: 2px 0 5px;
-    white-space: nowrap;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #18181B;
   }
-  .hero-title span {
-    color: #0891B2;
-    background: linear-gradient(transparent 62%, rgba(250, 204, 21, 0.55) 62%);
-    padding: 0 2px;
-  }
-  .hero-sub {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: #78716C;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid #F5E1C4;
+  .gamebox-sub {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #18181B;
+    background: #FACC15;
     border-radius: 999px;
-    padding: 3px 10px 3px 8px;
+    padding: 1px 9px;
   }
-  .hero-scene { width: 108px; height: 74px; flex-shrink: 0; }
+  .gamebox-timer { position: absolute; right: 7px; bottom: 6px; width: 30px; height: 30px; transform: rotate(8deg); z-index: 2; }
+  .gamebox-pencil { position: absolute; left: 7px; top: 6px; width: 28px; height: 28px; transform: rotate(-10deg); z-index: 2; }
   @media (max-width: 380px) {
-    .hero-title { font-size: 1.42rem; }
-    .hero-scene { width: 92px; height: 63px; }
+    .gamebox-title { font-size: 1.5rem; }
+    .gamebox-kicker, .gamebox-sub { font-size: 0.62rem; }
+  }
+  @media (max-height: 700px) {
+    .hero-banner.gamebox { height: 92px; }
   }
 
   .section-head { justify-content: flex-start; align-items: baseline; gap: 6px; }
@@ -1407,7 +1416,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag" type="button" title="Version 3.5 · tap to refresh" aria-label="Version 3.5, tap to refresh">v3.5 ↻</button>
+      <button id="reloadBtn" class="version-tag" type="button" title="Version 3.6 · tap to refresh" aria-label="Version 3.6, tap to refresh">v3.6 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1417,43 +1426,14 @@
 
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
-    <div class="hero-banner">
-      <div class="hero-copy">
-        <div class="hero-kicker">Pass-and-play word cards</div>
-        <div class="hero-title">Draw it. <span>Guess it!</span></div>
-        <div class="hero-sub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>Secret words · no peeking</div>
+    <div class="hero-banner gamebox" aria-label="The family drawing game">
+      <div class="gamebox-lid">
+        <div class="gamebox-kicker">The family drawing game</div>
+        <div class="gamebox-title">PICTIONARY</div>
+        <div class="gamebox-sub">Word Generator</div>
       </div>
-      <div class="hero-scene" aria-hidden="true">
-        <svg viewBox="0 0 120 82">
-          <!-- Doodle sparkles -->
-          <path d="M10 14 v8 M6 18 h8" stroke="#F472B6" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M108 10 v6 M105 13 h6" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="104" cy="28" r="2.2" fill="#FACC15"/>
-          <circle cx="14" cy="32" r="1.8" fill="#EA580C"/>
-          <!-- Soft warm floor shadow -->
-          <ellipse cx="60" cy="75" rx="46" ry="5" fill="#FDE68A" opacity="0.55"/>
-          <!-- Whiteboard -->
-          <rect x="28" y="8" width="64" height="40" rx="5" fill="#FFFFFF" stroke="#18181B" stroke-width="2.4"/>
-          <rect x="32" y="12" width="56" height="32" rx="3" fill="#F8FAFC"/>
-          <!-- Sketching doodles on board (star, rocket/sun squiggle, marker tray) -->
-          <polygon points="48,18 50.5,23 56,23.8 52,27.5 53,33 48,30.2 43,33 44,27.5 40,23.8 45.5,23" fill="#FACC15" stroke="#EA580C" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M64 31 Q71 19 79 26" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="79" cy="26" r="2.3" fill="#EA580C"/>
-          <rect x="46" y="48" width="28" height="3.5" rx="1.5" fill="#94A3B8"/>
-          <!-- Left family member sketching -->
-          <circle cx="20" cy="43" r="6.5" fill="#FDBA74" stroke="#18181B" stroke-width="2"/>
-          <path d="M12 72 C12 56 28 56 28 72 Z" fill="#0891B2" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M25 58 L37 42" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="37" y1="42" x2="41" y2="38" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Center kid family member -->
-          <circle cx="60" cy="54" r="5.5" fill="#FDE68A" stroke="#18181B" stroke-width="2"/>
-          <path d="M53 74 C53 62 67 62 67 74 Z" fill="#D97706" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Right family member cheering/guessing -->
-          <circle cx="100" cy="44" r="6.5" fill="#F9A8D4" stroke="#18181B" stroke-width="2"/>
-          <path d="M92 72 C92 56 108 56 108 72 Z" fill="#EA580C" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M94 58 L84 48" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <svg class="gamebox-timer" width="40" height="40" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v4a5 5 0 0 1-5 5 5 5 0 0 1 5 5v4H7v-4a5 5 0 0 1 5-5 5 5 0 0 1-5-5Z"/><path d="M9.5 18.5h5L12 15.5Z" fill="#FACC15" stroke="none"/></svg>
+      <svg class="gamebox-pencil" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.8L16.5 3.9a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.8 18.8Z" fill="#38BDF8"/><path d="M5.2 15.2l3.6 3.6" /><path d="M4 20l1.2-4.8 3.6 3.6Z" fill="#FDE68A"/></svg>
     </div>
 
     <!-- SECTION 1: SEPARATE TIMER DRUM WHEELS PER PLAYER LEVEL -->
@@ -1706,7 +1686,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.5"></script>
+<script src="art.js?v=3.6"></script>
 
 <script>
 // ==========================================
@@ -3145,7 +3125,7 @@ document.getElementById("reloadBtn").addEventListener("click", () => {
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=3.5", { cache: "reload" })
+    fetch("art.js?v=3.6", { cache: "reload" })
   ]).then(done, done);
 });
 
