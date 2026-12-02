@@ -1249,34 +1249,21 @@
     .timesup, .timesup-title, .sheet { animation: none; }
   }
 
-  /* ---------- v3.2: calmer, flatter landing page ---------- */
-  .setup-card { gap: 10px; }
-  .hero-banner { background: none; border: none; padding: 0 2px; }
-  .hero-banner p { font-size: 1.08rem; font-weight: 700; color: var(--muted); line-height: 1.3; }
-  .hero-scene { width: 96px; height: 64px; }
+  /* ---------- v3.3: original look, lightly softened ---------- */
+  .hero-banner p { font-size: 1.12rem; font-weight: 700; color: #57534E; line-height: 1.3; }
   .section-head { justify-content: flex-start; align-items: baseline; gap: 6px; }
-  .section-label, .wheel-label { font-size: 1rem; font-weight: 900; text-transform: none; letter-spacing: 0; }
-  .wheel-head { align-items: baseline; }
-  .wheel-frame { padding: 0; background: none; border: none; box-shadow: none; }
-  .wheel-container { background: #FFFFFF; border: 1.5px solid #E7E5E4; box-shadow: none; border-radius: 14px; }
-  .wheel-mask-top { background: linear-gradient(to bottom, #FFFFFF 15%, rgba(255,255,255,0) 100%); }
-  .wheel-mask-bottom { background: linear-gradient(to top, #FFFFFF 15%, rgba(255,255,255,0) 100%); }
-  .wheel-highlight { background: rgba(244, 244, 245, 0.55); border-top: 1.5px solid #D4D4D8; border-bottom: 1.5px solid #D4D4D8; box-shadow: none; }
-  .wheel-highlight.easy { background: rgba(8, 145, 178, 0.08); border-color: var(--easy); }
-  .wheel-highlight.medium { background: rgba(217, 119, 6, 0.09); border-color: var(--med); }
-  .wheel-highlight.hard { background: rgba(234, 88, 12, 0.08); border-color: var(--hard); }
-  .wheel-arrows { opacity: 0.3; }
-  .wheel-item { transform: none; opacity: 0.4; font-weight: 700; }
-  .wheel-item.selected { transform: none; opacity: 1; }
-  .wheel-cue { font-size: 0.85rem; font-weight: 700; color: #A1A1AA; }
-  .deck-stats { background: none; border: none; padding: 0 4px; font-size: 0.9rem; }
-  .reset-link { font-size: 0.9rem; text-decoration: none; }
-  .packs-btn { background: #FFFFFF; border: 1.5px solid #E7E5E4; padding: 10px 12px; }
+  .section-note { color: var(--muted); }
+  .wheel-container {
+    box-shadow: inset 0 7px 12px -4px rgba(15, 23, 42, 0.24), inset 0 -7px 12px -4px rgba(15, 23, 42, 0.24);
+  }
+  .wheel-mask-top { background: linear-gradient(to bottom, rgba(148, 163, 184, 0.38) 0%, rgba(241, 245, 249, 0.2) 60%, rgba(255, 255, 255, 0) 100%); }
+  .wheel-mask-bottom { background: linear-gradient(to top, rgba(148, 163, 184, 0.38) 0%, rgba(241, 245, 249, 0.2) 60%, rgba(255, 255, 255, 0) 100%); }
+  .level-desc { font-size: 0.85rem; font-weight: 800; color: #EA580C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .wheel-head .wheel-label { white-space: nowrap; flex-shrink: 0; }
+  .wheel-head { gap: 8px; }
   .primary-btn:disabled { background: #D4D4D8; box-shadow: none; cursor: default; }
-  .setup-card { justify-content: flex-start; gap: 14px; }
-  .setup-card .deck-stats { margin-top: auto; }
   .packs-btn > span:first-child { white-space: nowrap; flex-shrink: 0; }
-  .packs-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; }
+  .packs-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
   /* Equal-size card buttons */
   .revealed-actions .hint-word-btn,
@@ -1361,7 +1348,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span>Family Pictionary</span>
-      <span class="version-tag" title="Version 3.2 · December 2026">v3.2</span>
+      <span class="version-tag" title="Version 3.3 · December 2026">v3.3</span>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1406,7 +1393,7 @@
     <!-- SECTION 1: SEPARATE TIMER DRUM WHEELS PER PLAYER LEVEL -->
     <div class="setup-block">
       <div class="section-head">
-        <span class="section-label">Drawing timer</span><span class="section-note">minutes</span>
+        <span class="section-label">Drawing Timer</span><span class="section-note">(mins)</span>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
@@ -1464,7 +1451,7 @@
     <div class="wheel-section">
       <div class="wheel-head">
         <span class="wheel-label">Who draws first?</span>
-        <span id="levelDesc" class="level-desc">Simple words &amp; objects</span>
+        <span id="levelDesc" class="level-desc">Simple objects</span>
       </div>
       <div class="wheel-frame">
         <div class="wheel-container">
@@ -1480,7 +1467,7 @@
     </div>
 
     <button id="packsBtn" class="packs-btn" type="button">
-      <span class="packs-btn-left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8C10 4 6.5 4 6.5 6.2 6.5 8 12 8 12 8Zm0 0c2-4 5.5-4 5.5-1.8C17.5 8 12 8 12 8Z"/></svg>Packs &amp; My Words</span>
+      <span class="packs-btn-left">🎁 Packs &amp; My Words</span>
       <span id="packsSummary" class="packs-summary">Add more</span>
     </button>
 
@@ -1653,7 +1640,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.2"></script>
+<script src="art.js?v=3.3"></script>
 
 <script>
 // ==========================================
@@ -2376,8 +2363,8 @@ function syncSetupWheelVisuals(activeIndex) {
 
 const levelDescEl = document.getElementById("levelDesc");
 const LEVEL_DESC = {
-  easy: "Simple words & objects",
-  medium: "Actions, sports & scenes",
+  easy: "Simple objects",
+  medium: "Actions & scenes",
   hard: "Idioms & tricky ideas"
 };
 
