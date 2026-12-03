@@ -1222,6 +1222,7 @@
   }
   .import-actions { display: flex; justify-content: flex-end; gap: 6px; }
   .backup-row { display: flex; gap: 6px; padding-top: 6px; flex-shrink: 0; }
+  .backup-row .ghost-btn { padding: 0 11px; }
   .wa-btn {
     flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     font-family: inherit; font-size: 0.98rem; font-weight: 900;
@@ -1414,6 +1415,63 @@
   }
   .timer-wheels .wheel-highlight { padding: 0 3px !important; }
 
+  /* Hand drawings & emoji pictures */
+  .word-graphic img.hand-drawing { width: 100%; height: 100%; object-fit: contain; }
+  .emoji-art { font-size: 3.6rem; line-height: 1; white-space: nowrap; }
+  .grid-art .emoji-art { font-size: 1.4rem; }
+  .draw-thumb {
+    position: relative;
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 8px; border: 1.5px dashed #FDBA74;
+    background: #FFF7ED; color: #EA580C;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; cursor: pointer;
+  }
+  .draw-thumb.has { border: 1.5px solid #E7E5E4; background: #FFFFFF; }
+  .draw-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+  .todo-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #EF4444; border: 1.5px solid #FFFFFF; }
+
+  /* Drawing pad */
+  .pad-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(24, 24, 27, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px;
+  }
+  .pad {
+    width: 100%; max-width: 400px;
+    background: var(--bg);
+    border-radius: 22px;
+    padding: 12px 14px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .pad-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pad-title { display: flex; flex-direction: column; min-width: 0; }
+  .pad-title small { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+  .pad-title b { font-size: 1.2rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pad-canvas-wrap { position: relative; align-self: center; }
+  #padCanvas {
+    display: block;
+    background: #FFFFFF;
+    border: 2px solid #18181B;
+    border-radius: 16px;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .pad-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-weight: 800; color: #D4D4D8; font-size: 1rem; }
+  .pad-colors { display: flex; justify-content: center; gap: 8px; }
+  .pad-color {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid #FFFFFF; box-shadow: 0 0 0 1.5px #D4D4D8;
+    cursor: pointer; padding: 0;
+  }
+  .pad-color.on { box-shadow: 0 0 0 3px #18181B; }
+  .pad-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pad-tools .ghost-btn.on { background: #18181B; color: #FFFFFF; border-color: #18181B; }
+  .pad-actions { display: flex; gap: 6px; }
+  .pad-actions .add-btn { flex: 1; }
+
   /* Equal-size card buttons */
   .revealed-actions .hint-word-btn,
   .revealed-actions .hide-word-pill,
@@ -1498,7 +1556,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 3.9 · tap to refresh" aria-label="Version 3.9, tap to refresh">v3.9 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.0 · tap to refresh" aria-label="Version 4.0, tap to refresh">v4.0 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1509,7 +1567,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 3.9 · tap to refresh" aria-label="Version 3.9, tap to refresh"><span>↻</span><small>v3.9</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 4.0 · tap to refresh" aria-label="Version 4.0, tap to refresh"><span>↻</span><small>v4.0</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1751,8 +1809,10 @@
       <div class="grid-row new-row"><div class="grid-name muted">New word goes in →</div><div id="newWordLevels" class="new-levels"></div></div>
       <div id="myWordsListWrap" class="words-scroll"><div id="myWordsGrid" class="grid-body"></div></div>
       <div id="importWrap" class="import-wrap hidden">
-        <textarea id="importText" class="import-text" placeholder="Paste your WhatsApp backup message here"></textarea>
+        <textarea id="importText" class="import-text" placeholder="Paste your WhatsApp backup message here, or open a backup file (includes drawings)"></textarea>
         <div class="import-actions">
+          <button id="importFileBtn" class="ghost-btn" type="button" style="margin-right:auto">Open file…</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
           <button id="importCancelBtn" class="ghost-btn" type="button">Cancel</button>
           <button id="importDoBtn" class="add-btn" type="button">Restore words</button>
         </div>
@@ -1760,10 +1820,35 @@
       <div class="backup-row">
         <button id="shareWaBtn" class="wa-btn" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-          Back up to WhatsApp
+          WhatsApp
+        </button>
+        <button id="fileBackupBtn" class="ghost-btn" type="button" title="Save words and drawings to a file">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          File
         </button>
         <button id="importBtn" class="ghost-btn" type="button">Import</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Finger-drawing pad for My Words -->
+<div id="drawPad" class="pad-backdrop hidden">
+  <div class="pad" role="dialog" aria-label="Draw a picture">
+    <div class="pad-head">
+      <div class="pad-title"><small>Draw a picture for</small><b id="padWord">Word</b></div>
+      <button id="padCancel" class="icon-btn" type="button">Cancel</button>
+    </div>
+    <div class="pad-canvas-wrap"><canvas id="padCanvas"></canvas><div id="padHint" class="pad-hint">Draw with your finger</div></div>
+    <div id="padColors" class="pad-colors"></div>
+    <div class="pad-tools">
+      <button id="padUndo" class="ghost-btn" type="button">↶ Undo</button>
+      <button id="padEraser" class="ghost-btn" type="button">Eraser</button>
+      <button id="padClear" class="ghost-btn" type="button">Clear</button>
+    </div>
+    <div class="pad-actions">
+      <button id="padRemove" class="ghost-btn" type="button">Remove picture</button>
+      <button id="padSave" class="add-btn" type="button">Save picture</button>
     </div>
   </div>
 </div>
@@ -1776,7 +1861,7 @@
   </div>
 </div>
 
-<script src="art.js?v=3.9"></script>
+<script src="art.js?v=4.0"></script>
 
 <script>
 // ==========================================
@@ -2081,11 +2166,75 @@ rebuildWordBank();
 
 // Picture hints: Young Kids art above + Older Kids / Adults / pack art from art.js
 const MORE_ART = (typeof buildMoreArt === "function") ? (() => { try { return buildMoreArt(SVG_ART); } catch (e) { return {}; } })() : {};
-function artFor(word) {
+function builtInArt(word) {
   if (SVG_ART[word]) return SVG_ART[word];
   const inner = MORE_ART[word];
   if (!inner) return "";
   return `<svg viewBox="0 0 110 110"><g stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+}
+
+// ---- Finger drawings for My Words (saved on this phone) ----
+const DRAWINGS_KEY = "pictionary_drawings_v1";
+let drawings = (() => { const d = loadJSON(DRAWINGS_KEY, {}); return d && typeof d === "object" ? d : {}; })();
+function drawingFor(word) { return drawings[String(word).toLowerCase()] || ""; }
+function saveDrawings() {
+  try { localStorage.setItem(DRAWINGS_KEY, JSON.stringify(drawings)); return true; }
+  catch (e) { return false; }
+}
+
+// ---- Fallback 1: reuse a built-in drawing whose name appears in the word ----
+function wordTokens(text) {
+  return String(text).toLowerCase().replace(/'s\b/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean)
+    .map(t => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) ? t.slice(0, -1) : t);
+}
+let ART_INDEX = null;
+function matchBuiltInName(word) {
+  if (!ART_INDEX) {
+    ART_INDEX = Object.keys(SVG_ART).concat(Object.keys(MORE_ART)).map(n => ({ n, t: wordTokens(n) })).filter(x => x.t.length);
+    ART_INDEX.sort((a, b) => b.t.length - a.t.length);
+  }
+  const toks = wordTokens(word);
+  if (!toks.length) return "";
+  for (const { n, t } of ART_INDEX) {
+    for (let i = 0; i + t.length <= toks.length; i++) {
+      if (t.every((x, k) => toks[i + k] === x)) return n;
+    }
+  }
+  return "";
+}
+
+// ---- Fallback 2: emoji ----
+const EMOJI_WORDS = (() => {
+  const raw = "grandma:👵,granny:👵,nani:👵,dadi:👵,ammamma:👵,grandpa:👴,nana:👴,dada:👴,thatha:👴,grandparent:👵,mom:👩,mommy:👩,mother:👩,amma:👩,mummy:👩,dad:👨,daddy:👨,father:👨,papa:👨,nanna:👨,baby:👶,kid:🧒,child:🧒,boy:👦,girl:👧,brother:👦,sister:👧,uncle:👨,aunt:👩,aunty:👩,auntie:👩,cousin:🧑,friend:🧑‍🤝‍🧑,family:👪,teacher:🧑‍🏫,doctor:🧑‍⚕️,cook:🧑‍🍳,cooking:🧑‍🍳,chef:🧑‍🍳,police:👮,king:🤴,queen:👸,baby:👶," +
+    "hug:🤗,kiss:😘,love:❤️,heart:❤️,laugh:😂,laughing:😂,joke:😂,funny:🤣,cry:😢,crying:😢,angry:😠,mad:😠,sleep:😴,sleeping:😴,snore:😴,snoring:😴,nap:😴,tired:🥱,yawn:🥱,sick:🤒,cold:🥶,hot:🥵,cool:😎,party:🥳,birthday:🎂,surprise:😮,scared:😱,scary:😱,silly:🤪,think:🤔,thinking:🤔,secret:🤫,shh:🤫,wink:😉,smile:😊,happy:😊,sad:😢,dance:💃,dancing:💃,sing:🎤,singing:🎤,song:🎵,music:🎵,clap:👏,wave:👋,run:🏃,running:🏃,walk:🚶,walking:🚶,swim:🏊,jump:🤸,fight:🤼,selfie:🤳,phone:📱,call:📞,text:💬,talk:💬,shout:📣,yell:📣,gossip:🗣️," +
+    "food:🍽️,eat:🍽️,eating:🍽️,dinner:🍽️,lunch:🥪,breakfast:🥞,rice:🍚,biryani:🍛,curry:🍛,dal:🍛,roti:🫓,chapati:🫓,naan:🫓,idli:🍚,noodle:🍜,pasta:🍝,bread:🍞,cheese:🧀,egg:🥚,chicken:🍗,meat:🍖,soup:🍲,salad:🥗,candy:🍬,chocolate:🍫,sweet:🍬,sugar:🍬,tea:🍵,coffee:☕,milk:🥛,juice:🧃,water:💧,ice:🧊,pie:🥧,mango:🥭,orange:🍊,lemon:🍋,cherry:🍒,peach:🍑,coconut:🥥,potato:🥔,onion:🧅,garlic:🧄,corn:🌽,pepper:🌶️,chili:🌶️,spicy:🌶️,fries:🍟,sandwich:🥪,cookie:🍪,honey:🍯," +
+    "car:🚗,truck:🚚,bike:🚲,cycle:🚲,motorcycle:🏍️,scooter:🛵,ship:🚢,boat:⛵,plane:✈️,flight:✈️,train:🚆,bus:🚌,taxi:🚕,road:🛣️,trip:🧳,travel:🧳,vacation:🏖️,holiday:🏖️,beach:🏖️,pool:🏊,park:🏞️,school:🏫,office:🏢,work:💼,job:💼,home:🏠,house:🏠,room:🛏️,bed:🛏️,kitchen:🍳,garden:🌻,yard:🌳,backyard:🌳,temple:🛕,church:⛪,mosque:🕌,shop:🛍️,shopping:🛍️,mall:🛍️,market:🛒,hospital:🏥,city:🏙️,village:🏡,farm:🚜,mountain:⛰️,forest:🌲,river:🏞️,lake:🏞️,snow:❄️,rain:🌧️,storm:⛈️,wind:🌬️,sun:☀️,moon:🌙,star:⭐,fire:🔥,earth:🌍,world:🌍," +
+    "dog:🐶,puppy:🐶,cat:🐱,kitten:🐱,cow:🐄,goat:🐐,horse:🐴,monkey:🐒,tiger:🐯,lion:🦁,elephant:🐘,snake:🐍,bird:🐦,parrot:🦜,duck:🦆,chicken:🐔,fish:🐟,frog:🐸,mouse:🐭,rat:🐀,bee:🐝,ant:🐜,mosquito:🦟,spider:🕷️,bug:🐛,butterfly:🦋,turtle:🐢,rabbit:🐰,bear:🐻,pig:🐷,sheep:🐑,camel:🐫,owl:🦉,unicorn:🦄,dragon:🐉,dinosaur:🦖," +
+    "ball:⚽,football:🏈,soccer:⚽,cricket:🏏,basketball:🏀,tennis:🎾,badminton:🏸,golf:⛳,game:🎮,video:🎮,card:🃏,cards:🃏,chess:♟️,puzzle:🧩,toy:🧸,book:📖,read:📖,reading:📖,homework:📝,exam:📝,test:📝,write:✍️,draw:🎨,drawing:🎨,paint:🎨,camera:📷,photo:📸,movie:🎬,tv:📺,computer:💻,laptop:💻,money:💰,gift:🎁,present:🎁,wedding:💒,ring:💍,flower:🌸,tree:🌳,plant:🪴,clock:⏰,time:⏰,late:⏰,alarm:⏰,key:🔑,lock:🔒,light:💡,idea:💡,rocket:🚀,robot:🤖,ghost:👻,magic:🪄,crown:👑,hat:🎩,shoe:👟,dress:👗,shirt:👕,glasses:👓,umbrella:☂️,bag:👜,trophy:🏆,medal:🏅,win:🏆,winner:🏆,lose:😞,mess:🧹,clean:🧹,cleaning:🧹,wash:🧼,bath:🛁,shower:🚿,toilet:🚽,diaper:🧷,tooth:🦷,teeth:🦷,brush:🪥,haircut:💇,hair:💇,mustache:🥸,beard:🧔,diwali:🪔,diya:🪔,holi:🎨,rangoli:🌸,christmas:🎄,halloween:🎃,thanksgiving:🦃,easter:🐣,pongal:🍚,sankranti:🪁,kite:🪁";
+  const m = {};
+  raw.split(",").forEach(p => { const k = p.indexOf(":"); if (k > 0) m[p.slice(0, k)] = p.slice(k + 1); });
+  return m;
+})();
+function emojiFor(word) {
+  const out = [];
+  wordTokens(word).forEach(t => {
+    const e = EMOJI_WORDS[t] || EMOJI_WORDS[t + "s"];
+    if (e && !out.includes(e) && out.length < 2) out.push(e);
+  });
+  return out.join("");
+}
+
+// Picture for any word: built-in art → your finger drawing → matching built-in drawing → emoji
+function artFor(word) {
+  const own = builtInArt(word);
+  if (own) return own;
+  const d = drawingFor(word);
+  if (d) return `<img class="hand-drawing" src="${d}" alt="">`;
+  const m = matchBuiltInName(word);
+  if (m) return builtInArt(m);
+  const e = emojiFor(word);
+  if (e) return `<div class="emoji-art">${e}</div>`;
+  return "";
 }
 
 const TIER_ICONS_SVG = {
@@ -3042,13 +3191,26 @@ function renderMyWords() {
     x.textContent = "✕";
     x.setAttribute("aria-label", `Remove ${item.w}`);
     x.addEventListener("click", () => {
+      delete drawings[item.w.toLowerCase()];
+      saveDrawings();
       myWords.splice(i, 1);
       renderMyWords();
       applyWordChanges();
     });
+    const th = document.createElement("button");
+    th.type = "button";
+    const own = drawingFor(item.w);
+    const fallback = own ? "" : (matchBuiltInName(item.w) || emojiFor(item.w));
+    th.className = "draw-thumb" + (own ? " has" : "");
+    th.setAttribute("aria-label", own ? `Edit picture for ${item.w}` : `Draw a picture for ${item.w}`);
+    th.innerHTML = own
+      ? `<img src="${own}" alt="">`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>` + (fallback ? "" : `<span class="todo-dot"></span>`);
+    th.addEventListener("click", () => openDrawPad(item.w));
     const label = document.createElement("span");
     label.textContent = item.w;
     name.appendChild(x);
+    name.appendChild(th);
     name.appendChild(label);
     row.appendChild(name);
     LEVELS.forEach(t => {
@@ -3158,6 +3320,214 @@ importDoBtn.addEventListener("click", () => {
   showToast(added ? `Restored ${added} word${added > 1 ? "s" : ""}` : (myWords.length === before ? "No new words found" : "Levels updated"));
 });
 
+// ==========================================
+// 12. FINGER-DRAWING PAD
+// ==========================================
+const padEl = document.getElementById("drawPad");
+const padCanvas = document.getElementById("padCanvas");
+const padCtx = padCanvas.getContext("2d");
+const padWordEl = document.getElementById("padWord");
+const padHint = document.getElementById("padHint");
+const padColorsEl = document.getElementById("padColors");
+const padEraserBtn = document.getElementById("padEraser");
+const PAD_COLORS = ["#18181B", "#EA580C", "#2563EB", "#FACC15", "#16A34A", "#EC4899"];
+const PAD_LINE = 10, PAD_ERASER = 28, PAD_EXPORT = 256;
+let padWord = "", padStrokes = [], padBase = null, padColor = PAD_COLORS[0], padErasing = false, padCurrent = null, padSize = 300;
+
+PAD_COLORS.forEach((c, idx) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "pad-color" + (idx === 0 ? " on" : "");
+  b.style.background = c;
+  b.setAttribute("aria-label", "Colour " + (idx + 1));
+  b.addEventListener("click", () => {
+    padColor = c; padErasing = false;
+    padEraserBtn.classList.remove("on");
+    padColorsEl.querySelectorAll(".pad-color").forEach(x => x.classList.toggle("on", x === b));
+  });
+  padColorsEl.appendChild(b);
+});
+
+function padStrokePath(ctx, st, scale) {
+  ctx.save();
+  ctx.globalCompositeOperation = st.erase ? "destination-out" : "source-over";
+  ctx.strokeStyle = st.color; ctx.fillStyle = st.color;
+  ctx.lineWidth = st.width * scale; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const p = st.points;
+  if (p.length === 1) {
+    ctx.beginPath(); ctx.arc(p[0][0] * scale, p[0][1] * scale, st.width * scale / 2, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.moveTo(p[0][0] * scale, p[0][1] * scale);
+    for (let i = 1; i < p.length - 1; i++) {
+      const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2;
+      ctx.quadraticCurveTo(p[i][0] * scale, p[i][1] * scale, mx * scale, my * scale);
+    }
+    const last = p[p.length - 1];
+    ctx.lineTo(last[0] * scale, last[1] * scale);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function padRender(ctx, size) {
+  const scale = size / padSize;
+  ctx.clearRect(0, 0, size, size);
+  if (padBase) ctx.drawImage(padBase, 0, 0, size, size);
+  padStrokes.forEach(st => padStrokePath(ctx, st, scale));
+}
+function padRedraw() {
+  const dpr = window.devicePixelRatio || 1;
+  padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  padRender(padCtx, padSize);
+  padHint.style.display = (padStrokes.length || padBase) ? "none" : "flex";
+}
+
+function openDrawPad(word) {
+  padWord = word;
+  padWordEl.textContent = word;
+  padStrokes = []; padBase = null; padErasing = false;
+  padEraserBtn.classList.remove("on");
+  padSize = Math.floor(Math.min(window.innerWidth - 56, 340, window.innerHeight - 290));
+  padSize = Math.max(200, padSize);
+  const dpr = window.devicePixelRatio || 1;
+  padCanvas.style.width = padSize + "px";
+  padCanvas.style.height = padSize + "px";
+  padCanvas.width = padSize * dpr;
+  padCanvas.height = padSize * dpr;
+  const existing = drawingFor(word);
+  document.getElementById("padRemove").style.visibility = existing ? "visible" : "hidden";
+  padEl.classList.remove("hidden");
+  if (existing) {
+    const img = new Image();
+    img.onload = () => { padBase = img; padRedraw(); };
+    img.src = existing;
+  }
+  padRedraw();
+}
+function closeDrawPad() { padEl.classList.add("hidden"); padCurrent = null; }
+
+function padPoint(e) {
+  const r = padCanvas.getBoundingClientRect();
+  return [Math.max(0, Math.min(padSize, e.clientX - r.left)), Math.max(0, Math.min(padSize, e.clientY - r.top))];
+}
+padCanvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  padCanvas.setPointerCapture(e.pointerId);
+  padCurrent = { color: padColor, width: padErasing ? PAD_ERASER : PAD_LINE, erase: padErasing, points: [padPoint(e)] };
+  padStrokes.push(padCurrent);
+  padRedraw();
+});
+padCanvas.addEventListener("pointermove", (e) => {
+  if (!padCurrent) return;
+  e.preventDefault();
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  evs.forEach(ev => padCurrent.points.push(padPoint(ev)));
+  padRedraw();
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t => padCanvas.addEventListener(t, () => { padCurrent = null; }));
+
+document.getElementById("padUndo").addEventListener("click", () => { padStrokes.pop(); padRedraw(); });
+document.getElementById("padClear").addEventListener("click", () => { padStrokes = []; padBase = null; padRedraw(); });
+padEraserBtn.addEventListener("click", () => {
+  padErasing = !padErasing;
+  padEraserBtn.classList.toggle("on", padErasing);
+});
+document.getElementById("padCancel").addEventListener("click", closeDrawPad);
+document.getElementById("padRemove").addEventListener("click", () => {
+  delete drawings[padWord.toLowerCase()];
+  saveDrawings();
+  closeDrawPad();
+  renderMyWords();
+  showToast("Picture removed");
+});
+document.getElementById("padSave").addEventListener("click", () => {
+  const key = padWord.toLowerCase();
+  if (!padStrokes.length && !padBase) {
+    delete drawings[key];
+  } else {
+    const out = document.createElement("canvas");
+    out.width = PAD_EXPORT; out.height = PAD_EXPORT;
+    padRender(out.getContext("2d"), PAD_EXPORT);
+    drawings[key] = out.toDataURL("image/png");
+  }
+  if (!saveDrawings()) {
+    delete drawings[key];
+    showToast("Phone storage is full. Remove some drawings first.");
+    return;
+  }
+  closeDrawPad();
+  renderMyWords();
+  showToast(`Saved picture for "${padWord}"`);
+});
+
+// ==========================================
+// 13. BACKUP FILE (words + drawings)
+// ==========================================
+function backupFileData() {
+  const keep = {};
+  myWords.forEach(x => { const d = drawingFor(x.w); if (d) keep[x.w.toLowerCase()] = d; });
+  return { app: "pictionary-word-generator", kind: "my-words-backup", version: 1, savedAt: new Date().toISOString(), words: myWords, drawings: keep };
+}
+async function saveBackupFile() {
+  if (!myWords.length) { showToast("Add some words first"); return; }
+  const stamp = new Date().toISOString().slice(0, 10);
+  const name = `pictionary-my-words-${stamp}.json`;
+  const blob = new Blob([JSON.stringify(backupFileData())], { type: "application/json" });
+  try {
+    const file = new File([blob], name, { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Pictionary – My Words backup" });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  showToast("Backup file saved");
+}
+function restoreFromFileData(data) {
+  if (!data || !Array.isArray(data.words)) throw new Error("bad file");
+  let added = 0;
+  data.words.forEach(x => {
+    if (!x || typeof x.w !== "string") return;
+    if (upsertWord(x.w, LEVELS.filter(t => x[t]))) added++;
+  });
+  let pics = 0;
+  if (data.drawings && typeof data.drawings === "object") {
+    Object.entries(data.drawings).forEach(([k, v]) => {
+      if (typeof v === "string" && v.startsWith("data:image/")) { drawings[k.toLowerCase()] = v; pics++; }
+    });
+    if (!saveDrawings()) showToast("Phone storage is full, some drawings were skipped");
+  }
+  return { added, pics };
+}
+document.getElementById("fileBackupBtn").addEventListener("click", saveBackupFile);
+const importFileInput = document.getElementById("importFile");
+document.getElementById("importFileBtn").addEventListener("click", () => importFileInput.click());
+importFileInput.addEventListener("change", () => {
+  const f = importFileInput.files && importFileInput.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const { added, pics } = restoreFromFileData(JSON.parse(reader.result));
+      showImport(false);
+      renderMyWords();
+      applyWordChanges();
+      showToast(`Restored ${added} word${added === 1 ? "" : "s"} and ${pics} picture${pics === 1 ? "" : "s"}`);
+    } catch (e) {
+      showToast("That file isn't a Pictionary backup");
+    }
+    importFileInput.value = "";
+  };
+  reader.readAsText(f);
+});
+
 function applyWordChanges() {
   saveWordSettings();
   rebuildWordBank();
@@ -3215,7 +3585,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=3.9", { cache: "reload" })
+    fetch("art.js?v=4.0", { cache: "reload" })
   ]).then(done, done);
 }));
 
