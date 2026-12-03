@@ -1373,7 +1373,6 @@
     cursor: pointer;
   }
   .gamebox-install small { font-size: 0.5rem; font-weight: 900; margin-top: 2px; letter-spacing: 0.02em; }
-  .gamebox-install:not(.hidden) ~ .gamebox-timer { top: 6px; bottom: auto; right: 7px; }
   .gamebox-install:active { transform: scale(0.94); }
   .install-steps { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 4px; }
   .install-step { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; }
@@ -1381,7 +1380,17 @@
   .install-num { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #EA580C; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
   .install-note { font-size: 0.85rem; font-weight: 700; color: var(--muted); background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 10px; padding: 8px 10px; }
   .install-ico { display: inline-flex; vertical-align: -4px; padding: 2px 5px; border: 1.5px solid #D4D4D8; border-radius: 7px; background: #FFFFFF; }
-  .gamebox-timer { position: absolute; right: 7px; bottom: 6px; width: 30px; height: 30px; transform: rotate(8deg); z-index: 2; }
+  .gamebox-sound {
+    position: absolute; top: 6px; right: 6px; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; line-height: 1;
+    font-family: inherit; color: #18181B; background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #18181B; border-radius: 9px; padding: 4px 4px 3px; cursor: pointer;
+  }
+  .gamebox-sound small { font-size: 0.5rem; font-weight: 900; margin-top: 2px; }
+  .gamebox-sound:active { transform: scale(0.94); }
+  .gamebox-sound .snd-off, .gamebox-sound.muted .snd-on { display: none; }
+  .gamebox-sound.muted .snd-off { display: block; }
+  .gamebox-sound.muted { color: #71717A; border-color: #71717A; }
   .gamebox-pencil { position: absolute; left: 7px; top: 6px; width: 28px; height: 28px; transform: rotate(-10deg); z-index: 2; }
   @media (max-width: 380px) {
     .gamebox-title { font-size: 1.5rem; }
@@ -1555,7 +1564,6 @@
   .tour-next, .tour-alt {
     font-family: inherit; font-size: 1rem; font-weight: 900; border-radius: 12px; padding: 9px 16px; cursor: pointer;
   }
-  .tour-video { display: block; margin-top: 8px; text-align: center; font-size: 0.88rem; font-weight: 900; color: #DC2626; text-decoration: none; }
   .tour-next { background: #DC2626; color: #FFFFFF; border: 2px solid #18181B; }
   .tour-alt { background: #FACC15; color: #18181B; border: 2px solid #18181B; }
 
@@ -1643,7 +1651,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 5.5 · tap to refresh" aria-label="Version 5.5, tap to refresh">v5.5 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 5.6 · tap to refresh" aria-label="Version 5.6, tap to refresh">v5.6 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1658,13 +1666,17 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <small>Install</small>
       </button>
-      <button class="gamebox-ver reload-btn" type="button" title="Version 5.5 · tap to refresh" aria-label="Version 5.5, tap to refresh"><span>↻</span><small>v5.5</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 5.6 · tap to refresh" aria-label="Version 5.6, tap to refresh"><span>↻</span><small>v5.6</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
         <div class="gamebox-sub">Word Generator</div>
       </div>
-      <svg class="gamebox-timer" width="40" height="40" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v4a5 5 0 0 1-5 5 5 5 0 0 1 5 5v4H7v-4a5 5 0 0 1 5-5 5 5 0 0 1-5-5Z"/><path d="M9.5 18.5h5L12 15.5Z" fill="#FACC15" stroke="none"/></svg>
+      <button id="soundBtn" class="gamebox-sound" type="button" aria-pressed="true" aria-label="Time's-up sound is on. Tap to mute">
+        <svg class="snd-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="#FACC15"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        <svg class="snd-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z" fill="#E4E4E7"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="#DC2626"/></svg>
+        <small>Sound</small>
+      </button>
       <button id="tourBtn" class="gamebox-tour" type="button" aria-label="Take the how-to-play tour">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
         <small>Tour</small>
@@ -1969,7 +1981,6 @@
       <button id="tourAlt" class="tour-alt hidden" type="button">Extras tour ›</button>
       <button id="tourNext" class="tour-next" type="button">Next</button>
     </div>
-    <a id="tourVideo" class="tour-video hidden" href="tutorial/" target="_blank" rel="noopener">&#9654; Watch the video tutorials</a>
   </div>
 </div>
 
@@ -2507,7 +2518,28 @@ function unlockAudioContext() {
   } catch (e) {}
 }
 
+const SOUND_KEY = "pictionary_sound_v1";
+let soundOn = (function(){ try { return localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) { return true; } })();
+
+function paintSoundBtn() {
+  const b = document.getElementById("soundBtn");
+  if (!b) return;
+  b.classList.toggle("muted", !soundOn);
+  b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  b.setAttribute("aria-label", soundOn ? "Time's-up sound is on. Tap to mute" : "Time's-up sound is muted. Tap to turn on");
+  b.title = soundOn ? "Time's-up chime & buzz: on" : "Time's-up chime & buzz: muted";
+  b.querySelector("small").textContent = soundOn ? "Sound" : "Muted";
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {}
+  paintSoundBtn();
+  if (soundOn) playGentleChime(); // preview so players know what it sounds like
+}
+
 function playGentleChime() {
+  if (!soundOn) return;
   try {
     unlockAudioContext();
     if (!sharedAudioCtx) return;
@@ -3951,6 +3983,8 @@ const tourCountEl = document.getElementById("tourCount");
 const tourTitleEl = document.getElementById("tourTitle");
 const tourNextBtn = document.getElementById("tourNext");
 const tourAltBtn = document.getElementById("tourAlt");
+document.getElementById("soundBtn").addEventListener("click", toggleSound);
+paintSoundBtn();
 const tourBtn = document.getElementById("tourBtn");
 const TOUR_SEEN_KEY = "pictionary_tour_seen_v1";
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
@@ -3986,7 +4020,7 @@ const TOURS = {
           if (!hintVisible && !hintWordBtn.classList.contains("hidden")) { hintWordBtn.click(); await wait(450); }
         } },
       { at: ".revealed-actions", text: "Tap Done to hide the word. Skip swaps it for a different one." },
-      { at: () => (timerIdleBar.classList.contains("hidden") ? $q("#coverCard") : timerIdleBar), text: "Start the timer and draw! A big flashing TIME'S UP appears when time runs out.", go: ensureCovered },
+      { at: () => (timerIdleBar.classList.contains("hidden") ? $q("#coverCard") : timerIdleBar), text: "Start the timer and draw! A big flashing TIME'S UP appears when time runs out, with a chime and buzz (mute it with the speaker at the top).", go: ensureCovered },
       { at: "#controlsBox", text: "Next player? Spin to their level, then tap Next Word." },
       { at: "#setupToggleBtn", text: "Tap Setup anytime to change timers or words." },
       { at: ".gamebox", text: "That's it! Tap Install to add it to your home screen, and ↻ for the newest version. Have fun!", go: ensureSetup, last: true }
@@ -4005,7 +4039,7 @@ const TOURS = {
       { at: () => $q("#myWordsGrid .draw-thumb") || $q("#myWordsListWrap"), text: "Tap the pencil next to a word to draw its picture with your finger." },
       { at: ".backup-row", text: "Back up: WhatsApp sends your words, Zip saves words and pictures. Import brings them back." },
       { at: "#packsBtn", text: "The button shows if your words are Mixed in, Only these, or Off.", go: async () => { closePacksSheet(); await wait(250); } },
-      { at: ".gamebox", text: "Install adds the game to your home screen, and ↻ loads the newest version. Enjoy!", last: true }
+      { at: ".gamebox", text: "Install adds the game to your home screen, ↻ loads the newest version, and the speaker mutes the time's-up chime. Enjoy!", last: true }
     ]
   }
 };
@@ -4047,7 +4081,6 @@ async function showTourStep() {
   tourTextEl.textContent = step.text;
   tourNextBtn.textContent = step.last ? "Done" : "Next";
   tourAltBtn.classList.toggle("hidden", !(step.last && tourState.name === "play"));
-  document.getElementById("tourVideo").classList.toggle("hidden", !step.last);
   const t = tourTarget(step);
   if (t) t.scrollIntoView({ block: "nearest" });
   placeTour();
@@ -4108,7 +4141,7 @@ tourBtn.addEventListener("click", () => startTour("play"));
 window.addEventListener("resize", () => { if (tourState.name) placeTour(); });
 try { if (!localStorage.getItem(TOUR_SEEN_KEY)) tourBtn.classList.add("pulse"); } catch (e) {}
 
-// Hooks for the video recorder (tutorial/build_tutorial.py)
+// Hooks for automated testing
 window.pictionaryTour = {
   start: startTour, next: tourNext, end: endTour,
   count: (name) => TOURS[name].steps.length,
