@@ -1556,7 +1556,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.1 · tap to refresh" aria-label="Version 4.1, tap to refresh">v4.1 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.2 · tap to refresh" aria-label="Version 4.2, tap to refresh">v4.2 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1567,7 +1567,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 4.1 · tap to refresh" aria-label="Version 4.1, tap to refresh"><span>↻</span><small>v4.1</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 4.2 · tap to refresh" aria-label="Version 4.2, tap to refresh"><span>↻</span><small>v4.2</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1812,7 +1812,7 @@
         <textarea id="importText" class="import-text" placeholder="Paste your WhatsApp backup message here, or open your backup zip (includes drawings)"></textarea>
         <div class="import-actions">
           <button id="importFileBtn" class="ghost-btn" type="button" style="margin-right:auto">Open file…</button>
-          <input id="importFile" type="file" accept=".zip,.json,application/zip,application/json" hidden>
+          <input id="importFile" type="file" accept=".zip,.json,.txt,application/zip,application/json,text/plain" hidden>
           <button id="importCancelBtn" class="ghost-btn" type="button">Cancel</button>
           <button id="importDoBtn" class="add-btn" type="button">Restore words</button>
         </div>
@@ -1861,7 +1861,7 @@
   </div>
 </div>
 
-<script src="art.js?v=4.1"></script>
+<script src="art.js?v=4.2"></script>
 
 <script>
 // ==========================================
@@ -3553,7 +3553,8 @@ function safeFileName(word, used) {
 
 async function saveBackupFile() {
   if (!myWords.length) { showToast("Add some words first"); return; }
-  const stamp = new Date().toISOString().slice(0, 10);
+  const _d = new Date();
+  const stamp = `${_d.getFullYear()}-${String(_d.getMonth() + 1).padStart(2, "0")}-${String(_d.getDate()).padStart(2, "0")}`;
   const zipName = `pictionary-my-words-${stamp}.zip`;
   const enc = new TextEncoder();
   const used = new Set();
@@ -3570,22 +3571,41 @@ async function saveBackupFile() {
   files.unshift({ name: "my-words.json", data: enc.encode(JSON.stringify(manifest, null, 1)) });
   files.splice(1, 0, { name: "my-words.txt", data: enc.encode(backupText()) });
   const blob = makeZip(files);
-  try {
-    const file = new File([blob], zipName, { type: "application/zip" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: "Pictionary – My Words backup" });
+
+  // Self-contained backup as a plain-text file (words + drawings inside); Android/Chrome can share .txt files
+  const txtData = Object.assign({}, manifest, { drawings: backupFileData().drawings });
+  delete txtData.pictures;
+  const txtFile = new File([JSON.stringify(txtData)], `pictionary-my-words-backup-${stamp}.txt`, { type: "text/plain" });
+  const pngFiles = files.filter(f => f.name.startsWith("pictures/"))
+    .map(f => new File([f.data], f.name.slice(9), { type: "image/png" }));
+
+  const canShareFiles = (list) => {
+    try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: list })); } catch (e) { return false; }
+  };
+  const attempts = [
+    [new File([blob], zipName, { type: "application/zip" })],
+    pngFiles.length ? [txtFile, ...pngFiles] : null,
+    [txtFile]
+  ].filter(Boolean);
+
+  for (const list of attempts) {
+    if (!canShareFiles(list)) continue;
+    try {
+      await navigator.share({ files: list, title: "Pictionary – My Words backup" });
       return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;   // user closed the share sheet
     }
-  } catch (e) {
-    if (e && e.name === "AbortError") return;
   }
+
+  // Last resort: download the zip
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = zipName;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  showToast("Backup zip saved");
+  showToast("Saved to Downloads. In WhatsApp: 📎 → Document → pick the zip");
 }
 function restoreFromFileData(data, zipFiles) {
   if (!data || !Array.isArray(data.words)) throw new Error("bad file");
@@ -3704,7 +3724,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=4.1", { cache: "reload" })
+    fetch("art.js?v=4.2", { cache: "reload" })
   ]).then(done, done);
 }));
 
