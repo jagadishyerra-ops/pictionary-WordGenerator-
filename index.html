@@ -1556,7 +1556,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.3 · tap to refresh" aria-label="Version 4.3, tap to refresh">v4.3 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.4 · tap to refresh" aria-label="Version 4.4, tap to refresh">v4.4 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1567,7 +1567,7 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 4.3 · tap to refresh" aria-label="Version 4.3, tap to refresh"><span>↻</span><small>v4.3</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 4.4 · tap to refresh" aria-label="Version 4.4, tap to refresh"><span>↻</span><small>v4.4</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1812,7 +1812,7 @@
         <textarea id="importText" class="import-text" placeholder="Paste your WhatsApp backup message here, or open your backup zip (includes drawings)"></textarea>
         <div class="import-actions">
           <button id="importFileBtn" class="ghost-btn" type="button" style="margin-right:auto">Open file…</button>
-          <input id="importFile" type="file" accept=".zip,.json,.txt,application/zip,application/json,text/plain" hidden>
+          <input id="importFile" type="file" multiple hidden>
           <button id="importCancelBtn" class="ghost-btn" type="button">Cancel</button>
           <button id="importDoBtn" class="add-btn" type="button">Restore words</button>
         </div>
@@ -1861,7 +1861,7 @@
   </div>
 </div>
 
-<script src="art.js?v=4.3"></script>
+<script src="art.js?v=4.4"></script>
 
 <script>
 // ==========================================
@@ -3634,39 +3634,52 @@ function restoreFromFileData(data, zipFiles) {
 document.getElementById("fileBackupBtn").addEventListener("click", saveBackupFile);
 const importFileInput = document.getElementById("importFile");
 document.getElementById("importFileBtn").addEventListener("click", () => importFileInput.click());
-importFileInput.addEventListener("change", () => {
-  const f = importFileInput.files && importFileInput.files[0];
-  if (!f) return;
-  const finish = (data, zipFiles) => {
-    const { added, pics } = restoreFromFileData(data, zipFiles);
-    showImport(false);
-    renderMyWords();
-    applyWordChanges();
-    showToast(`Restored ${added} word${added === 1 ? "" : "s"} and ${pics} picture${pics === 1 ? "" : "s"}`);
-  };
-  if (/\.zip$/i.test(f.name) || f.type === "application/zip" || f.type === "application/x-zip-compressed") {
-    f.arrayBuffer().then(readZip).then(zipFiles => {
-      const json = zipFiles["my-words.json"];
-      if (!json) throw new Error("no manifest");
-      finish(JSON.parse(new TextDecoder().decode(json)), zipFiles);
-    }).catch(() => showToast("That zip isn't a Pictionary backup")).finally(() => { importFileInput.value = ""; });
+// Accepts: backup zip, my-words.json, backup .txt, and/or the PNG pictures (named after their words)
+importFileInput.addEventListener("change", async () => {
+  const list = Array.from(importFileInput.files || []);
+  importFileInput.value = "";
+  if (!list.length) return;
+  let added = 0, pics = 0, unknownPics = 0, bad = 0;
+  const imageFiles = [];
+  for (const f of list) {
+    const name = f.name || "";
+    try {
+      if (/\.zip$/i.test(name) || /zip/.test(f.type)) {
+        const zipFiles = await readZip(await f.arrayBuffer());
+        const json = zipFiles["my-words.json"];
+        if (!json) throw new Error("no manifest");
+        const r = restoreFromFileData(JSON.parse(new TextDecoder().decode(json)), zipFiles);
+        added += r.added; pics += r.pics;
+      } else if (/^image\//.test(f.type) || /\.(png|jpe?g|webp)$/i.test(name)) {
+        imageFiles.push(f);
+      } else {
+        const r = restoreFromFileData(JSON.parse(await f.text()));
+        added += r.added; pics += r.pics;
+      }
+    } catch (e) { bad++; }
+  }
+  // Pictures: match "Grandma's Hug.png" / "Grandma's Hug (2).png" to the word with the same name
+  for (const f of imageFiles) {
+    const base = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/\s*\(\d+\)$/, "").trim().toLowerCase();
+    const item = myWords.find(x => x.w.toLowerCase() === base || cleanWord(x.w).replace(/[\\/:*?"<>|]+/g, "").toLowerCase() === base);
+    if (!item) { unknownPics++; continue; }
+    const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+    drawings[item.w.toLowerCase()] = url;
+    pics++;
+  }
+  if (imageFiles.length && !saveDrawings()) showToast("Phone storage is full, some drawings were skipped");
+  showImport(false);
+  renderMyWords();
+  applyWordChanges();
+  if (!added && !pics) {
+    showToast(bad ? "That file isn't a Pictionary backup" : unknownPics ? "Add those words first, then import their pictures" : "Nothing new to restore");
     return;
   }
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const { added, pics } = restoreFromFileData(JSON.parse(reader.result));
-      showImport(false);
-      renderMyWords();
-      applyWordChanges();
-      showToast(`Restored ${added} word${added === 1 ? "" : "s"} and ${pics} picture${pics === 1 ? "" : "s"}`);
-    } catch (e) {
-      showToast("That file isn't a Pictionary backup");
-    }
-    importFileInput.value = "";
-  };
-  reader.readAsText(f);
+  let msg = `Restored ${added} word${added === 1 ? "" : "s"} and ${pics} picture${pics === 1 ? "" : "s"}`;
+  if (unknownPics) msg += ` (${unknownPics} picture${unknownPics === 1 ? "" : "s"} had no matching word)`;
+  showToast(msg);
 });
+
 
 function applyWordChanges() {
   saveWordSettings();
@@ -3725,7 +3738,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=4.3", { cache: "reload" })
+    fetch("art.js?v=4.4", { cache: "reload" })
   ]).then(done, done);
 }));
 
