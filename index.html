@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="Pictionary">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/app-180.png">
 <meta property="og:title" content="Pictionary Word Generator">
 <meta property="og:description" content="Pass-and-play secret word cards for the whole family.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF7ED'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FACC15' stroke='%23EA580C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icons/app-48.png">
 <style>
   :root {
     --bg: #FAF9F6;
@@ -1604,7 +1604,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.9 · tap to refresh" aria-label="Version 4.9, tap to refresh">v4.9 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 5.0 · tap to refresh" aria-label="Version 5.0, tap to refresh">v5.0 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1619,7 +1619,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <small>Install</small>
       </button>
-      <button class="gamebox-ver reload-btn" type="button" title="Version 4.9 · tap to refresh" aria-label="Version 4.9, tap to refresh"><span>↻</span><small>v4.9</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 5.0 · tap to refresh" aria-label="Version 5.0, tap to refresh"><span>↻</span><small>v5.0</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1924,7 +1924,7 @@
   </div>
 </div>
 
-<script src="art.js?v=4.9"></script>
+<script src="art.js?v=5.0"></script>
 
 <script>
 // ==========================================
@@ -3801,7 +3801,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=4.9", { cache: "reload" })
+    fetch("art.js?v=5.0", { cache: "reload" })
   ]).then(done, done);
 }));
 
