@@ -1355,6 +1355,31 @@
   }
   .gamebox-ver small { font-size: 0.52rem; font-weight: 900; margin-top: 1px; }
   .gamebox-ver:active { transform: scale(0.94); }
+  .gamebox-install {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-family: inherit;
+    color: #FFFFFF;
+    background: #18181B;
+    border: 1.5px solid #18181B;
+    border-radius: 9px;
+    padding: 4px 4px 3px;
+    cursor: pointer;
+  }
+  .gamebox-install small { font-size: 0.5rem; font-weight: 900; margin-top: 2px; letter-spacing: 0.02em; }
+  .gamebox-install:not(.hidden) ~ .gamebox-timer { top: 6px; bottom: auto; right: 7px; }
+  .gamebox-install:active { transform: scale(0.94); }
+  .install-steps { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 4px; }
+  .install-step { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; }
+  .install-step b { font-weight: 900; }
+  .install-num { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #EA580C; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .install-ico { display: inline-flex; vertical-align: -4px; padding: 2px 5px; border: 1.5px solid #D4D4D8; border-radius: 7px; background: #FFFFFF; }
   .gamebox-timer { position: absolute; right: 7px; bottom: 6px; width: 30px; height: 30px; transform: rotate(8deg); z-index: 2; }
   .gamebox-pencil { position: absolute; left: 7px; top: 6px; width: 28px; height: 28px; transform: rotate(-10deg); z-index: 2; }
   @media (max-width: 380px) {
@@ -1579,7 +1604,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.7 · tap to refresh" aria-label="Version 4.7, tap to refresh">v4.7 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 4.9 · tap to refresh" aria-label="Version 4.9, tap to refresh">v4.9 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1590,7 +1615,11 @@
   <!-- LANDING SETUP SCREEN -->
   <div id="setupView" class="setup-card">
     <div class="hero-banner gamebox" aria-label="The family drawing game">
-      <button class="gamebox-ver reload-btn" type="button" title="Version 4.7 · tap to refresh" aria-label="Version 4.7, tap to refresh"><span>↻</span><small>v4.7</small></button>
+      <button id="installBtn" class="gamebox-install hidden" type="button" aria-label="Install as an app">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <small>Install</small>
+      </button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 4.9 · tap to refresh" aria-label="Version 4.9, tap to refresh"><span>↻</span><small>v4.9</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
@@ -1876,6 +1905,17 @@
   </div>
 </div>
 
+<!-- Install help (iPhone / browsers without an install prompt) -->
+<div id="installHelp" class="pad-backdrop hidden">
+  <div class="pad" role="dialog" aria-label="Install as an app">
+    <div class="pad-head">
+      <div class="pad-title"><small>Add to your home screen</small><b>Install the game</b></div>
+      <button id="installHelpClose" class="icon-btn" type="button">Close</button>
+    </div>
+    <div id="installSteps" class="install-steps"></div>
+  </div>
+</div>
+
 <!-- Full-screen time's up alert -->
 <div id="timesUp" class="timesup hidden" role="alert">
   <div>
@@ -1884,7 +1924,7 @@
   </div>
 </div>
 
-<script src="art.js?v=4.7"></script>
+<script src="art.js?v=4.9"></script>
 
 <script>
 // ==========================================
@@ -3761,9 +3801,60 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=4.7", { cache: "reload" })
+    fetch("art.js?v=4.9", { cache: "reload" })
   ]).then(done, done);
 }));
+
+// ==========================================
+// 14. INSTALL AS AN APP
+// ==========================================
+const installBtn = document.getElementById("installBtn");
+const installHelp = document.getElementById("installHelp");
+const installSteps = document.getElementById("installSteps");
+let deferredInstall = null;
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+if (!isStandalone()) installBtn.classList.remove("hidden");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstall = e;
+  installBtn.classList.remove("hidden");
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstall = null;
+  installBtn.classList.add("hidden");
+  showToast("Installed! Find it on your home screen");
+});
+
+function showInstallHelp() {
+  const step = (n, html) => `<div class="install-step"><span class="install-num">${n}</span><span>${html}</span></div>`;
+  const shareIco = `<span class="install-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>`;
+  const dotsIco = `<span class="install-ico"><b>⋮</b></span>`;
+  installSteps.innerHTML = isIOS
+    ? step(1, `Tap the Share button ${shareIco} (Safari: bottom bar; Chrome: top right)`) +
+      step(2, `Scroll down and tap <b>Add to Home Screen</b>`) +
+      step(3, `Tap <b>Add</b>. The game appears as an app icon`)
+    : step(1, `Tap the browser menu ${dotsIco} (top right)`) +
+      step(2, `Tap <b>Install app</b> or <b>Add to Home screen</b>`) +
+      step(3, `Tap <b>Install</b>. The game appears as an app icon`);
+  installHelp.classList.remove("hidden");
+}
+installBtn.addEventListener("click", async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    try { await deferredInstall.userChoice; } catch (e) {}
+    deferredInstall = null;
+    return;
+  }
+  showInstallHelp();
+});
+document.getElementById("installHelpClose").addEventListener("click", () => installHelp.classList.add("hidden"));
+installHelp.addEventListener("click", (e) => { if (e.target === installHelp) installHelp.classList.add("hidden"); });
 
 updatePacksSummary();
 updateDeckStats();
