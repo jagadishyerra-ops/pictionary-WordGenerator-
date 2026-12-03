@@ -1521,6 +1521,44 @@
   .pad-actions { display: flex; gap: 6px; }
   .pad-actions .add-btn { flex: 1; }
 
+  /* Tour tile (top-left of the game box) */
+  .gamebox-tour {
+    position: absolute; top: 6px; left: 6px; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; line-height: 1;
+    font-family: inherit; color: #FFFFFF; background: #18181B;
+    border: 1.5px solid #18181B; border-radius: 9px; padding: 4px 5px 3px; cursor: pointer;
+  }
+  .gamebox-tour small { font-size: 0.5rem; font-weight: 900; margin-top: 2px; }
+  .gamebox-tour:active { transform: scale(0.94); }
+  .gamebox-tour.pulse { animation: tourPulse 1.4s ease-in-out infinite; }
+  @keyframes tourPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); } 50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); } }
+
+  /* Guided tour */
+  .tour { position: fixed; inset: 0; z-index: 55; }
+  .tour-spot {
+    position: fixed; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 0 0 4px #FACC15, 0 0 0 9999px rgba(24, 24, 27, 0.62);
+    transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+  .tour-bubble {
+    position: fixed; left: 12px; right: 12px; max-width: 420px; margin: 0 auto;
+    background: #FFFFFF; border: 3px solid #18181B; border-radius: 18px;
+    box-shadow: 4px 5px 0 #18181B; padding: 12px 14px 12px;
+    transition: top 0.3s ease;
+  }
+  .tour-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .tour-title { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #DC2626; }
+  .tour-count { font-size: 0.78rem; font-weight: 900; color: var(--muted); }
+  .tour-text { font-size: 1.08rem; font-weight: 800; line-height: 1.3; color: var(--text); }
+  .tour-btns { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+  .tour-skip { margin-right: auto; background: none; border: none; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--muted); padding: 6px 2px; cursor: pointer; }
+  .tour-next, .tour-alt {
+    font-family: inherit; font-size: 1rem; font-weight: 900; border-radius: 12px; padding: 9px 16px; cursor: pointer;
+  }
+  .tour-video { display: block; margin-top: 8px; text-align: center; font-size: 0.88rem; font-weight: 900; color: #DC2626; text-decoration: none; }
+  .tour-next { background: #DC2626; color: #FFFFFF; border: 2px solid #18181B; }
+  .tour-alt { background: #FACC15; color: #18181B; border: 2px solid #18181B; }
+
   /* Equal-size card buttons */
   .revealed-actions .hint-word-btn,
   .revealed-actions .hide-word-pill,
@@ -1605,7 +1643,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </div>
       <span class="brand-name">Pictionary <span class="brand-sub">Word Generator</span></span>
-      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 5.3 · tap to refresh" aria-label="Version 5.3, tap to refresh">v5.3 ↻</button>
+      <button id="reloadBtn" class="version-tag reload-btn" type="button" title="Version 5.5 · tap to refresh" aria-label="Version 5.5, tap to refresh">v5.5 ↻</button>
     </div>
     <button id="setupToggleBtn" class="icon-btn hidden" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1620,14 +1658,17 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <small>Install</small>
       </button>
-      <button class="gamebox-ver reload-btn" type="button" title="Version 5.3 · tap to refresh" aria-label="Version 5.3, tap to refresh"><span>↻</span><small>v5.3</small></button>
+      <button class="gamebox-ver reload-btn" type="button" title="Version 5.5 · tap to refresh" aria-label="Version 5.5, tap to refresh"><span>↻</span><small>v5.5</small></button>
       <div class="gamebox-lid">
         <div class="gamebox-kicker">The family drawing game</div>
         <div class="gamebox-title">PICTIONARY</div>
         <div class="gamebox-sub">Word Generator</div>
       </div>
       <svg class="gamebox-timer" width="40" height="40" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v4a5 5 0 0 1-5 5 5 5 0 0 1 5 5v4H7v-4a5 5 0 0 1 5-5 5 5 0 0 1-5-5Z"/><path d="M9.5 18.5h5L12 15.5Z" fill="#FACC15" stroke="none"/></svg>
-      <svg class="gamebox-pencil" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.8L16.5 3.9a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.8 18.8Z" fill="#38BDF8"/><path d="M5.2 15.2l3.6 3.6" /><path d="M4 20l1.2-4.8 3.6 3.6Z" fill="#FDE68A"/></svg>
+      <button id="tourBtn" class="gamebox-tour" type="button" aria-label="Take the how-to-play tour">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+        <small>Tour</small>
+      </button>
     </div>
 
     <!-- SECTION 1: SEPARATE TIMER DRUM WHEELS PER PLAYER LEVEL -->
@@ -1917,6 +1958,21 @@
   </div>
 </div>
 
+<!-- Guided tour overlay -->
+<div id="tour" class="tour hidden" aria-live="polite">
+  <div id="tourSpot" class="tour-spot"></div>
+  <div id="tourBubble" class="tour-bubble" role="dialog" aria-label="Tour">
+    <div class="tour-top"><span id="tourTitle" class="tour-title">How to play</span><span id="tourCount" class="tour-count">1 / 12</span></div>
+    <div id="tourText" class="tour-text"></div>
+    <div class="tour-btns">
+      <button id="tourSkip" class="tour-skip" type="button">Skip tour</button>
+      <button id="tourAlt" class="tour-alt hidden" type="button">Extras tour ›</button>
+      <button id="tourNext" class="tour-next" type="button">Next</button>
+    </div>
+    <a id="tourVideo" class="tour-video hidden" href="tutorial/" target="_blank" rel="noopener">&#9654; Watch the video tutorials</a>
+  </div>
+</div>
+
 <!-- Full-screen time's up alert -->
 <div id="timesUp" class="timesup hidden" role="alert">
   <div>
@@ -1925,7 +1981,7 @@
   </div>
 </div>
 
-<script src="art.js?v=5.3"></script>
+<script src="art.js?v=5.5"></script>
 
 <script>
 // ==========================================
@@ -3802,7 +3858,7 @@ document.querySelectorAll(".reload-btn").forEach(btn => btn.addEventListener("cl
   const done = () => location.reload();
   Promise.all([
     fetch(location.pathname, { cache: "reload" }),
-    fetch("art.js?v=5.3", { cache: "reload" })
+    fetch("art.js?v=5.5", { cache: "reload" })
   ]).then(done, done);
 }));
 
@@ -3883,6 +3939,181 @@ installBtn.addEventListener("click", async () => {
 });
 document.getElementById("installHelpClose").addEventListener("click", () => installHelp.classList.add("hidden"));
 installHelp.addEventListener("click", (e) => { if (e.target === installHelp) installHelp.classList.add("hidden"); });
+
+// ==========================================
+// 15. GUIDED TOUR (also used to record the tutorial videos)
+// ==========================================
+const tourEl = document.getElementById("tour");
+const tourSpot = document.getElementById("tourSpot");
+const tourBubble = document.getElementById("tourBubble");
+const tourTextEl = document.getElementById("tourText");
+const tourCountEl = document.getElementById("tourCount");
+const tourTitleEl = document.getElementById("tourTitle");
+const tourNextBtn = document.getElementById("tourNext");
+const tourAltBtn = document.getElementById("tourAlt");
+const tourBtn = document.getElementById("tourBtn");
+const TOUR_SEEN_KEY = "pictionary_tour_seen_v1";
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const $q = (sel) => document.querySelector(sel);
+const inGame = () => !gameView.classList.contains("hidden");
+
+function closeAllPopups() {
+  hideTimesUp();
+  if (!packsSheet.classList.contains("hidden")) closePacksSheet();
+  if (!padEl.classList.contains("hidden")) closeDrawPad();
+  installHelp.classList.add("hidden");
+}
+async function ensureSetup() { closeAllPopups(); if (inGame()) { setupToggleBtn.click(); await wait(250); } }
+async function ensureGame() {
+  closeAllPopups();
+  if (!inGame()) { startGameBtn.click(); await wait(250); }
+}
+async function ensureRevealed() { await ensureGame(); if (!isRevealed) { revealCard(); await wait(350); } }
+async function ensureCovered() { await ensureGame(); if (isRevealed) { hideCard(); await wait(300); } }
+
+const TOURS = {
+  play: {
+    title: "How to play",
+    steps: [
+      { at: ".gamebox", text: "Welcome! This picks secret words for family Pictionary. Here's how it works.", go: ensureSetup },
+      { at: ".timer-wheels", text: "Set the drawing time for each player level. Spin a wheel or tap a number." },
+      { at: () => $q("#setupWheelScroller").closest(".wheel-frame"), text: "Choose which level draws first: Young Kids, Older Kids or Adults." },
+      { at: "#startGameBtn", text: "When everyone's ready, tap Start." },
+      { at: "#coverCard", text: "Pass the phone to the drawer. Only they tap the card to see the word.", go: ensureCovered },
+      { at: "#revealedCard .revealed-center", text: "This is the secret word. Keep it hidden from the guessers!", go: ensureRevealed },
+      { at: "#hintWordBtn", text: "Stuck? Tap Picture for a drawing hint.", go: async () => {
+          await ensureRevealed();
+          if (!hintVisible && !hintWordBtn.classList.contains("hidden")) { hintWordBtn.click(); await wait(450); }
+        } },
+      { at: ".revealed-actions", text: "Tap Done to hide the word. Skip swaps it for a different one." },
+      { at: () => (timerIdleBar.classList.contains("hidden") ? $q("#coverCard") : timerIdleBar), text: "Start the timer and draw! A big flashing TIME'S UP appears when time runs out.", go: ensureCovered },
+      { at: "#controlsBox", text: "Next player? Spin to their level, then tap Next Word." },
+      { at: "#setupToggleBtn", text: "Tap Setup anytime to change timers or words." },
+      { at: ".gamebox", text: "That's it! Tap Install to add it to your home screen, and ↻ for the newest version. Have fun!", go: ensureSetup, last: true }
+    ]
+  },
+  extras: {
+    title: "Extras",
+    steps: [
+      { at: "#packsBtn", text: "Packs & My Words lets you change which words come up.", go: ensureSetup },
+      { at: "#modeSeg", text: "Off, Mix with standard, or Only these: choose how your extra words are used.", go: async () => {
+          await ensureSetup(); renderMode(); renderPackGrid(); renderMyWords(); selectTab("packs"); showImport(false);
+          packsSheet.classList.remove("hidden"); await wait(350);
+        } },
+      { at: "#packGrid", text: "Tick festival packs for each level, like Diwali for the kids and Holi for adults." },
+      { at: () => $q("#wordsPane .add-line"), text: "My Words: type your family's own words and tick their levels.", go: async () => { selectTab("words"); await wait(200); } },
+      { at: () => $q("#myWordsGrid .draw-thumb") || $q("#myWordsListWrap"), text: "Tap the pencil next to a word to draw its picture with your finger." },
+      { at: ".backup-row", text: "Back up: WhatsApp sends your words, Zip saves words and pictures. Import brings them back." },
+      { at: "#packsBtn", text: "The button shows if your words are Mixed in, Only these, or Off.", go: async () => { closePacksSheet(); await wait(250); } },
+      { at: ".gamebox", text: "Install adds the game to your home screen, and ↻ loads the newest version. Enjoy!", last: true }
+    ]
+  }
+};
+
+const tourState = { name: null, i: 0, snapshot: null, busy: false };
+
+function tourTarget(step) {
+  const t = typeof step.at === "function" ? step.at() : $q(step.at);
+  return t && t.getClientRects().length ? t : null;
+}
+function placeTour() {
+  const tour = TOURS[tourState.name];
+  if (!tour) return;
+  const step = tour.steps[tourState.i];
+  const t = tourTarget(step);
+  const vw = window.innerWidth, vh = window.innerHeight, pad = 6;
+  let r = t ? t.getBoundingClientRect() : { top: vh / 2, left: vw / 2, width: 0, height: 0, bottom: vh / 2 };
+  tourSpot.style.top = (r.top - pad) + "px";
+  tourSpot.style.left = (r.left - pad) + "px";
+  tourSpot.style.width = (r.width + pad * 2) + "px";
+  tourSpot.style.height = (r.height + pad * 2) + "px";
+  const bh = tourBubble.offsetHeight || 150;
+  const below = r.bottom + pad + 14, above = r.top - pad - 14 - bh;
+  let top;
+  if (below + bh <= vh - 8) top = below;
+  else if (above >= 8) top = above;
+  else top = Math.max(8, vh - bh - 12);
+  tourBubble.style.top = top + "px";
+}
+
+async function showTourStep() {
+  const tour = TOURS[tourState.name];
+  const step = tour.steps[tourState.i];
+  tourEl.dataset.ready = "0";
+  tourState.busy = true;
+  if (step.go) { try { await step.go(); } catch (e) {} }
+  tourTitleEl.textContent = tour.title;
+  tourCountEl.textContent = `${tourState.i + 1} / ${tour.steps.length}`;
+  tourTextEl.textContent = step.text;
+  tourNextBtn.textContent = step.last ? "Done" : "Next";
+  tourAltBtn.classList.toggle("hidden", !(step.last && tourState.name === "play"));
+  document.getElementById("tourVideo").classList.toggle("hidden", !step.last);
+  const t = tourTarget(step);
+  if (t) t.scrollIntoView({ block: "nearest" });
+  placeTour();
+  await wait(360);
+  placeTour();
+  tourState.busy = false;
+  tourEl.dataset.step = String(tourState.i);
+  tourEl.dataset.ready = "1";
+}
+
+async function startTour(name) {
+  if (!TOURS[name]) return;
+  if (!tourState.name) {
+    tourState.snapshot = {
+      used: JSON.parse(JSON.stringify(usedWords)),
+      decks: JSON.parse(JSON.stringify(activeDecks)),
+      wordNumber, selectedTier, starterTier, inGame: inGame()
+    };
+  }
+  stopTimerInterval();
+  tourState.name = name;
+  tourState.i = 0;
+  tourEl.classList.remove("hidden");
+  tourBtn.classList.remove("pulse");
+  try { localStorage.setItem(TOUR_SEEN_KEY, "1"); } catch (e) {}
+  await showTourStep();
+}
+
+async function endTour() {
+  const snap = tourState.snapshot;
+  tourEl.classList.add("hidden");
+  tourState.name = null;
+  closeAllPopups();
+  stopTimerInterval();
+  if (inGame()) setupToggleBtn.click();
+  if (snap) {
+    usedWords = snap.used; saveUsedWords(usedWords);
+    activeDecks = snap.decks; wordNumber = snap.wordNumber;
+    starterTier = snap.starterTier; selectedTier = snap.selectedTier;
+    syncSetupUI(); updateDeckStats();
+  }
+  tourState.snapshot = null;
+}
+
+async function tourNext() {
+  if (tourState.busy || !tourState.name) return;
+  const tour = TOURS[tourState.name];
+  if (tourState.i >= tour.steps.length - 1) { await endTour(); return; }
+  tourState.i++;
+  await showTourStep();
+}
+
+tourNextBtn.addEventListener("click", (e) => { e.stopPropagation(); tourNext(); });
+document.getElementById("tourSkip").addEventListener("click", (e) => { e.stopPropagation(); endTour(); });
+tourAltBtn.addEventListener("click", (e) => { e.stopPropagation(); startTour("extras"); });
+tourEl.addEventListener("click", (e) => { if (e.target === tourEl || e.target === tourSpot) e.stopPropagation(); });
+tourBtn.addEventListener("click", () => startTour("play"));
+window.addEventListener("resize", () => { if (tourState.name) placeTour(); });
+try { if (!localStorage.getItem(TOUR_SEEN_KEY)) tourBtn.classList.add("pulse"); } catch (e) {}
+
+// Hooks for the video recorder (tutorial/build_tutorial.py)
+window.pictionaryTour = {
+  start: startTour, next: tourNext, end: endTour,
+  count: (name) => TOURS[name].steps.length,
+  state: () => ({ name: tourState.name, i: tourState.i, ready: tourEl.dataset.ready === "1" })
+};
 
 updatePacksSummary();
 updateDeckStats();
